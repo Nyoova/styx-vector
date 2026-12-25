@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#040c1c">
+<meta name="theme-color" content="#0b0d0c">
 <title>冥火逆轨 · STYX VECTOR｜在线游玩</title>
 <meta name="description" content="从冥王星发射，借行星引力穿过太阳系，突破地球防线。亲手连线编程，或带自己的 AI 参加代打挑战赛。浏览器即开即玩。">
 <meta property="og:title" content="冥火逆轨 · STYX VECTOR">
@@ -19,12 +19,13 @@
 <svg hidden xmlns="http://www.w3.org/2000/svg">
  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/></symbol>
  <symbol id="share" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18.5" cy="5" r="3"/><circle cx="18.5" cy="19" r="3"/><path d="m8 10.5 7.5-4M8 13.5l7.5 4"/></symbol>
- <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8c3 0 4.3 2 5 5.5l1 6c.5 3-2.3 4-4.2 2.4L15 16H9l-2.8 2.9c-1.9 1.6-4.7.6-4.2-2.4l1-6C3.7 7 5 5 8 5Z"/><path d="M5.6 10.8h4m-2-2v4M15 11.6h.1m2.7-2.2h.1" stroke-width="2.1"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="M3 21 20 4M4 4H20V20" stroke-width="2.6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 </svg>
 <header>
  <div class="bar">
-  <a class="brand" href="#home" aria-label="冥火逆轨首页"><img src="mark.svg" width="50" height="40" alt=""><strong>STYX <b>VECTOR</b></strong></a>
+  <a class="brand" href="#home" aria-label="冥火逆轨首页"><img src="mark.svg" width="40" height="40" alt=""><strong>STYX <b>VECTOR</b></strong></a>
   <nav id="nav" aria-label="主导航">
     <a href="#home" aria-current="location">首页</a>
     <a href="#cup">AI 代打赛</a>
@@ -40,26 +41,91 @@
 </header>
 <main>
  <section class="hero" id="home" aria-labelledby="name">
-  <div class="sky" aria-hidden="true"><div class="stars"></div></div>
-  <div class="wrap">
-   <div class="heading">
-    <h1 id="name"><img src="title.svg" width="496" height="122" alt="冥火逆轨"><span lang="en">STYX VECTOR</span></h1>
-    <p>从冥王星出发，击穿地球防线。</p>
-    <div class="buttons">
-     <a class="btn solid" href="play.html"><svg class="ico"><use href="#pad"/></svg>开始游戏</a>
-     <button class="btn ghost" id="trailer"><svg class="ico triangle" viewBox="0 0 18 20"><path fill="currentColor" stroke="none" d="M2 1.8Q2 .4 3.3 1.2L17 9Q18.5 10 17 11L3.3 18.8Q2 19.6 2 18.2Z"/></svg>观看预告</button>
+  <div class="stage">
+   <div class="art" aria-hidden="true">
+    <svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1817 866">
+     <defs>
+      <filter id="print" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+       <feColorMatrix in="SourceGraphic" values=".42 .46 .12 0 0  .42 .46 .12 0 0  .42 .46 .12 0 0  0 0 0 1 0"/>
+       <feComponentTransfer result="ink">
+        <feFuncR type="table" tableValues=".037 .069 .22 .46 .72 .91 1"/>
+        <feFuncG type="table" tableValues=".046 .084 .25 .49 .76 .93 1"/>
+        <feFuncB type="table" tableValues=".041 .08 .24 .45 .68 .88 .95"/>
+       </feComponentTransfer>
+       <feColorMatrix in="SourceGraphic" result="exhaust" values="1.35 0 0 0 0  0 .51 0 0 0  0 0 .34 0 0  2.6 0 -2.6 0 -.17"/>
+       <feMerge><feMergeNode in="ink"/><feMergeNode in="exhaust"/></feMerge>
+      </filter>
+      <clipPath id="scan-area"><circle r="110"/></clipPath>
+      <linearGradient id="scan-band" x1="0" y1="0" x2="0" y2="1">
+       <stop stop-color="#ccff00" stop-opacity="0"/>
+       <stop offset="1" stop-color="#ccff00" stop-opacity=".3"/>
+      </linearGradient>
+      <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle r=".88" cx="2" cy="2" fill="#0b0d0c"/></pattern>
+     </defs>
+     <image href="./pluto.webp" width="1817" height="866" filter="url(#print)"/>
+     <rect width="1817" height="866" fill="url(#dots)" opacity=".65"/>
+     <g fill="none" stroke="#ccff00" stroke-width="2" transform="translate(1201 195)">
+      <g class="sight">
+       <g class="lock">
+        <circle r="115" opacity=".55" stroke-width="1"/>
+        <circle class="dial" r="107" stroke-dasharray="1 13" stroke-width="5" opacity=".55"/>
+        <circle r="115" stroke-dasharray="18 162.64" stroke-width="5" transform="rotate(-4.5)"/>
+        <path d="M0-142v42M0 142v-42M-142 0h42M142 0h-42"/>
+        <path class="bearing" d="M-7-136H7L0-123Z" stroke="none" fill="#ccff00"/>
+        <path class="leader" d="M-80-80-121-121H-247" pathLength="1"/>
+        <text id="lockPosition" x="-245" y="-134" fill="#ccff00" stroke="none" font-family="monospace" font-size="17" font-weight="700">SV / 01</text>
+        <g clip-path="url(#scan-area)">
+         <g class="scan-band">
+          <rect x="-112" y="-32" width="224" height="32" fill="url(#scan-band)" stroke="none"/>
+          <path d="M-112 0H112"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </svg>
+   </div>
+   <div class="wrap">
+    <div class="heading">
+     <div class="route" lang="en"><i></i> PLUTO <svg viewBox="0 0 75 12" aria-hidden="true"><path d="M0 6H74L68 1M74 6 68 11"/></svg> EARTH</div>
+     <h1 id="name">
+      <span class="type-line">
+       <img src="title.svg" width="488" height="114" alt="冥火逆轨">
+       <img src="title.svg" width="488" height="114" alt="">
+       <img src="title.svg" width="488" height="114" alt="">
+       <img src="title.svg" width="488" height="114" alt="">
+      </span>
+      <svg viewBox="0 0 488 38" role="img" aria-label="STYX VECTOR" lang="en" fill="currentColor">
+       <path d="M0 26H13V29H30V23H7L0 17V6L7 0H42V11H29V9H13V15H36L43 21V32L36 38H0Z"/>
+       <path d="M46 0H89V11H74V38H61V11H46ZM90 0H105L115 15L125 0H140L122 25V38H108V25ZM141 0H157L167 12L177 0H193L176 19L193 38H177L167 26L157 38H141L158 19Z"/>
+       <path d="M210 0H225L236 27L247 0H262L244 38H228ZM265 0H304V10H278V15H300V23H278V28H304V38H265Z"/>
+       <path d="M316 0H352V14H339V10H322V28H339V24H352V38H316L309 31V7ZM356 0H398V11H384V38H370V11H356Z"/>
+       <path fill-rule="evenodd" d="M408 0H438L445 7V31L438 38H408L401 31V7ZM414 10V28H432V10ZM450 0H481L488 7V20L481 26L488 38H474L467 27H463V38H450ZM463 10V18H475V10Z"/>
+      </svg>
+     </h1>
+     <p>从冥王星出发，击穿地球防线。</p>
+     <div class="buttons">
+      <a class="btn solid" href="play.html">开始游戏<svg class="ico"><use href="#go"/></svg></a>
+      <a class="btn ghost" href="play.html?demo=launch"><svg class="ico"><use href="#play"/></svg>预演发射</a>
+     </div>
     </div>
    </div>
   </div>
-  <a class="scroll" aria-label="了解 AI 代打赛" href="#cup"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="2"><path opacity=".55" d="m2 7 9 7 9-7"/><path d="m2 15 9 7 9-7"/></svg></a>
+  <div class="rail">
+   <div class="wrap">
+    <a href="#cup" class="scroll"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2V21M4 13L12 21 20 13"/></svg>探索游戏</a>
+    <span aria-hidden="true"></span>
+    <button id="trailer" aria-haspopup="dialog"><svg class="ico"><use href="#play"/></svg>观看预告</button>
+   </div>
+  </div>
  </section>
  <section id="cup" class="zone">
   <div class="wrap row">
    <div class="copy">
-    <div class="kicker" lang="en">AI CHALLENGE</div>
+    <div class="kicker" lang="en"><b>01</b> AI CHALLENGE</div>
     <h2>AI 代打赛</h2>
-    <p>把赛题发给你的 AI，贴回它生成的 JSON，挑战四位选手。比拼 16 种天象下的命中次数，打平再比速度。</p>
-    <a class="btn solid" href="challenge.html">带我的 AI 参赛</a>
+    <p>把赛题发给你的 AI，贴回它生成的 JSON，挑战四位选手。16 次试飞中，命中地球次数多者胜。平局时比常规预报下的飞行用时。</p>
+    <a class="btn solid" href="challenge.html">带我的 AI 参赛<svg class="ico"><use href="#go"/></svg></a>
     <small>四位选手由同一模型分饰，成绩仅用于游戏挑战。</small>
    </div>
    <div class="cast" aria-label="四位虚拟参赛选手">
@@ -72,12 +138,12 @@
  </section>
  <section id="game" class="zone">
   <div class="wrap">
-   <div class="kicker" lang="en">GAMEPLAY</div>
+   <div class="kicker" lang="en"><b>02</b> GAMEPLAY</div>
    <h2>游戏玩法</h2>
    <div class="showcase">
     <div class="screen">
      <img id="feature" src="./model.webp" width="1360" height="765" loading="lazy" alt="展开侧翼的橙白色飞行器">
-     <i></i><i></i><i></i><i></i>
+     <div class="caption" aria-hidden="true"><span>STYX VECTOR</span><span id="shotIndex">01 / 04</span></div>
     </div>
     <div class="features">
      <div><button aria-expanded="true" data-shot="model" data-alt="展开侧翼的橙白色飞行器" aria-controls="design">组装机体</button>
@@ -95,11 +161,12 @@
  <section class="zone" id="help">
   <div class="wrap row">
    <div class="copy">
-    <div class="kicker" lang="en">FLIGHT MANUAL</div><h2>常见问题</h2>
+    <div class="kicker" lang="en"><b>03</b> FLIGHT MANUAL</div><h2>常见问题</h2>
+    <a class="btn solid" href="play.html">开始游戏<svg class="ico"><use href="#go"/></svg></a>
     <a class="btn ghost" href="./styx-vector.zip" download><svg class="ico"><use href="#download"/></svg>下载离线版</a>
    </div>
    <div class="faq">
-    <details><summary>第一次玩，怎么发射？</summary><p>点击「开始游戏」，在基地选择「进入设计台」，或走到发射架旁按 E。跟随引导试飞，再选择目标正式发射。建议用电脑上的 Chrome 或 Edge 游玩。</p></details>
+    <details><summary>第一次玩，怎么发射？</summary><p>接通司令和副官的通讯，接管发射台后点击「发射」。首枚火箭已预设好航线，会绕冥王星一圈拦截白鹭号。领取嘉奖后，进入设计台组装下一枚火箭。</p></details>
     <details><summary>游戏会自动连接我的 AI 吗？</summary><p>不会。你需要手动把提示词发给自己选择的 AI，再把回复的 JSON 粘回游戏。也可以完全自己设计，不使用 AI。</p></details>
     <details><summary>进度会保存在哪里？</summary><p>资金、库存和发射记录保存在当前浏览器。换设备、换浏览器或清除网站数据后，原存档可能无法读取。代打赛单独计分，不消耗主游戏的军备。</p></details>
     <details><summary>离线版怎么用？</summary><p>下载并解压 ZIP，双击「冥火逆轨.html」即可游玩主游戏。包内附有手册和示例方案。网页版和离线版的存档相互独立。</p></details>
@@ -108,7 +175,7 @@
  </section>
 </main>
 <footer><div class="wrap">
- <a href="#home" class="brand"><img src="mark.svg" alt="" width="38" height="30"><strong>STYX <b>VECTOR</b></strong></a>
+ <a href="#home" class="brand"><img src="mark.svg" alt="" width="36" height="36"><strong>STYX <b>VECTOR</b></strong></a>
  <small>《冥火逆轨》　角色灵感来自 AI 拟人同人社区</small>
 </div></footer>
 <dialog id="player" aria-label="冥火逆轨 AI 代打赛预告片">

@@ -5,24 +5,110 @@ function setMenu(open) {
   menu.setAttribute('aria-expanded',String(open));
   nav.classList.toggle('open',open);
 }
-menu.onclick = () => setMenu(!nav.classList.contains('open'));
+menu.onclick = event => {
+  const open = !nav.classList.contains('open');
+  setMenu(open);
+  if (open && event.detail === 0) nav.querySelector('a').focus();
+};
 document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('open')){setMenu(false);menu.focus()}});
+nav.addEventListener('focusout',event=>{
+  if (event.relatedTarget && !nav.contains(event.relatedTarget) && event.relatedTarget !== menu) setMenu(false);
+});
+
 const sections = Array.from(document.querySelectorAll('main > section'));
+const scene = $('.scene');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const compact = matchMedia('(max-width:900px)');
+compact.addEventListener('change',()=>setMenu(false));
+function positionUnderline(link) {
+  if (compact.matches) return;
+  link ??= nav.querySelector('a[aria-current]');
+  nav.style.setProperty('--nav-x',link.offsetLeft+'px');
+  nav.style.setProperty('--nav-width',link.offsetWidth+'px');
+  nav.classList.add('sliding');
+}
+nav.addEventListener('pointerover',e=>positionUnderline(e.target.closest('a')));
+nav.addEventListener('pointerleave',()=>positionUnderline());
+nav.addEventListener('focusin',e=>positionUnderline(e.target.closest('a')));
+nav.addEventListener('focusout',()=>positionUnderline());
+document.fonts.ready.then(()=>positionUnderline());
+window.addEventListener('resize',()=>positionUnderline());
+
+let frame, currentSection;
 function track() {
-  const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+  frame = null;
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
   const active = bottom ? sections.at(-1) : sections.filter(s=>s.getBoundingClientRect().top<=innerHeight*.4).pop() || sections[0];
-  for(const link of nav.children){
-    if(link.hash === '#'+active.id) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
+  if (active !== currentSection) {
+    for (const link of nav.children) {
+      if (link.hash === '#'+active.id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+    currentSection = active;
+    positionUnderline();
+  }
+  if (reduced.matches || compact.matches) scene.style.removeProperty('--shift');
+  else if (scrollY <= sections[0].offsetHeight) scene.style.setProperty('--shift',Math.max(0,scrollY * .025)+'px');
+}
+function queueFrame() {
+  if (!frame) frame=requestAnimationFrame(track);
+}
+window.addEventListener('scroll',queueFrame,{passive:true});
+window.addEventListener('resize',queueFrame);
+reduced.addEventListener('change',queueFrame);
+track();
+
+// The tracking overlay follows input in SVG coordinates. The photograph stays fixed.
+const stage = $('.stage'), sight = $('.sight'), position = $('#lockPosition'), scale = $('.rail span');
+let pointerFrame, touchTimeout;
+function resetSight() {
+  cancelAnimationFrame(pointerFrame);
+  clearTimeout(touchTimeout);
+  sight.removeAttribute('style');
+  scale.style.removeProperty('--cursor');
+  position.textContent='SV / 01';
+}
+function trackPointer(event) {
+  if (reduced.matches || event.pointerType==='touch' && event.type==='pointermove') return;
+  if (event.target.closest('a')) {
+    resetSight();
+    return;
+  }
+  cancelAnimationFrame(pointerFrame);
+  pointerFrame = requestAnimationFrame(()=>{
+    const rect = scene.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+    const y = Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+    const dx = Math.round((x-.5)*38), dy = Math.round((y-.5)*30);
+    sight.style.setProperty('--dx',dx+'px');
+    sight.style.setProperty('--dy',dy+'px');
+    sight.style.setProperty('--angle',(32+dx*4-dy*2)+'deg');
+    scale.style.setProperty('--cursor',100*event.clientX/innerWidth+'%');
+    position.textContent = 'X'+(1201+dx)+' Y'+String(195+dy).padStart(4,'0');
+  });
+  if (event.pointerType==='touch') {
+    clearTimeout(touchTimeout);
+    touchTimeout = setTimeout(resetSight,850);
   }
 }
-window.addEventListener('scroll',track,{passive:true});window.addEventListener('resize',track);track();
-for (let i=0;i<45;i++){
-  const star = document.createElement('i');
-  star.style.cssText='left:' + Math.random()*98 + '%;top:' + Math.random()*62+'%;animation-delay:-'+Math.random()*6+'s;animation-duration:'+(1+Math.random()*3)+'s';
-  $('.stars').appendChild(star);
+stage.addEventListener('pointermove',trackPointer,{passive:true});
+stage.addEventListener('pointerdown',trackPointer,{passive:true});
+stage.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch') resetSight()});
+stage.addEventListener('pointercancel',resetSight);
+reduced.addEventListener('change',resetSight);
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries=>{
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('arrived');
+      reveal.unobserve(target);
+    }
+  },{threshold:.1});
+  sections.slice(1).forEach(section=>reveal.observe(section));
 }
+
 const dialog = $('#player'), video=$('video');
 $('#trailer').onclick=()=>{
   if(!video.hasAttribute('src')){
@@ -42,7 +128,8 @@ dialog.onclick=e=>{if(e.target===dialog)dismiss()};
 dialog.addEventListener('cancel',stopTrailer);
 dialog.addEventListener('close',()=>{if(!dialog.open)stopTrailer()});
 const feature=$('#feature');
-document.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>{
+const shots = document.querySelectorAll('[data-shot]');
+shots.forEach((b,index)=>b.onclick=()=>{
   if(b.getAttribute('aria-expanded')==='true')return;
   const old=$('.features [aria-expanded=true]');
   old.setAttribute('aria-expanded','false');
@@ -51,7 +138,11 @@ document.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>{
   b.nextElementSibling.hidden=false;
   feature.src='./'+b.dataset.shot+'.webp';
   feature.alt=b.dataset.alt;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)feature.animate([{opacity:.45},{opacity:1}],{duration:250});
+  $('#shotIndex').textContent = [index+1,shots.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+  if(!reduced.matches){
+    feature.animate([{clipPath:'inset(0 96% 0 0)'},{clipPath:'inset(0)'}],{duration:380,easing:'cubic-bezier(.23,.73,.14,1)'});
+    $('#shotIndex').animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:300});
+  }
 });
 let timer;
 $('#shareBtn').onclick=async()=>{
