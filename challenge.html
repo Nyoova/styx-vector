@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xef4TQ36ircBSi+BkSGZ5d9uQf+nKMefmCKBwXwPzzk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m979j2Q9Ts7hq38i6AFTarL7hxZOm9q8xp16ihxdliw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>冥火逆轨 · AI 代打挑战</title>
 <meta name="theme-color" content="#0b0d0c">
@@ -253,6 +253,13 @@ footer p{font-size:13px}
  .nav-arrow svg{display:none}
  .actions .link:after{display:none}
 }
+.missionChunks{font:12px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#b4bcae;margin:8px 0}
+.missionChunks summary{cursor:pointer}
+.missionChunks summary:hover{color:#cbff2f}
+.missionChunks div{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.missionChunks div button{padding:5px 9px;border:1px solid #525a4f;background:#191d17;color:#eff4e6;cursor:pointer;border-radius:0;font-size:12px}
+.missionChunks div button.sent,.missionChunks div button:hover{color:#ccff00;border-color:#ccff00}
+
 </style></head><body>
 <header>
  <div class="bar">
@@ -287,10 +294,10 @@ footer p{font-size:13px}
  <section class="play" aria-label="参加挑战">
   <div class="instructions">
    <h3><em>01</em>让你的 AI 参赛</h3>
-   <p>把完整赛题发给 AI，请它返回一份 JSON 方案。点火时刻固定，禁止预约或延时发射。</p>
+   <p>完整数值已整理成表格。固定点火，禁止预约或延时发射。</p>
    <div class="toolbar">
     <button id="copy" class="btn primary"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M6 6H17V18H6ZM13 6V2H2V13H6"/></svg><span id="copyLabel">复制完整赛题</span></button>
-    <a id="taskFile" class="link">下载赛题 TXT ↓</a>
+    <a id="taskFile" class="link">原始赛题 TXT ↓</a>
    </div>
    <p id="copyMsg" role="status"></p><textarea id="task" readonly hidden aria-label="完整赛题"></textarea>
   </div>
@@ -1868,7 +1875,111 @@ function offsetStamp(utc,seconds){
 }
 
 (function startCup(data,runner){
+// Preserve every scalar value, including unrounded ephemeris coefficients.
+// One header per homogeneous record shape, consecutive groups preserve order.
+function missionTables(source){
+ const m=JSON.parse(JSON.stringify(source));
+ function table(rows){
+  if(!rows.length)return rows;
+  const groups=[];
+  for(const row of rows){
+   const fields=Object.keys(row),last=groups.at(-1);
+   let group=last;
+   if(!group||group.columns.join('|')!==fields.join('|')){
+    group={columns:fields,rows:[]};groups.push(group)
+   }
+   group.rows.push(fields.map(k=>row[k]))
+  }
+  return groups.length===1?groups[0]:{groups}
+ }
+ for(const k of ['earthTrack','bodies','minorBodies'])m[k]=table(m[k]);
+ const batches=m.minorBodies.groups||[m.minorBodies];
+ for(const t of batches){
+  if(!t.columns)continue;
+  for(const key of ['elements','basis','au']){
+   const j=t.columns.indexOf(key);
+   if(j<0||typeof t.rows[0][j]!=='object')continue;
+   const names=Object.keys(t.rows[0][j]);
+   t.columns.splice(j,1,...names.map(n=>key+'.'+n));
+   for(const row of t.rows)row.splice(j,1,...names.map(n=>row[j][n]))
+  }
+ }
+ if(m.allowedLaunch.samples)m.allowedLaunch.samples=table(m.allowedLaunch.samples);
+ m.controls.rewards=table(m.controls.rewards);
+ m.preview.reliability.results=table(m.preview.reliability.results);
+ for(const [kind,ops] of Object.entries(m.circuitSpec)){
+  m.circuitSpec[kind]=table(Object.entries(ops).map(([op,s])=>({op,...s})))
+ }
+ return m
+}
+function missionBrief(raw,cup=false){
+ const split=raw.lastIndexOf('\n'),lines=raw.slice(0,split).split('\n');
+ const m=JSON.parse(raw.slice(split+1)),data=missionTables(m);
+ const p=m.preview,r=p.reliability,goal=m.objective;
+ const head=lines.slice(0,-3).filter(Boolean);
+ const example=lines.at(-2);
+ const intro=[
+   head.shift(),
+   '【先读局面】'+goal.name+' · '+m.station.name+'站 · '+m.window.epochUTC+'。本机基线 '+r.hits+'/'+r.total+'，常规结果「'+p.outcome+'」，'+p.targetTime+' s 时最近净距 '+p.targetGap+' u，余油 '+p.remainingFuel+'。',
+   '【读表】保留完整数据。columns 是字段顺序，rows 每行对应一个对象。groups 按顺序拼接各表。带点的列名表示嵌套字段，例如 basis.P。circuitSpec 按 kind 分表，op 是操作名。只在输入用表格，返回方案仍用普通对象。',
+   ...head,
+   '【返回格式示例】按当前局面重新设计，示例仅展示字段。',example
+ ];
+ const parts=[
+  ['目标、时钟与限制',['format','game','objective','station','window','budget','tech']],
+  ['当前方案与逐分支试算',['currentPlan','preview']],
+  ['装备、奖励与飞行规则',['controls','weather','defenses']],
+  ['蓝图节点与端口',['circuitSpec']],
+  ['星历模型与发射窗口',['motion','allowedLaunch']],
+  ['主星和地球轨迹',['bodies','earthTrack']],
+  ['卫星、小行星与舰船',['minorBodies']]
+ ];
+ const content=['{'];
+ // Still one JSON object for assistants with a calculation tool. Newlines separate individual rows.
+ for(const [,keys] of parts)for(const k of keys){
+  const v=JSON.stringify(data[k]).replace(/"rows":\[\[/g,'"rows":[\n[').replace(/\],\[/g,'],\n[');
+  content.push(JSON.stringify(k)+':'+v+',')
+ }
+ content[content.length-1]=content.at(-1).slice(0,-1);
+ content.push('}');
+ const finish=cup?'固定点火，不可预约。只提交一份符合示例结构的 JSON，禁止 autoLaunch 和 launchUTC。':
+  '请仅返回一份可导入的 JSON，含一个启用的 when.autoLaunch，时刻须在允许区间内。';
+ return [intro.join('\n'),'【数据索引】'+parts.map(([s])=>s).join(' → '),'【完整数据】',content.join('\n'),finish].join('\n')
+}
+function missionParts(text){
+ const list=[];
+ let part='';
+ for(const line of text.split('\n')){
+  if(part&&part.length+line.length>7600){list.push(part);part=''}
+  part+=(part?'\n':'')+line
+ }
+ if(part)list.push(part);
+ return list.map((s,i)=>'【《冥火逆轨》 '+(i+1)+' / '+list.length+'】'+(i+1<list.length?'这是分段输入，请只回复“收到”，等最后一段再作答。':'这是最后一段，请结合以上各段作答。')+'\n'+s)
+}
+function missionChunkBar(host,getText,send){
+ const details=document.createElement('details');
+ details.className='missionChunks';
+ details.innerHTML='<summary>分段复制 · 单次粘贴受限时使用</summary><div></div>';
+ host.after(details);
+ details.ontoggle=()=>{
+  if(!details.open)return;
+  const bar=details.querySelector('div');
+  bar.replaceChildren();
+  const chunks=missionParts(getText());
+  for(const [i,chunk] of chunks.entries()){
+   const b=document.createElement('button');
+   b.type='button';b.textContent='复制 '+(i+1)+'/'+chunks.length;
+   b.onclick=async()=>{
+    if(await send(chunk,'已复制第 '+(i+1)+' 段')!==false)b.classList.add('sent')
+   };
+   bar.append(b)
+  }
+ };
+ return details
+}
+
  const {entrants,prompt}=data,el=id=>document.getElementById(id);
+ const packed=missionBrief(prompt,true);
  const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
  const files=new Map();
  function download(a,key,content,type='application/json'){
@@ -2006,18 +2117,21 @@ function offsetStamp(utc,seconds){
  download(el('taskFile'),'赛题-发给你的AI.txt',prompt,'text/plain');
  const raw=el('task'),copy=el('copy'),copyLabel=el('copyLabel');
  let copiedTimer;
- raw.value=prompt;
- copy.onclick=async()=>{
+ raw.value=packed;
+ missionChunkBar(copy.parentElement,()=>packed,sendCup);
+ copy.onclick=()=>sendCup(packed);
+ async function sendCup(text,info){
+  raw.value=text;
   let done=false;
-  try{await navigator.clipboard.writeText(prompt);done=true}catch{
+  try{await navigator.clipboard.writeText(text);done=true}catch{
    raw.hidden=false;raw.focus();raw.select();
    try{done=document.execCommand('copy')}catch{}
    raw.hidden=done
   }
   clearTimeout(copiedTimer);raw.hidden=done;
-  copyLabel.textContent=done?'赛题已复制 ✓':'重新复制';
+  copyLabel.textContent=done?(info||'赛题已复制 ✓'):'重新复制';
   el('copyMsg').textContent=done?'前往自己的 AI 对话，粘贴并发送赛题。':'请手动复制已选中的赛题，或下载 TXT。';
-  if(done)copiedTimer=setTimeout(()=>copyLabel.textContent='复制完整赛题',2300)
+  if(done)copiedTimer=setTimeout(()=>copyLabel.textContent='复制完整赛题',2300);return done
  };
  for(const x of entrants)Object.assign(x,runner.score(x.plan));
  board();el('status').textContent='本地评分就绪'

@@ -3021,6 +3021,153 @@ body[data-scene=countdown] #svRelease{border-width:2px}
 @media(max-width:440px){#opening .svTop b:before{display:none}#opening .svTop b{font-size:12px}#opening .svTop{padding:0 8px;gap:5px;letter-spacing:0}#opening .svTop i{min-width:0}}
 @media(max-height:480px){#studioGate .linkTitle{width:44vw;position:relative;bottom:auto;margin-top:3em}#studioGate .linkTitle>svg{margin:2% 0 5%}#studioGate .linkInput{height:42px}#joinOp{padding:0 10px}#joinOp kbd,.linkRule i{display:none}}
 
+#wire{container-type:inline-size}
+#wire .bc-heading{min-width:0;margin-right:auto;overflow:hidden}
+#wire .bc-heading strong{max-width:12em;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#wire .bpCanvasTools{display:flex;pointer-events:auto;gap:4px}
+#wire .bpEmpty[hidden]{display:none}
+#wire .bpEmpty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);align-items:center;flex-direction:column;gap:10px;white-space:nowrap}
+#wire .bpEmpty button[data-bp]{font-size:15px;height:42px;padding:0 19px;color:var(--sv-ink);background:var(--sv-hi)}
+#wire .bpEmpty button[data-bp]:hover{background:var(--sv-fg)}
+#wire .bpEmpty small{font-size:12px;color:var(--sv-secondary);pointer-events:none}
+#wire.readonly .bpCanvasTools{display:none}
+#wire .bpCanvasTools button,#editor .bpActions>button{
+ display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;
+ height:32px;border:1px solid var(--sv-edge);font-size:13px;color:var(--sv-fg);background:var(--sv-field);font-weight:650
+}
+#wire .bpCanvasTools .ico,#editor .bpActions .ico{width:15px;height:15px}
+#wire [data-bp=add] {color:var(--sv-hi);border-color:#80962d;background:#202811}
+#editor .bpActions .bpMain{background:var(--sv-hi);color:var(--sv-ink);border-color:var(--sv-hi)}
+#wire .bpCanvasTools button:hover,#editor .bpActions>button:hover{background:var(--sv-fg);color:var(--sv-ink)}
+#editor .bpActions{position:sticky;z-index:3;top:0;background:var(--sv-base);display:grid;grid-template-columns:.72fr 1.3fr 1fr auto;gap:4px;padding:10px 0 8px;align-items:center}
+#editor .bpActions>button{padding-inline:5px;white-space:nowrap}
+#editor .bpActions>button[data-edit=empty]{color:var(--sv-secondary)}
+#editor .bpActions>button[data-edit=empty]:hover{color:var(--sv-ink)}
+body.wiring #editor{padding-top:0}
+#editor .bpActions .wireTools{margin-left:4px}
+#editor .bpActions .wireTools button{width:32px;display:grid;place-items:center;border:1px solid var(--sv-rule)}
+#editor .bpActions .wireTools button:disabled{opacity:.37}
+#editor .wireStatus{padding:6px 10px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+#editor #inspector{border:0;padding:0 0 10px;margin:0 0 11px;border-bottom:1px solid var(--sv-rule)}
+#editor #inspector .line{flex-wrap:wrap;gap:2px}
+#editor #inspector .line b{font-size:14px}
+#editor #inspector .wireTools{gap:1px;margin-left:auto}
+#editor #inspector .wireTools button{padding:0 6px;height:30px;background:var(--sv-field)}
+#editor #inspector .wireTools .ico{width:14px}
+#editor #inspector .wireTools button:hover{background:var(--sv-flank)}
+#editor #inspector .pair{margin:6px 0;font-size:12px}
+#editor #inspector .pair :is(input,select){width:60%;font-size:14px}
+#editor .wireport{padding:2px 7px;min-height:31px;margin:3px 0}
+#editor .wireport .bpSource{margin-left:auto;font-size:12px;color:var(--sv-fg);min-height:26px}
+#editor .wireport .bpSource:hover{color:var(--sv-hi);text-decoration:underline}
+#editor #wirePalette{max-height:clamp(140px,35vh,390px);gap:4px}
+#editor #wirePalette button{height:34px;gap:5px}
+#editor #wireKinds{margin:7px 0 5px}
+#editor .bpFind{position:relative}
+#editor .bpFind .ico{position:absolute;top:10px;left:10px;width:14px;height:14px;color:var(--sv-hi);pointer-events:none}
+#editor #bpSearch,#bpPick input{
+ border:1px solid #495043;color:#f4f7eb;background:#0b0d0c;box-sizing:border-box;
+ height:35px;padding:0 10px 0 32px;width:100%;font:inherit;font-size:13px;outline:none;border-radius:0
+}
+#editor #bpSearch:focus,#bpPick input:focus{border-color:#ccff00}
+#editor #bpSearch::placeholder,#bpPick input::placeholder{color:#a2a99f}
+#bpPick{position:fixed;z-index:99;box-sizing:border-box;width:min(344px,100vw - 16px);background:#131611;
+ box-shadow:0 16px 50px #000b,0 2px 6px #0006;border:1px solid #565f49;border-top:3px solid #ccff00;
+ padding:0 10px 10px;color:#f1f5ea;font-size:13px;max-height:calc(100dvh - 16px);overflow:auto}
+#bpPick .bpPickHead{display:flex;align-items:center;gap:10px;height:40px}
+#bpPick .bpPickHead strong{font-size:15px;font-weight:750}
+#bpPick .bpPickHead small{color:#bbc0b4;margin-left:auto}
+#bpPick button{border-radius:0;display:flex;align-items:center;justify-content:center;color:inherit;font:inherit}
+#bpPick .bpPickHead button{height:30px;width:30px}
+#bpPick input{padding-left:10px;font-size:14px}
+#bpPick .bpCats{display:flex;gap:2px;margin:8px 0}
+#bpPick .bpCats button{flex:1;background:#292d25;height:30px}
+#bpPick .bpCats button.picked,#bpPick .bpCats button:enabled:hover{color:#0b0d0c;background:#ccff00}
+#bpPick .bpResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;max-height:min(252px,100dvh - 160px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#596053 transparent}
+#bpPick .bpResults button{background:#1d211b;text-align:left;height:36px;padding:0 7px;gap:4px;justify-content:flex-start;font-size:12px;border:1px solid #373d32}
+#bpPick .bpResults .ico{width:13px;color:#ccff00}
+:is(#bpPick,#wirePalette) button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:is(#bpPick,#wirePalette) button small{flex:none;margin-left:auto;font-size:10px}
+#bpPick .bpResults button.bpHit,#editor #wirePalette button.bpHit{border-color:#ccff00;background:#2a3413;color:#ccff00}
+#bpPick .bpResults button:enabled:hover,#editor #wirePalette button:enabled:hover{background:#ccff00;color:#0b0d0c}
+:is(#bpPick,#wirePalette) button:enabled:hover :is(.ico,small){color:inherit!important}
+.bpNone{grid-column:1/-1;text-align:center;font-size:13px;color:#a3ac9c;padding:22px 0}
+@media(max-width:342px),(min-width:811px) and (max-width:942px){
+ #editor .bpActions #bpSave .ico{display:none}
+ #editor .bpActions .wireTools button{width:29px}
+}
+#wire .bc-port.target:before{box-shadow:0 0 0 4px #0b0d0c,0 0 0 6px var(--signal),0 0 26px var(--signal)}
+@container(max-width:620px){
+ #wire .bc-heading small{display:none}
+ #wire .bc-toolbar{padding-inline:9px;gap:5px}
+ #wire .bpCanvasTools button{padding:0 7px;font-size:12px}
+}
+@container(max-width:492px){
+ #wire .bc-heading{display:none}
+ #wire .bc-toolbar{justify-content:space-between}
+ #wire .bpCanvasTools button{height:30px}
+}
+@container(max-width:338px){
+ #wire .bc-tools [data-view=home]{display:none}
+ #wire .bpCanvasTools .ico{display:none}
+}
+@media(max-width:810px){
+ #editor .bpActions{padding-block:6px}
+ #editor .bpActions>button{min-height:34px}
+ #editor .wireStatus{padding:4px 8px;margin-bottom:5px}
+ #editor #bpSearch,#bpPick input{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #bpPick{animation:bpSlide .13s ease-out}
+ #inspector .line{animation:bpSlide .15s ease-out}
+ @keyframes bpSlide{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+
+#modal .bpLib{min-width:0;overflow-wrap:anywhere}
+#modal .bpLib p{margin:12px 0 18px}
+#modal .bpLib label{display:block;font-size:13px;color:#bbcadb;margin:15px 0 7px}
+#modal #bpName{display:block;box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;height:44px;padding:0 12px;background:var(--sv-ink);border:1px solid var(--sv-edge);border-radius:0;color:var(--sv-fg)}
+#modal #bpName:focus{outline:1px solid var(--sv-hi);outline-offset:1px}
+#modal .bpBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#modal .bpBar>span{font-size:13px;color:#b5c6d9;margin-right:auto}
+#modal .bpBar button{height:40px;min-width:54px;padding:0 14px;font-size:14px;white-space:nowrap}
+#modal .bpRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 0;border-top:1px solid #304153}
+#modal .bpRow>div:first-child{flex:1 1 155px;min-width:0}
+#modal .bpRow b{font-size:15px;line-height:1.45;white-space:pre-wrap}
+#modal .bpRow small{display:block;font-size:12px;color:#a2b7ce;margin-top:5px}
+#modal .bpRow .bpLoad{background:var(--sv-hi);border-color:var(--sv-hi);color:var(--sv-ink)}
+#modal .bpRemove{background:transparent;color:#eab3a5;border-color:transparent}
+#modal .bpRemove:hover{border-color:#ba7261}
+#modal .bpLoad:hover{background:#215048}
+@media(max-width:500px){
+ #modal .bpRow .bpBar{width:100%}
+ #modal .bpRow button{flex:1;padding:0 8px;height:42px}
+}
+
+#orbitPanel{margin:12px 0 0}
+#editor:has(#orbitPanel #orbitAmount)>#schematic{height:clamp(78px,13vh,145px)}
+#orbitPanel .orbitSelect{display:grid;grid-template-columns: .72fr 1fr 1fr;gap:3px}
+#orbitPanel button{font-size:12px;font-weight:650;min-height:32px;color:#d4dbcd;border:1px solid var(--sv-rule);background:var(--sv-field);padding:0 7px}
+#orbitPanel button:hover{border-color:var(--sv-hi);color:var(--sv-hi)}
+#orbitPanel button[aria-pressed=true]{background:var(--sv-hi);color:var(--sv-ink);border-color:var(--sv-hi)}
+#orbitPanel .orbitRead,#orbitPanel .orbitLine{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:9px}
+#orbitPanel #arcOut{font:700 18px var(--mono);color:var(--sv-hi)}
+#orbitPanel #orbitZoom{margin-left:auto;color:var(--sv-hi);border:none;background:none;padding:2px 0;min-height:26px}
+#orbitPanel #orbitZoom:hover{text-decoration:underline}
+#orbitPanel .orbitLine{font:600 12px var(--mono);margin-top:0}
+#orbitPanel .orbitLine button{font:600 12px system-ui;padding:0 9px;min-height:27px}
+#orbitPanel #orbitETA{margin-right:auto}
+#orbitPanel #orbitAmount{width:100%;margin:3px 0 6px;height:20px;cursor:pointer;appearance:auto;background:none;accent-color:var(--sv-hi)}
+#orbitPanel p{font-size:12px;margin-top:6px}
+@media(max-width:810px){#editor:has(#orbitPanel #orbitAmount)>#schematic{display:none}#orbitPanel .orbitSelect button{padding-inline:1px}}
+
+.missionChunks{font:12px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#b4bcae;margin:8px 0}
+.missionChunks summary{cursor:pointer}
+.missionChunks summary:hover{color:#cbff2f}
+.missionChunks div{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.missionChunks div button{padding:5px 9px;border:1px solid #525a4f;background:#191d17;color:#eff4e6;cursor:pointer;border-radius:0;font-size:12px}
+.missionChunks div button.sent,.missionChunks div button:hover{color:#ccff00;border-color:#ccff00}
+
 </style>
 </head>
 <body data-scene="ground">
@@ -3151,7 +3298,7 @@ body[data-scene=countdown] #svRelease{border-width:2px}
  <nav id="tabs" aria-label="设计台工具">
   <button id="targets"><i data-i="target"></i>目标</button>
   <button id="design"><i data-i="tool"></i>改装</button>
-  <button id="code"><i data-i="blocks"></i>编程<span id="ruleCount"></span></button>
+  <button id="code"><i data-i="blocks"></i>蓝图<span id="ruleCount"></span></button>
   <button id="ai"><i data-i="bolt"></i>AI 设计</button>
   <button id="equip"><i data-i="shop"></i>军备</button>
   <button id="coachStart"><i data-i="route"></i>引导</button>
@@ -58204,7 +58351,7 @@ exports.ZeroStencilOp = ZeroStencilOp;
 exports.createCanvasElement = createCanvasElement;
 
 })(THREE);
-const trialSource="// Geometric heliocentric ecliptic coordinates. J2000 elements, AU / degrees.\n// JPL Solar System Dynamics, 1800–2050 model, https://ssd.jpl.nasa.gov/planets/approx_pos.html\n// Pluto row from the earlier nine-object table, https://gist.github.com/amkraft/7578514\nconst elementTable=[null,\n[.38709927,.20563593,7.00497902,252.2503235,77.45779628,48.33076593,.00000037,.00001906,-.00594749,149472.67411175,.16047689,-.12534081],\n[.72333566,.00677672,3.39467605,181.9790995,131.60246718,76.67984255,.00000390,-.00004107,-.00078890,58517.81538729,.00268329,-.27769418],\n[1.00000261,.01671123,-.00001531,100.46457166,102.93768193,0,.00000562,-.00004392,-.01294668,35999.37244981,.32327364,0],\n[1.52371034,.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891,.00001847,.00007882,-.00813131,19140.30268499,.44441088,-.29257343],\n[5.202887,.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-.00011607,-.00013253,-.00183714,3034.74612775,.21252668,.20469106],\n[9.53667594,.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-.0012506,-.00050991,.00193609,1222.49362201,-.41897216,-.28867794],\n[19.18916464,.04725744,.77263783,313.23810451,170.95427630,74.01692503,-.00196176,-.00004397,-.00242939,428.48202785,.40805281,.04240589],\n[30.06992276,.00859048,1.77004347,-55.12002969,44.96476227,131.78422574,.00026291,.00005105,.00035372,218.45945325,-.32241464,-.00508664],\n[39.48211675,.2488273,17.14001206,238.92903833,224.06891629,110.30393684,-.00031596,.00005170,.00004818,145.20780515,-.04062942,-.01183482]];\nconst AU=[0,.387,.723,1,1.524,5.203,9.54,19.19,30.07,39.48,100],compressed=[0,76,113,164,216,307,404,497,555,628,995];\nfunction scaleDistance(d,from=AU,to=compressed){\n let i=1;while(i<from.length-1&&from[i]<d)i++;\n return to[i-1]+(d-from[i-1])*(to[i]-to[i-1])/(from[i]-from[i-1]);\n}\nconst daysPerTick=6,rad=Math.PI/180,J2000=Date.UTC(2000,0,1,12);\nfunction heliocentric(id,day,E){\n if(!id)return {x:0,y:0,z:0};\n const row=elementTable[id],t=day/36525;\n const a=row[0]+row[6]*t,e=row[1]+row[7]*t,inc=rad*(row[2]+row[8]*t);\n const lon=rad*(row[3]+row[9]*t),peri=rad*(row[4]+row[10]*t),node=rad*(row[5]+row[11]*t);\n if(E===undefined){\n  const m=(lon-peri)%(2*Math.PI);E=m;\n  for(let k=0;k<6;k++)E-=(E-e*Math.sin(E)-m)/(1-e*Math.cos(E));\n }\n const x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E);\n const u=x*Math.cos(peri-node)-y*Math.sin(peri-node),v=x*Math.sin(peri-node)+y*Math.cos(peri-node);\n return {x:u*Math.cos(node)-v*Math.cos(inc)*Math.sin(node),y:u*Math.sin(node)+v*Math.cos(inc)*Math.cos(node),z:v*Math.sin(inc)};\n}\nfunction epoch(stamp){\n const utc=stamp.length===10?stamp+'T12:00:00Z':stamp;\n const day=(Date.parse(utc)-J2000)/86400000;\n const p=heliocentric(9,day);\n return {date:utc.slice(0,10),utc,day,rotation:3.31+Math.atan2(p.y,p.x)}\n}\nfunction plotPlanet(id,t,win,E){\n const p=heliocentric(id,win.day+t*daysPerTick,E),d=Math.hypot(p.x,p.y);\n const a=win.rotation-Math.atan2(p.y,p.x);\n const r=scaleDistance(d);\n return {x:sunX+r*Math.cos(a),y:sunY+r*Math.sin(a),au:Math.hypot(d,p.z),z:p.z};\n}\nfunction orbit(b,t,win){\n const o=plotPlanet(b.id,t,win),q=plotPlanet(b.id,t+.0001,win);\n o.vx=(q.x-o.x)*10000;o.vy=(q.y-o.y)*10000;return o\n}\nfunction utcAt(win,t){return new Date(Math.round(J2000+(win.day+t*daysPerTick)*86400000)).toISOString().slice(0,19)+'Z'}\nfunction dateAt(win,t){return utcAt(win,t).slice(0,10)}\n\n// Styx Vector · fictional, compressed two-dimensional orbital sandbox.\n// All positions, gravity parameters, resources and velocities are game units.\nconst TAU=2*Math.PI,deg=Math.PI/180,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));\nconst sunX=715,sunY=332,DT=1/60,END=84;\nconst planets=[\n ['太阳',36,38500,'#ffb133'],['水星',7,70,'#b1a795'],\n ['金星',12,280,'#e69750'],['地球',15,630,'#3eb6ff'],\n ['火星',11,200,'#ef7b58'],['木星',34,14200,'#dfa06b'],\n ['土星',26,6700,'#f5d395'],['天王星',17,950,'#81d5df'],\n ['海王星',19,1300,'#5174f7'],['冥王星',16,155,'#b4a49e']\n].map(([name,r,mu,tint],id)=>({id,name,r,mu,tint}));\nconst engines=[\n {name:'离子引擎',short:'离子',force:.80,use:1.25,weight:.93,desc:'推力偏小，适合长时间巡航'},\n {name:'脉冲引擎',short:'脉冲',force:1.44,use:2.62,weight:1,desc:'推力均衡，适合分段点火'},\n {name:'裂隙引擎',short:'裂隙',force:2.36,use:4.75,weight:1.14,desc:'短时爆发，燃料消耗较快'},\n {name:'星核引擎',short:'星核',force:1.82,use:1.45,weight:.86,desc:'轻量星核，同时提升推力与续航'}\n];\nconst modules=[\n {name:'折叠光帆',desc:'展开后受到向外的太阳光压。'},\n {name:'偏转翼',desc:'展开后放大转向效果，消耗少量燃料。'},\n {name:'储能舱',desc:'展开后一次补充 24 格燃料。'}\n];\nconst modes=['节能','标准','过载'];\nconst conditions={\n time:['飞行时间 ≥',0,83,.5,'s'],fuel:['剩余燃料 ≤',0,100,1,'%'],speed:['飞行速度 ≥',1,90,1,'u/s'],\n near:['接近天体',1,500,1,'u'],exit:['离开天体',1,500,1,'u'], closest:['越过近地点',1,500,1,'u'],\n event:['天象开始'],deploy:['组件已展开'],done:['上一条已执行']\n};\nconst actions={\n throttle:['引擎功率',0,100,5,'%'],mix:['燃料分配',0,100,5,'% 主推'],mode:['燃烧模式',modes],\n balance:['移动配重',-100,100,1,'%'],turn:['转向指令',-100,100,1,'%'],\n open:['展开组件'],close:['收起组件'],drop:['抛离组件'],off:['关闭引擎'],\n blink:['相位闪烁'],harvest:['收集星尘']\n};\nconst windows=['2033-09-15','2026-12-25','2019-06-15','2031-10-15','2034-01-15'].map(epoch);\nconst baseRules=()=>[\n {when:'time',n:3,body:5,do:'mix',v:85},\n {when:'time',n:6,body:5,do:'mode',v:0},\n {when:'near',n:165,body:5,do:'off',v:0},\n {when:'closest',n:160,body:5,do:'balance',v:35},\n {when:'near',n:225,body:0,do:'open',v:0}\n];\nconst phenomena=[\n ['太阳耀斑','向外的光压增强，展开光帆时影响更大','#ff994c'],\n ['离子风暴','引擎输出降至 62%，耗油速度不变','#a992ff'],\n ['星际尘流','受到阻力，收起组件可减轻影响','#f5c887'],\n ['极光充能','每秒补充 1.8 格燃料','#66f3dc']\n];\nfunction weather(seed){\n if(!seed)return [];\n function pick(n){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}\n const a=pick(4),b=(a+1+pick(3))%4;\n return [a,b].map((type,i)=>{const start=6+i*14+pick(6);return {type,start,end:start+4+pick(4)}})\n}\nconst newSeed=()=>1+Math.floor(Math.random()*1000000000);\nconst defaults=()=>({name:'游隼',station:0,objective:'free',tech:[],window:0,seed:2509,angle:-3,kick:16,engine:1,fuel:86,balance:0,module:0,throttle:50,rules:baseRules()});\nconst upgrades=[\n ['phase','折相棱镜',160,'部件','每次飞行可穿过一层地球光盾。'],\n ['harvest','星尘采集',100,'程序','解锁动作「收集星尘」，单次补充 28 格燃料。'],\n ['echo','幻影分身',180,'部件','抵消一次巡轨哨卫的碰撞。'],\n ['blink','相位闪烁',320,'程序','解锁动作「相位闪烁」，每次飞行可虚化 2.5 秒。'],\n ['anchor','潮汐锚',200,'部件','削弱地球引力脉冲的扰动 85%。'],\n ['memory','扩展指令集',140,'程序','程序容量从 8 块扩至 16 块。'],\n ['core','星核引擎',420,'部件','在制造台解锁第四种轻量引擎。'],\n ['screen','星云屏障',240,'部件','抵消离子风暴、星际尘流、冰晶逆流和磁暴涡旋。']\n];\nconst defensePhase=7;\nfunction defenses(){return {rings:2,guards:5,pulse:true,arc:1.34,rate:.844}}\nfunction shieldPhase(c,d,i,t){return .85*defensePhase+.44+i*1.77+t*d.rate*(i?-1:1)}\nfunction sentry(c,d,i,t){const a=i*TAU/d.guards-defensePhase-t*d.rate*.91;return {x:Math.cos(a)*47,y:Math.sin(a)*47}}\nfunction pulse(c,t){return Math.max(0,Math.sin(t*1.08+defensePhase))**3}\nfunction protection(c,s,d,ds,prev,row){\n if(d.rings===0||ds[3]>62||s.blink>s.t)return -1;\n const x=s.x-row[3].x,y=s.y-row[3].y;\n for(let i=0;i<d.rings;i++){\n  const r=28+9*i;\n  if(ds[3]<=r&&prev[3]>r&&Math.abs(Math.sin(Math.atan2(y,x)-shieldPhase(c,d,i,s.t)))<Math.sin(d.arc)){\n   if(c.tech.includes('phase')&&!s.phaseUsed)s.phaseUsed=true;else return 10\n  }\n }\n if(ds[3]<40||ds[3]>54)return -1;\n for(let i=0;i<d.guards;i++){\n  const q=sentry(c,d,i,s.t);\n  if(Math.hypot(x-q.x,y-q.y)<6){\n   if(c.tech.includes('echo')&&s.echoUsed==null)s.echoUsed=i;\n   if(s.echoUsed!==i)return 11;\n  }\n }\n return -1\n}\n\nconst ephemeris=new Map();\nfunction positions(win){\n if(!ephemeris.has(win)){\n  if(ephemeris.size>=3)ephemeris.delete(ephemeris.keys().next().value);\n  const table=[];\n  for(let i=0;i<=END/DT+1;i++)table.push(planets.map(b=>orbit(b,i*DT,windows[win])));\n  ephemeris.set(win,table);\n }\n return ephemeris.get(win)\n}\nfunction initial(c,p){\n const a=Math.atan2(sunY-p.y,sunX-p.x)+c.angle*deg;\n const station=stationOf(c),h=a+station.offset*deg,kick=c.kick+station.boost;\n return {x:p.x+Math.cos(h)*17.2,y:p.y+Math.sin(h)*17.2,vx:p.vx+Math.cos(a)*kick,vy:p.vy+Math.sin(a)*kick,\n  fuel:Math.min(100,c.fuel+station.supply),used:0,balance:c.balance,throttle:c.throttle,mix:100,turn:0,open:false,dropped:false,spent:false,mode:1,t:0,fired:0};\n}\nfunction fireRule(s,r,c){\n switch(r.do){\n  case 'blink':if(c.tech.includes('blink')&&!s.blink)s.blink=s.t+2.5;break;\n  case 'harvest':if(c.tech.includes('harvest')&&!s.harvest){s.harvest=true;s.fuel=Math.min(100,s.fuel+28)}break;\n  case 'off':s.throttle=0;break;\n  case 'open':\n   if(s.dropped)break;\n   s.open=true;\n   if(c.module===2&&!s.spent){s.fuel=Math.min(100,s.fuel+24);s.spent=true}\n   break;\n  case 'close':s.open=false;break;\n  case 'drop':s.dropped=true;s.open=false;break;\n  default:s[r.do]=r.v;\n }\n}\nfunction checkRules(c,s,ds,prev,events){\n for(let i=0;i<c.rules.length;i++){\n  const r=c.rules[i];\n  if(r.disabled||s.fired&(1<<i))continue;\n  const d=ds[r.body],last=prev[r.body];\n  let yes=false;\n  switch(r.when){\n   case 'time':yes=s.t>=r.n-1e-6;break;\n   case 'speed':yes=Math.hypot(s.vx,s.vy)>=r.n;break;\n   case 'fuel':yes=s.fuel<=r.n;break;\n   case 'near':yes=d<=r.n;break;\n   case 'exit':yes=last<=r.n&&d>r.n;break;\n   case 'closest':yes=d<=r.n&&last<d&&prev.minima[r.body]===last;break;\n   case 'deploy':yes=s.open;break;\n   case 'event':yes=s.event>=0&&(r.n===-1||s.event===r.n);break;\n   case 'done':yes=i>0&&!!(s.fired&(1<<(i-1)));break;\n  }\n  if(yes){\n   fireRule(s,r,c);s.fired|=1<<i;\n   events.push({i,t:s.t,x:s.x,y:s.y});\n  }\n }\n}\nfunction gravity(s,row,out){\n let ax=0,ay=0;\n for(let i=0;i<planets.length;i++){\n  const b=planets[i],dx=row[i].x-s.x,dy=row[i].y-s.y,r2=Math.max(dx*dx+dy*dy,b.r*b.r);\n  const k=b.mu/(r2*Math.sqrt(r2));ax+=k*dx;ay+=k*dy\n }\n for(let i=10;i<row.length;i++){\n  const b=catalog[i],dx=row[i].x-s.x,dy=row[i].y-s.y,d2=dx*dx+dy*dy+(row[i].z||0)**2;\n  if(d2>=b.reach*b.reach)continue;\n  const r2=Math.max(b.r*b.r,d2),k=b.mu*minorFalloff(b,d2)/(r2*Math.sqrt(r2));\n  ax+=k*dx;ay+=k*dy\n }\n out.x=ax;out.y=ay;\n}\nfunction flightMass(c,s){return engines[c.engine].weight+.0034*s.fuel+(s.dropped?0:c.module===2?.24:.10)}\nfunction push(c,s){\n const engine=engines[c.engine],mass=flightMass(c,s);\n const heat=[.73,1,1.38][s.mode],cost=[.51,1,1.94][s.mode];\n const speed=Math.hypot(s.vx,s.vy)||1,nx=s.vx/speed,ny=s.vy/speed;\n const steer=s.turn/100,mix=s.mix/100,wing=s.open&&c.module===1;\n const demand=DT*engine.use*cost*s.throttle/100*(.72+.28*mix+Math.abs(steer)*.24+(wing?.1:0));\n const fraction=demand?Math.min(1,s.fuel/demand):0;\n const power=DT*engine.force*heat*s.throttle/100*fraction/mass*(s.event===1&&!c.tech.includes('screen')?.62:1);\n const along=power*mix*(1-.10*Math.abs(s.balance)/100);\n const across=power*(.15+1.6*(1-mix))*(steer+s.balance/230)*(wing?2.25:1)*(1-s.balance*.0035);\n s.vx+=along*nx-across*ny;s.vy+=along*ny+across*nx;\n s.used+=Math.min(s.fuel,demand);s.fuel=Math.max(0,s.fuel-demand);\n if(s.event===3)s.fuel=Math.min(100,s.fuel+1.8*DT);\n if(s.event===2&&!c.tech.includes('screen')){const k=1-DT*(s.open?.023:.009);s.vx*=k;s.vy*=k}\n if(s.event===0){\n  const x=s.x-sunX,y=s.y-sunY,k=DT*(s.open&&c.module===0?1.5:.46)/Math.max(50,Math.hypot(x,y));\n  s.vx+=x*k;s.vy+=y*k\n }\n if(s.open&&c.module===0){\n  const dx=s.x-sunX,dy=s.y-sunY,r=Math.max(60,Math.hypot(dx,dy));\n  const k=DT*12400/(mass*r*r*r);\n  s.vx+=dx*k;s.vy+=dy*k;\n }\n}\n// One deterministic velocity-Verlet simulation is shared by the trajectory,\n// timeline and launch. Success is solely first contact with the moving Earth.\nfunction simulate(c,extra=null,brief=false){\n const circuit=c.circuit?circuitRunner(c):null;\n let signals=null;\n const table=positions(c.window),s=initial(c,table[0][9]),a={},def=defenses(c);\n const frames=[],events=[],passes=[],influence=new Map(),alerts=weather(c.seed);\n if(extra)alerts.push({...extra,unexpected:true});\n alerts.sort((a,b)=>a.start-b.start);\n const tracker=taskTracker(c);\n let targetGap=Infinity,targetT=0;\n let closest=Infinity,closestT=0,first=-1,boost=0,assist=null;\n const win=windows[c.window];\n let ds=new Array(catalog.length),prev=new Array(catalog.length).fill(Infinity);\n const minima=new Array(catalog.length).fill(Infinity);prev.minima=minima;\n let row=fillBodies([],table[0],0,win),other=[],oldX=s.x,oldY=s.y;\n for(let k=0;k<=END/DT;k++){\n  s.t=k*DT;s.moonGap=s.rockGap=Infinity;\n  s.event=-1;\n  for(const e of alerts)if(s.t>=e.start&&s.t<e.end)s.event=e.type;\n  for(let i=0;i<row.length;i++){\n   const b=catalog[i],dx=row[i].x-s.x,dy=row[i].y-s.y;\n   const d=i<10?Math.hypot(dx,dy):Math.sqrt(dx*dx+dy*dy+row[i].z**2);ds[i]=d;\n   if(i>=10){\n    const contact=d<=b.r||(k&&(b.kind==='moon'?moonSweep(b,s,other,row,oldX,oldY,win,prev[i]):crossedMinor(oldX,oldY,other[i],dx,dy,b)));\n    const gap=contact?0:d-b.r;\n    if(b.kind==='moon'&&gap<s.moonGap){s.moonGap=gap;s.moonId=i}\n    if(b.kind==='asteroid'&&gap<s.rockGap){s.rockGap=gap;s.rockId=i}\n    if(first<0&&contact)first=i+2\n   }else if(d<=b.r)first=i;\n   if(i===3&&d<closest){closest=d;closestT=s.t}\n   if(i===0||i===9||i===3)continue;\n   const limit=i<10?b.r*4.5:b.reach;\n   if(d<limit){\n    if(!influence.has(i))influence.set(i,{body:i,gain:0,min:Infinity,work:0,speed:Math.hypot(s.vx,s.vy)});\n    const pass=influence.get(i);\n    if(d<pass.min){pass.min=d;pass.t=s.t;pass.x=s.x;pass.y=s.y}\n    // Credit work by this moving body only; engine thrust is excluded.\n    const g=DT*b.mu*(i<10?1:minorFalloff(b,d*d))/Math.max(d,b.r)**3;\n    pass.work+=g*(dx*row[i].vx+dy*row[i].vy+(i>=10?row[i].z*row[i].vz:0));\n    pass.gain=Math.sqrt(Math.max(0,pass.speed**2+2*pass.work))-pass.speed;\n    if(d>pass.min+3&&pass.gain>boost){boost=pass.gain;assist=i}\n   }else if(influence.has(i)){\n    const pass=influence.get(i);passes.push({...pass,end:s.t});influence.delete(i);\n    if(pass.gain>boost){boost=pass.gain;assist=i}\n   }\n  }\n  if(!s.moonPass||s.moonGap<s.moonPass.gap)s.moonPass={id:s.moonId,gap:s.moonGap,t:s.t};\n  if(!s.rockPass||s.rockGap<s.rockPass.gap)s.rockPass={id:s.rockId,gap:s.rockGap,t:s.t};\n  s.inBelt=ds[0]>=beltInner&&ds[0]<=beltOuter;\n  if(first<0){\n   if(circuit){s.boost=boost;signals=circuit(s,ds,prev,events,row)}\n   else checkRules(c,s,ds,prev,events);\n  }\n  if(first<0)first=protection(c,s,def,ds,prev,row);\n  tracker.observe(s,ds,first,boost);\n  if(s.targetDist<targetGap){targetGap=s.targetDist;targetT=s.t}\n  const last=first>=0||k===END/DT||Math.hypot(s.x-sunX,s.y-sunY)>980;\n  if((!brief&&k%3===0)||last)frames.push({...s,values:!brief&&signals?{...signals}:undefined,dist:Math.max(0,ds[3]-planets[3].r),speed:Math.hypot(s.vx,s.vy),boost,assist});\n  if(last)break;\n  for(let i=0;i<ds.length;i++)minima[i]=Math.min(minima[i],ds[i]);\n  const swap=prev;prev=ds;ds=swap;prev.minima=minima;\n  gravity(s,row,a);s.vx+=a.x*DT*.5;s.vy+=a.y*DT*.5;\n  if(s.event>=4)applyWeather(c,s);\n  push(c,s);\n  if(def.pulse&&ds[3]<125){\n   const k=DT*6*pulse(c,s.t)*(1-ds[3]/125)*(c.tech.includes('anchor')?.15:1)/ds[3];\n   s.vx+=(s.x-row[3].x)*k;s.vy+=(s.y-row[3].y)*k\n  }\n  oldX=s.x;oldY=s.y;s.x+=s.vx*DT;s.y+=s.vy*DT;\n  const prior=row;row=fillBodies(other,table[k+1],(k+1)*DT,win);other=prior;\n  gravity(s,row,a);s.vx+=a.x*DT*.5;s.vy+=a.y*DT*.5;\n }\n const last=frames[frames.length-1];\n return {frames,events,passes,alerts,last,first,closest:Math.max(0,closest-planets[3].r),closestT,targetGap,targetT,boost,assist,won:last.achieved,awards:tracker.awards};\n}\n\n// Mean Kepler elements (JPL SSD) and sidereal days (NASA/NSSDC, see README).\n// Angles are in degrees. The two-body model is not a Horizons ephemeris.\nconst minorBodies=[],beltDust=[],beltInner=scaleDistance(2.1),beltOuter=scaleDistance(3.3);\n{\n // parent,name,r,tint,NAIF ID,English name,P,a,e,ω,M0,i,Ω,days past J2000,plane,pole α,δ\n const moons=[\n [3,\"月球\",3.1,\"#cbd4de\",301,\"Moon\",27.321661,384400,0.0554,318.15,135.27,5.16,125.08,0,\"ecliptic\",null,null],\n [4,\"火卫一\",1.15,\"#bc9981\",401,\"Phobos\",0.31891,9375,0.015,216.3,189.7,1.1,169.2,0,\"Laplace\",317.7,52.9],\n [4,\"火卫二\",0.9,\"#d9bfa6\",402,\"Deimos\",1.262441,23457,0,0,205,1.8,54.3,0,\"Laplace\",316.6,53.5],\n [5,\"木卫一\",2.25,\"#ffce63\",501,\"Io\",1.769138,421800,0.004,49.1,330.9,0,0,0,\"Laplace\",268.1,64.5],\n [5,\"木卫二\",2.05,\"#ddccab\",502,\"Europa\",3.551181,671100,0.009,45,345.4,0.5,184,0,\"Laplace\",268.1,64.5],\n [5,\"木卫三\",3.6,\"#ceb59e\",503,\"Ganymede\",7.154553,1070400,0.001,198.3,324.8,0.2,58.5,0,\"Laplace\",268.2,64.6],\n [5,\"木卫四\",3.25,\"#a59b95\",504,\"Callisto\",16.689017,1882700,0.007,43.8,87.4,0.3,309.1,0,\"Laplace\",268.7,64.8],\n [6,\"土卫一\",1.18,\"#c3c3c8\",601,\"Mimas\",0.942422,186000,0.02,160.4,275.3,1.6,66.2,0,\"Laplace\",40.6,83.5],\n [6,\"土卫二\",1.4,\"#b3e4fb\",602,\"Enceladus\",1.370218,238400,0.005,119.5,57,0,0,0,\"Laplace\",40.6,83.5],\n [6,\"土卫三\",1.68,\"#efdcd7\",603,\"Tethys\",1.887802,295000,0.001,335.3,0,1.1,273,0,\"Laplace\",40.6,83.5],\n [6,\"土卫四\",1.57,\"#ded9da\",604,\"Dione\",2.736916,377700,0.002,116,212,0,0,0,\"Laplace\",40.6,83.5],\n [6,\"土卫五\",1.86,\"#aba7a4\",605,\"Rhea\",4.517503,527200,0.001,44.3,31.5,0.3,133.7,0,\"Laplace\",40.6,83.5],\n [6,\"土卫六\",3.4,\"#e5ac53\",606,\"Titan\",15.945448,1221900,0.029,78.3,11.7,0.3,78.6,0,\"Laplace\",36.4,84],\n [6,\"土卫八\",1.77,\"#beb2a6\",608,\"Iapetus\",79.331002,3561700,0.028,254.5,74.8,7.6,86.5,0,\"Laplace\",288.7,78.9],\n [7,\"天卫五\",1.17,\"#a7b8c1\",705,\"Miranda\",1.413479,129846,0.001,154.8,73,4.4,100.9,0,\"equatorial\",257.311,-15.175],\n [7,\"天卫一\",1.71,\"#d4deec\",701,\"Ariel\",2.520379,190929,0.001,9.6,193.5,0,0,0,\"equatorial\",257.311,-15.175],\n [7,\"天卫二\",1.65,\"#9eafbb\",702,\"Umbriel\",4.144177,265986,0.004,183.4,253,0.1,174.8,0,\"equatorial\",257.311,-15.175],\n [7,\"天卫三\",2.11,\"#c4c6bf\",703,\"Titania\",8.705869,436298,0.002,184,68.1,0.1,29.5,0,\"equatorial\",257.311,-15.175],\n [7,\"天卫四\",1.98,\"#bfafa3\",704,\"Oberon\",13.463237,583511,0.002,132.2,143.6,0.1,76.8,0,\"equatorial\",257.311,-15.175],\n [8,\"海卫七\",0.92,\"#8e97a9\",807,\"Larissa\",0.554654,73600,0.001,222,215.1,0.2,317.4,0,\"equatorial\",299.36,43.46],\n [8,\"海卫八\",1.26,\"#a0a4a7\",808,\"Proteus\",1.122315,117700,0.001,357.2,297.4,0.6,355.5,0,\"equatorial\",299.36,43.46],\n [8,\"海卫一\",2.65,\"#c2d4ea\",801,\"Triton\",5.876854,354800,0,0,63,157.3,177.7,0,\"equatorial\",299.36,43.46],\n [8,\"海卫二\",1.1,\"#b3b8cb\",802,\"Nereid\",360.133039,5513900,0.751,296.8,318.5,5.1,319.5,7304.5,\"ecliptic\",null,null],\n [9,\"卡戎\",3.55,\"#c9bbb7\",901,\"Charon\",6.387222,19600,0,0,304.1,0,0,0,\"equatorial\",132.993,-6.163],\n [9,\"冥卫五\",0.78,\"#929fb5\",905,\"Styx\",20.16155,43200,0.025,322.5,358.1,0,0,0,\"equatorial\",132.993,-6.163],\n [9,\"冥卫二\",1.13,\"#cecbd8\",902,\"Nix\",24.85463,49300,0.015,31.4,338.2,0,0,0,\"equatorial\",132.993,-6.163],\n [9,\"冥卫四\",0.83,\"#b2aabf\",904,\"Kerberos\",32.16756,58300,0.01,32.1,276.1,0.4,314.3,0,\"equatorial\",132.993,-6.163],\n [9,\"冥卫三\",1.2,\"#d1cbd0\",903,\"Hydra\",38.20177,65200,0.009,139.3,335,0.3,114.3,0,\"equatorial\",132.993,-6.163]\n ];\n // One linear magnification per host in compressed space keeps the innermost\n // moon outside its enlarged planet. AU projection always uses aKm.\n const magnification=new Map();\n for(const [parent,name,r,tint,naif,english,period,aKm,e,argDeg,meanDeg,iDeg,nodeDeg,epochDay,frame,raDeg,decDeg] of moons){\n  const elements={aKm,e,argDeg,meanDeg,iDeg,nodeDeg,epochDay,frame,raDeg,decDeg};\n  const basis=orbitalBasis(elements);\n  if(!magnification.has(parent))magnification.set(parent,(planets[parent].r+2*r+2)/(aKm*(1-e)));\n  const orbitRadius=aKm*magnification.get(parent);\n  const dir=Math.sign(basis.P[0]*basis.Q[1]-basis.P[1]*basis.Q[0]);\n  minorBodies.push({id:10+minorBodies.length,kind:'moon',parent,name,english,naif,au:aKm/149597870.7,\n   elements,basis,orbitRadius,r,period,phase:meanDeg*deg,dir,tint,mu:+(.94*r*r).toFixed(4),reach:4*r+2})\n }\n // Main-belt bodies use a common fixed seed so an exported itinerary can be\n // replayed. Only the larger, catalogued rocks have a collision surface.\n let seed=37517;\n const roll=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);\n const named=[['谷神星',2.77,2.3],['灶神星',2.36,1.74],['智神星',2.772,1.66],['健神星',3.14,1.53]];\n const hues=['#b69e87','#a6a4a3','#b9b5aa','#c29e7a','#9895a0','#d0bead'];\n for(let i=0;i<548;i++){\n  const physical=i<36;\n  const [name,au,r]=named[i]||[physical?'主带 '+String(i-3).padStart(2,'0'):'微尘',\n   +(2.1+roll()*1.2).toFixed(5),+(physical?.76+.56*roll():.12+.37*roll()).toFixed(3)];\n  const phase=physical?((i*.61803399+roll()*.016)%1)*TAU:roll()*TAU;\n  const b={id:physical?10+minorBodies.length:-1,kind:'asteroid',parent:0,name,au,r,phase,\n   orbitRadius:scaleDistance(au),period:365.256*au**1.5,dir:1,tint:hues[Math.floor(roll()*hues.length)],\n   mu:physical?+(.62*r*r).toFixed(4):0,reach:physical?3.6*r:0};\n  (physical?minorBodies:beltDust).push(b)\n }\n}\nconst catalog=planets.concat(minorBodies);\n// P points to periapsis. Q points 90° ahead along the orbit.\n// The reference plane's ascending node is measured on the ICRF equator.\nfunction orbitalBasis({frame,iDeg,nodeDeg,argDeg,raDeg,decDeg}){\n const i=iDeg*deg,o=nodeDeg*deg,w=argDeg*deg,ra=raDeg*deg,dec=decDeg*deg;\n const co=Math.cos(o),so=Math.sin(o),ci=Math.cos(i),si=Math.sin(i);\n const cr=Math.cos(ra),sr=Math.sin(ra),cd=Math.cos(dec),sd=Math.sin(dec);\n const eps=23.439291111*deg,ce=Math.cos(eps),se=Math.sin(eps);\n function axis(u){\n  const c=Math.cos(u),s=Math.sin(u);\n  const x=c*co-s*so*ci,y=c*so+s*co*ci,z=s*si;\n  if(frame==='ecliptic')return [x,y,z];\n  const X=-sr*x-sd*cr*y+cd*cr*z;\n  const Y= cr*x-sd*sr*y+cd*sr*z;\n  const Z=cd*y+sd*z;\n  return [X,ce*Y+se*Z,-se*Y+ce*Z]\n }\n return {P:axis(w),Q:axis(w+Math.PI/2)}\n}\nconst moonFrames=new WeakMap();\nfunction moonBasis(b,win){\n let axes=moonFrames.get(win);\n if(!axes){axes=[];moonFrames.set(win,axes)}\n if(axes[b.id])return axes[b.id];\n const c=Math.cos(win.rotation),s=Math.sin(win.rotation);\n const map=([x,y,z])=>[c*x+s*y,s*x-c*y,z];\n return axes[b.id]={p:map(b.basis.P),q:map(b.basis.Q),minor:Math.sqrt(1-b.elements.e**2)}\n}\nfunction moonOffset(b,win,E){\n const {p,q,minor}=moonBasis(b,win),a=Math.cos(E)-b.elements.e,h=minor*Math.sin(E);\n return {x:a*p[0]+h*q[0],y:a*p[1]+h*q[1],z:a*p[2]+h*q[2]}\n}\nfunction lunarState(b,t,win,host,out){\n const {p,q,minor}=moonBasis(b,win),{e,epochDay}=b.elements;\n const n=TAU/b.period;\n const M=(b.phase+n*((win.day-epochDay)%b.period+daysPerTick*t))%TAU;\n let E=M;\n if(e)for(let j=0;j<9;j++){\n  const step=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));\n  E-=step;if(Math.abs(step)<1e-13)break\n }\n const c=Math.cos(E),s=Math.sin(E),a=b.orbitRadius;\n const x=a*(c-e),y=a*minor*s,k=a*n*daysPerTick/(1-e*c);\n out.x=host.x+x*p[0]+y*q[0];out.y=host.y+x*p[1]+y*q[1];out.z=x*p[2]+y*q[2];\n out.vx=host.vx+k*(minor*c*q[0]-s*p[0]);out.vy=host.vy+k*(minor*c*q[1]-s*p[1]);\n out.vz=k*(minor*c*q[2]-s*p[2]);\n return out\n}\nfunction minorAt(b,t,win,row,out={}){\n const p=row?row[b.parent]:orbit(planets[b.parent],t,win);\n if(b.kind==='moon')return lunarState(b,t,win,p,out);\n const omega=-b.dir*TAU/b.period;\n const a=win.rotation-b.phase+omega*(win.day+daysPerTick*t);\n const dx=Math.cos(a)*b.orbitRadius,dy=Math.sin(a)*b.orbitRadius;\n out.x=p.x+dx;out.y=p.y+dy;out.z=0;\n out.vx=p.vx-dy*omega*daysPerTick;out.vy=p.vy+dx*omega*daysPerTick;out.vz=0;\n return out\n}\n// Keep the shared major-planet tables small. Reuse two scratch rows for\n// adjacent integration steps, including the relative segment of each moon.\nfunction fillBodies(out,row,t,win){\n for(let i=0;i<planets.length;i++)out[i]=row[i];\n for(const b of minorBodies)out[b.id]=minorAt(b,t,win,row,out[b.id]);\n return out\n}\nfunction minorFalloff(b,d2){\n const f=Math.max(0,1-d2/(b.reach*b.reach));\n return f*f\n}\nfunction crossedMinor(px,py,q,x,y,b,z=0){\n const a=q.x-px,c=q.y-py,h=q.z||0,r=b.r;\n if((x>r&&a>r)||(x< -r&&a< -r)||(y>r&&c>r)||(y< -r&&c< -r)||(z>r&&h>r)||(z< -r&&h< -r))return false;\n const dx=x-a,dy=y-c,dz=z-h;\n const t=clamp(-(a*dx+c*dy+h*dz)/(dx*dx+dy*dy+dz*dz||1),0,1);\n return (a+t*dx)**2+(c+t*dy)**2+(h+t*dz)**2<=r*r\n}\n// Bound curvature by the minimum orbital radius. A straight segment can\n// cut across a planet when one physics step spans 113° of a fast orbit.\n// Only subdivide close passes. Integrate the moon's force over that same\n// interval, correcting the endpoint trapezoid in the Verlet velocity.\nfunction moonSweep(b,s,prev,next,px,py,win,previousD){\n const q=prev[b.id],p=next[b.id],h=prev[b.parent],g=next[b.parent];\n const dx=(g.x-h.x)-(s.x-px),dy=(g.y-h.y)-(s.y-py);\n const e=b.elements.e,n=TAU*daysPerTick*DT/b.period;\n const travel=b.orbitRadius*n*Math.sqrt((1+e)/(1-e))+Math.abs(dx)+Math.abs(dy);\n if(previousD>b.reach+travel)return false;\n const steps=Math.ceil(Math.max(travel/b.r, n*Math.sqrt(b.orbitRadius/(.12*b.r))/(1-e)));\n if(steps<=1)return crossedMinor(px,py,q,p.x-s.x,p.y-s.y,b,p.z);\n const start=s.t-DT;\n const point={},host={vx:0,vy:0},last={x:q.x-px,y:q.y-py,z:q.z};\n let ax=0,ay=0;\n for(let j=0;j<=steps;j++){\n  const u=j/steps;\n  host.x=h.x+u*(g.x-h.x);host.y=h.y+u*(g.y-h.y);\n  const m=j===0?q:j===steps?p:lunarState(b,start+u*DT,win,host,point);\n  const x=m.x-px-u*(s.x-px),y=m.y-py-u*(s.y-py),z=m.z;\n  if(j&&crossedMinor(0,0,last,x,y,b,z))return true;\n  const r2=x*x+y*y+z*z;\n  if(r2<b.reach*b.reach){\n   const weight=(j===0||j===steps)?(.5/steps-.5):1/steps;\n   const k=DT*weight*b.mu*minorFalloff(b,r2)/Math.max(b.r,Math.sqrt(r2))**3;\n   ax+=x*k;ay+=y*k\n  }\n  last.x=x;last.y=y;last.z=z\n }\n s.vx+=ax;s.vy+=ay;\n return false\n}\n\n// Fictional traffic. Bearings are layout choices on the opening chart.\n// All windows use the same phase convention and clock as minorAt().\nconst fleet=[];\nfunction isFleet(b){\n return b?.kind==='satellite'||b?.kind==='ship'||b?.kind==='warship'\n}\n{\n const start=windows[0];\n const types={\n  satellite:['人造卫星','#68ebd6'],ship:['宇宙飞船','#a9baff'],warship:['太空军舰','#ff8a95']\n };\n // Kind, name, host, radius (u), period (game days), starting bearing,\n // direction, hull radius (u), reward. Append only, to preserve saved IDs.\n const routes=[\n  ['satellite','极夜中继星',9,39,127,59,1,4.2,270],\n  ['satellite','蓝湾观测星',3,59,115,126,1,3.2,653],\n  ['satellite','赤土测绘星',4,41,83,206,-1,3.5,518],\n  ['satellite','光环信标',6,78,179,234,1,4,608],\n  ['ship','白鹭号',9,55,198,-66,-1,5.4,383],\n  ['ship','向日葵号',5,94,330,-106,1,5.8,630],\n  ['ship','信风号',0,328,1820,-46,1,6.4,810],\n  ['ship','远帆号',8,83,288,-155,-1,5.8,698],\n  ['warship','长城号',9,73,272,92,1,6.8,495],\n  ['warship','玄武号',5,118,472,136,-1,6.8,788],\n  ['warship','守望号',0,456,2930,212,1,7.5,720],\n  ['warship','曙光号',3,88,338,15,-1,6.6,990]\n ];\n for(const [kind,name,parent,orbitRadius,period,bearing,dir,r,bounty] of routes){\n  const [role,tint]=types[kind];\n  const moon=minorBodies.find(m=>m.kind==='moon'&&m.parent===parent);\n  const au=moon?orbitRadius*moon.au/moon.orbitRadius:scaleDistance(orbitRadius,compressed,AU);\n  const phase=start.rotation-bearing*deg-dir*TAU*(start.day%period)/period;\n  const b={id:catalog.length,name,kind,role,parent,orbitRadius,period,phase,dir,au,r,bounty,tint,\n   mu:0,reach:r};\n  fleet.push(b);minorBodies.push(b);catalog.push(b)\n }\n}\n\n// Pluto outposts share the abandoned ice field, cargo and research score.\n// Only the launch offset and station bonus affect the simulation.\nconst launchFee=100,startingCash=300;\nconst stations=[\n ['冥原',0,0,0,0,'标准弹射，朝向与发射角一致','#ff9148'],\n ['冰脊',20,12,1.5,0,'起点偏右 12°，初速 +1.5 u/s','#66d8ff'],\n ['极光',50,-15,0,18,'起点偏左 15°，补充 18 格燃料','#63efc2'],\n ['暮湾',95,24,3,0,'起点偏右 24°，初速 +3 u/s','#c4a0ff'],\n ['星冠',160,-24,3,18,'起点偏左 24°，初速 +3 u/s，补充 18 格燃料','#ffcb66']\n].map(([name,merit,offset,boost,supply,desc,color],id)=>({id,name,merit,offset,boost,supply,desc,color}));\nconst stationOf=c=>stations[c.station]||stations[0];\nconst contracts=new Map();\nfunction contract(id,name,goal,cash,merit,group,body=null){\n if(!id.startsWith('body:')){\n  cash=Math.round(cash*.25);\n  merit=Math.max(1,Math.floor(merit/4))\n }\n contracts.set(id,{id,name,goal,cash,merit,group,body})\n}\ncontract('belt','主带勘探','进入火星与木星之间的小行星带',65,6,'区域勘探');\ncontract('outer','外缘测绘','日距缩至 490 u 以内',24,2,'区域勘探');\ncontract('giants','巨行星区','日距缩至 355 u 以内',32,3,'区域勘探');\ncontract('inner','内圈采样','日距缩至 210 u 以内',50,5,'区域勘探');\ncontract('corona','日冕观测','日距缩至 95 u 以内',85,7,'区域勘探',0);\ncontract('earthScan','地球侦察','进入地球中心 95 u 内',95,9,'区域勘探',3);\nconst scanRanges=[[1,36],[2,46],[4,50],[5,90],[6,75],[7,65],[8,65]];\nfor(const [body,range] of scanRanges)\n contract('scan:'+body,planets[body].name+'测绘','进入'+planets[body].name+'中心 '+range+' u 内',75,6,'行星测绘',body);\ncontract('moon','卫星取样','与天然卫星的表面净距小于 5 u',48,4,'飞行研究');\ncontract('dust','主带取样','与小行星的表面净距小于 5 u',60,5,'飞行研究');\ncontract('assist','引力弹弓','引力助推达到 0.05 u/s',65,6,'飞行研究');\ncontract('anomaly','天象记录','观测到两次不同天象',38,3,'飞行研究');\ncontract('speed','极速测试','速度达到 38 u/s',40,3,'飞行研究');\ncontract('coast','静默滑行','连续关闭引擎飞行 8 秒',36,3,'飞行研究');\ncontract('long','长航记录','飞行达到 45 秒',45,4,'飞行研究');\ncontract('body:3','命中地球','穿过地球全部防线并接触地表',1200,90,'地球防线',3);\nfor(const b of minorBodies){\n if(isFleet(b))contract('body:'+b.id,'击毁'+b.name,'撞击'+b.role+' · '+b.name,b.bounty,\n  ({satellite:9,ship:13,warship:19})[b.kind],b.role,b.id);\n else if(b.kind==='asteroid')contract('body:'+b.id,'击碎'+b.name,'撞击主带小行星 · '+b.name,b.id<42?210:140,b.id<42?16:12,'小行星',b.id)\n}\nfor(const b of catalog){\n if(b.id===9||contracts.has('body:'+b.id))continue;\n contract('body:'+b.id,'抵达'+b.name,'接触'+b.name+'表面',b.kind==='moon'?45:55,3,b.kind==='moon'?'天然卫星':'行星与太阳',b.id)\n}\nconst openFlight={id:'free',name:'自由飞行',goal:'未指定目标',body:null};\nconst objectiveFor=c=>c.objective?.startsWith('body:')&&contracts.get(c.objective)||openFlight;\nconst flightCost=c=>launchFee+upgrades.reduce((v,[k,,price])=>v+(c.tech.includes(k)?price:0),0);\nfunction objectiveBody(c){\n const id=objectiveFor(c).body;\n return id===null?null:catalog[id]\n}\nfunction taskTracker(c){\n const main=objectiveFor(c),target=objectiveBody(c),awards=[],seen=new Set(),cost=flightCost(c);\n let pay=0,merit=0,won=false,coast=null,weatherMask=0;\n function grant(id,t){\n  if(seen.has(id))return;\n  const task=contracts.get(id);if(!task)return;\n  const selected=main.id===id;\n  const cash=task.cash,points=task.merit;\n  seen.add(id);pay+=cash;merit+=points;\n  if(selected)won=true;\n  awards.push({id,name:task.name,t,cash,merit:points,selected})\n }\n function observe(s,ds,first,boost){\n  const t=s.t;\n  if(ds[0]<=490)grant('outer',t);\n  if(ds[0]<=355)grant('giants',t);\n  if(s.inBelt)grant('belt',t);\n  if(ds[0]<=210)grant('inner',t);\n  if(ds[0]<=95)grant('corona',t);\n  if(ds[3]<=95)grant('earthScan',t);\n  for(const [id,r] of scanRanges)if(ds[id]<=r)grant('scan:'+id,t);\n  if(s.moonGap<5)grant('moon',t);\n  if(s.rockGap<5)grant('dust',t);\n  if(boost>=.05)grant('assist',t);\n  if(s.event>=0)weatherMask|=1<<s.event;\n  if(weatherMask&(weatherMask-1))grant('anomaly',t);\n  if(Math.hypot(s.vx,s.vy)>=38)grant('speed',t);\n  if(!s.throttle)coast??=t;else coast=null;\n  if(coast!==null&&t-coast>=8-1e-6)grant('coast',t);\n  if(t>=45)grant('long',t);\n  if((first>=0&&first<10)||first>=12)grant('body:'+(first<10?first:first-2),t);\n  if(!target)won=pay>=cost;\n  s.bounty=pay;s.merit=merit;s.completed=awards.length;s.achieved=won;\n  s.targetDist=target&&target.id>=10&&first===target.id+2?0:Math.max(0,ds[target?.id??3]-(target||planets[3]).r)\n }\n return {awards,observe}\n}\n\n// The first four entries and their effects belong to the regular forecast.\nphenomena.push(\n ['彗尾顺流','沿航向加速 0.74 u/s²，不耗燃料','#68f1ca'],\n ['冰晶逆流','减速 0.56 u/s²，展开组件时增至 1.18 u/s²','#9cdcff'],\n ['引力回潮','额外向太阳加速 0.60 u/s²','#ffc875'],\n ['磁暴涡旋','航向每秒顺时针偏转 1.25°，关闭引擎时降至 0.45°','#e09aff'],\n ['逆旋星风','航向每秒逆时针偏转 0.5°，展开偏转翼时加倍','#6ccaff'],\n ['日冕横波','绕太阳沿顺时针切线方向加速 0.36 u/s²','#ffac91'],\n ['星雾凝露','每秒回收 3 格燃料，展开组件时回收 6 格','#89efa9'],\n ['热蚀风','每秒损失 2.2 格燃料，关闭引擎时降至 0.6 格','#ff8586']\n);\n\nfunction weatherBlocked(type){\n return type===1||type===2||type===5||type===7\n}\n\n// Each branch is an alternative flight. Stratify times across the gaps in\n// the forecast, then shuffle which effect occurs in each slot.\nfunction weatherCases(seed){\n const cases=Array(16).fill(null);\n if(!seed)return cases;\n const [a,b]=weather(seed);\n let state=(seed^0x4f524249)>>>0;\n const draw=n=>{\n  state=(Math.imul(state,1664525)+1013904223)>>>0;\n  return Math.floor(state/4294967296*n)\n };\n const types=[4,5,6,7,8,9,10,11];\n // The regular forecast guarantees at least 3 s before a and 2 s between\n // a and b. A late slot is used only if it fits before flight second 30.\n const gaps=[[3,a.start,3],[a.end,b.start,b.end<=28?3:5]];\n if(b.end<=28)gaps.push([b.end,30,2]);\n let k=8;\n for(const [lo,hi,count] of gaps){\n  for(let i=0;i<count;i++){\n   const duration=2+draw(1+Math.min(4,(hi-lo-2)*4))/4;\n   const slots=(hi-lo-duration)*4+1;\n   const start=lo+Math.floor((i+draw(1024)/1024)*slots/count)/4;\n   const type=types.splice(draw(types.length),1)[0];\n   cases[k++]={type,start,end:start+duration}\n  }\n }\n return cases\n}\n\n// Called once per physics step, after circuit evaluation and before push().\nfunction applyWeather(c,s){\n const type=s.event;\n if(type<4||weatherBlocked(type)&&c.tech.includes('screen'))return;\n switch(type){\n  case 4:case 5:{\n   const speed=Math.hypot(s.vx,s.vy);\n   if(!speed)break;\n   const accel=type===4?.74:s.open?-1.18:-.56;\n   const scale=Math.max(0,1+DT*accel/speed);\n   s.vx*=scale;s.vy*=scale;\n   break\n  }\n  case 6:case 9:{\n   const x=s.x-sunX,y=s.y-sunY,r=Math.hypot(x,y)||1;\n   if(type===6){s.vx-=DT*.6*x/r;s.vy-=DT*.6*y/r}\n   else {s.vx-=DT*.36*y/r;s.vy+=DT*.36*x/r}\n   break\n  }\n  case 7:case 8:{\n   // Exact rotations preserve speed. Positive y points down in the map.\n   const rate=type===7?(s.throttle>0?1.25:.45):(s.open&&c.module===1?-1:-.5);\n   const w=rate*deg*DT,cos=Math.cos(w),sin=Math.sin(w),vx=s.vx;\n   s.vx=vx*cos-s.vy*sin;s.vy=vx*sin+s.vy*cos;\n   break\n  }\n  case 10:s.fuel=Math.min(100,s.fuel+DT*(s.open?6:3));break;\n  case 11:{\n   const loss=Math.min(s.fuel,DT*(s.throttle>0?2.2:.6));\n   s.fuel-=loss;s.used+=loss;\n   break\n  }\n }\n}\n\nfunction weatherInfo(){\n return {\n  branches:16,weight:1/16,forecastOnly:8,\n  rule:'种子为 0 时全程晴空。否则保留两次预报，8 个分支仅有预报，其余 8 个分支各额外出现一种编号 4–11 的天象。额外天象出现在飞行第 3–30 秒内的预报空档，持续 2–3 秒。',\n  trigger:'飞行时间满足 start ≤ t < end 时 event 为天象编号，否则为 -1。when.event 的 n=-1 代表任意天象。屏障抵消效果但保留触发信号。',\n  physics:'额外效果在每步程序执行后、引擎计算前施加。地图向右为 +x，向下为 +y。关闭引擎指 throttle=0。燃料限制在 0–100，热蚀损失计入已耗燃料。',\n  screenBlocks:phenomena.map((_,i)=>i).filter(weatherBlocked),\n  effects:phenomena.map(([name,effect],type)=>({type,name,effect}))\n }\n}\n\n// There are exactly 16 equally likely outcomes. Share identical branches\n// instead of estimating the rate from a noisy sample of repeated launches.\nfunction evaluateWeather(c,nominal){\n const paths=weatherCases(c.seed);\n const groups=new Map();\n for(const extra of paths){\n  if(!groups.has(extra))groups.set(extra,0);\n  groups.set(extra,groups.get(extra)+1)\n }\n const results=[];\n let hits=0;\n for(const [extra,weight] of groups){\n  const trial=!extra&&nominal?nominal:simulate(c,extra,true);\n  if(trial.won)hits+=weight;\n  results.push({extra,weight,first:trial.first,won:trial.won,closest:+trial.closest.toFixed(3),\n   targetGap:+trial.targetGap.toFixed(3),targetTime:+trial.targetT.toFixed(3),\n   cash:trial.last.bounty,merit:trial.last.merit,\n   closestTime:+trial.closestT.toFixed(3),duration:+trial.last.t.toFixed(3),fuel:+trial.last.fuel.toFixed(2)})\n }\n const mean=k=>results.reduce((n,r)=>n+r[k]*r.weight,0)/paths.length;\n return {hits,total:paths.length,percent:100*hits/paths.length,expectedCash:mean('cash'),expectedMerit:mean('merit'),results}\n}\n\n// The circuit is plain data. No script input or external runtime is needed.\nconst circuitSpec={when:{},param:{},math:{},logic:{},act:{}};\nconst graphNames={when:'触发条件',param:'参数与传感器',math:'数值运算',logic:'逻辑与时序',act:'执行动作'};\nconst graphColors={when:'#6ab8ff',param:'#60e2c7',math:'#e8c568',logic:'#bba1ff',act:'#ff9457'};\nconst worldParam=[0,catalog.length-1,1,5];\n{\n const add=(kind,op,name,inputs,output,params={})=>circuitSpec[kind][op]={name,inputs,output,params};\n const real=[-9999,9999,.01,0];\n add('when','autoLaunch','自动发射',[],'bool');\n for(const [op,[title,min,max,step]] of Object.entries(conditions)){\n  if(op==='done')continue;\n  const value=({time:5,speed:22,fuel:30,near:150,exit:150,closest:160})[op];\n  const params=op==='event'?{n:[-1,phenomena.length-1,1,-1]}:op==='deploy'?{}:{n:[min,max,step,value]};\n  if(['near','exit','closest'].includes(op))params.body=worldParam;\n  add('when',op,title,[],'bool',params)\n }\n add('when','belt','位于小行星带',[],'bool');\n add('param','moonGap','最近卫星净距',[],'num');\n add('param','rockGap','最近小行星净距',[],'num');\n add('when','start','起飞时',[],'bool');\n add('when','coast','惯性滑行中',[],'bool');\n add('when','pulse','引力脉冲来袭',[],'bool');\n add('when','period','周期信号',[],'bool',{n:[.1,84,.1,3]});\n const params={\n  constant:'常数',time:'飞行时间',fuel:'剩余燃料',used:'已耗燃料',speed:'当前航速',vx:'横向速度',vy:'纵向速度',\n  distance:'距天体中心',height:'距天体表面',radial:'接近速度',gravity:'天体引力强度',total:'合引力大小',boost:'引力助推增速',\n  balance:'配重位置',throttle:'引擎功率',mix:'主推占比',turn:'转向力度',mode:'燃烧模式',mass:'当前总质量',\n  bounty:'已获资金',merit:'已获战功',event:'天象编号',open:'组件展开状态',pulse:'地球脉冲强度',shields:'光盾层数',guards:'哨卫数量'\n };\n for(const [op,title] of Object.entries(params)){\n  add('param',op,title,[],'num',op==='constant'?{v:[-9999,9999,.01,30]}:\n   ['distance','height','radial','gravity'].includes(op)?{body:[0,catalog.length-1,1,3]}:{})\n }\n for(const [op,title] of Object.entries({add:'相加',sub:'相减',mul:'相乘',div:'相除',min:'取较小值',max:'取较大值',mod:'取余数',abs:'绝对值',neg:'取反数',round:'四舍五入',clamp:'限制范围',switch:'数值选择'})){\n  const unary=['abs','neg','round','clamp'].includes(op);\n  add('math',op,title,op==='switch'?['bool','num','num']:unary?['num']:['num','num'],'num',\n   op==='clamp'?{n:real,v:[-9999,9999,.01,100]}:unary?{}:op==='switch'?{n:real,v:[-9999,9999,.01,100]}:{v:[-9999,9999,.01,1]})\n }\n for(const [op,title] of Object.entries({gt:'大于 >',ge:'大于等于 ≥',lt:'小于 <',le:'小于等于 ≤',eq:'等于',ne:'不等于'}))\n  add('logic',op,title,['num','num'],'bool',{v:[-9999,9999,.01,30]});\n for(const [op,title] of Object.entries({and:'与 · AND',or:'或 · OR',not:'非 · NOT',xor:'异或 · XOR',delay:'延时触发',hold:'持续满足',latch:'锁存',edge:'上升沿',fall:'下降沿',once:'首次脉冲',count:'计次触发'})){\n  add('logic',op,title,['and','or','xor'].includes(op)?['bool','bool']:['bool'],'bool',\n   ['delay','hold'].includes(op)?{n:[0,83,.1,2]}:op==='count'?{n:[1,100,1,2]}:{})\n }\n for(const [op,[title,min,max,step]] of Object.entries(actions)){\n  const value=({mode:1,throttle:70,mix:65,turn:30,balance:20})[op];\n  const p=op==='mode'?{v:[0,2,1,1]}:min!==undefined?{v:[min,max,step,value]}:{};\n  add('act',op,title,p.v?['bool','num']:['bool'],'bool',p)\n }\n}\nfunction nodeDefaults(kind,op){\n return Object.fromEntries(Object.entries(circuitSpec[kind][op].params).map(([key,range])=>[key,range[3]]))\n}\nfunction orderCircuit(circuit){\n const nodes=new Map(circuit.nodes.map(n=>[n.id,n])),visiting=new Set(),done=new Set(),ordered=[];\n const incoming=new Map();\n for(const e of circuit.edges){\n  if(!incoming.has(e.to))incoming.set(e.to,[]);\n  incoming.get(e.to).push(e.from)\n }\n const visit=id=>{\n  if(done.has(id))return;\n  if(visiting.has(id))throw Error('存在循环连线，请断开回路');\n  if(!nodes.has(id))throw Error('连线引用了不存在的节点');\n  visiting.add(id);\n  for(const a of incoming.get(id)||[])visit(a);\n  visiting.delete(id);ordered.push(nodes.get(id));done.add(id)\n };\n for(const n of nodes.values())visit(n.id);\n return ordered\n}\nfunction ensureCircuit(c){\n if(!c.circuit){\n  const nodes=[],edges=[];\n  let prev;\n  for(const [i,r] of c.rules.entries()){\n   const id=i*2+1,y=55+i*155;\n   if(r.when!=='done'){\n    const node={id,kind:'when',op:r.when,x:42,y};\n    for(const k in nodeDefaults('when',r.when))node[k]=r[k];\n    nodes.push(node)\n   }\n   const a={id:id+1,kind:'act',op:r.do,x:r.when==='done'?737:391,y};\n   if(r.disabled)a.disabled=true;\n   if(circuitSpec.act[r.do].params.v)a.v=r.v;\n   nodes.push(a);\n   if(r.when!=='done'||prev)edges.push({from:r.when==='done'?prev:id,to:a.id,port:0});\n   prev=a.id\n  }\n  c.circuit={nodes,edges}\n }\n const g=c.circuit;\n c.rules=orderCircuit(g).filter(n=>n.kind==='act').map(n=>{\n  const pred=g.nodes.find(q=>q.id===g.edges.find(e=>e.to===n.id&&e.port===0)?.from);\n  return {id:n.id,when:pred?.kind==='when'?pred.op:pred?.kind==='act'?'done':'logic',n:pred?.n??0,body:pred?.body??5,do:n.op,v:n.v??0,disabled:!!n.disabled||!pred}\n });\n return g\n}\nfunction circuitRunner(c){\n const g=c.circuit,values={},specs=orderCircuit(g).map(n=>{\n  const spec=circuitSpec[n.kind][n.op],src=spec.inputs.map((_,i)=>g.edges.find(e=>e.to===n.id&&e.port===i)?.from);\n  return {n,spec,src,key:c.rules.findIndex(r=>r.id===n.id),memo:{count:0}}\n });\n const def=defenses(c),force={};\n return function step(s,ds,prev,events,row){\n  const speed=Math.hypot(s.vx,s.vy);\n  for(const {n,spec,src,key,memo} of specs){\n   const id=n.id,op=n.op,k=n.body,b=row[k],d=ds[k],a=values[src[0]],y=values[src[1]]??n.v,z=values[src[2]];\n   let out=spec.output==='bool'?false:0;\n   if(n.disabled){values[id]=out;continue}\n   if(n.kind==='when'){\n    switch(op){\n     case 'autoLaunch':case 'start':out=s.t===0;break;\n     case 'time':out=s.t+1e-6>=n.n;break;\n     case 'speed':out=speed>=n.n;break;\n     case 'fuel':out=s.fuel<=n.n;break;\n     case 'near':out=d<=n.n;break;\n     case 'exit':out=prev[k]<=n.n&&d>n.n;break;\n     case 'closest':out=d<=n.n&&prev[k]<d&&prev.minima[k]===prev[k];break;\n     case 'event':out=s.event>=0&&(n.n===-1||s.event===n.n);break;\n     case 'deploy':out=s.open;break;\n     case 'coast':out=!s.throttle||s.fuel<=0;break;\n     case 'period':out=s.t>0&&Math.round(s.t/DT)%Math.round(n.n/DT)===0;break;\n     case 'belt':out=ds[0]>=beltInner&&ds[0]<=beltOuter;break;\n     case 'pulse':out=def.pulse&&ds[3]<125&&pulse(c,s.t)>.15;break;\n    }\n   }else if(n.kind==='param'){\n    switch(op){\n     case 'constant':out=n.v;break;\n     case 'time':out=s.t;break;\n     case 'speed':out=speed;break;\n     case 'distance':out=d;break;\n     case 'height':out=d-catalog[k].r;break;\n     case 'radial':out=((b.x-s.x)*(s.vx-b.vx)+(b.y-s.y)*(s.vy-b.vy)-(k>=10?b.z*b.vz:0))/Math.max(.01,d);break;\n     case 'gravity':out=catalog[k].mu*(k<10?1:minorFalloff(catalog[k],d*d))/Math.max(catalog[k].r,d)**2;break;\n     case 'total':gravity(s,row,force);out=Math.hypot(force.x,force.y);break;\n     case 'open':out=+s.open;break;\n     case 'mass':out=flightMass(c,s);break;\n     case 'shields':out=def.rings;break;\n     case 'guards':out=def.guards;break;\n     case 'pulse':out=def.pulse?pulse(c,s.t):0;break;\n     default:out=s[op]??0\n    }\n   }else if(n.kind==='math'&&a!==undefined){\n    switch(op){\n     case 'add':out=a+y;break;\n     case 'sub':out=a-y;break;\n     case 'mul':out=a*y;break;\n     case 'div':out=y===0?0:a/y;break;\n     case 'mod':out=y===0?0:a%y;break;\n     case 'min':out=Math.min(a,y);break;\n     case 'max':out=Math.max(a,y);break;\n     case 'abs':out=Math.abs(a);break;\n     case 'round':out=Math.round(a);break;\n     case 'neg':out=-a;break;\n     case 'clamp':out=clamp(a,Math.min(n.n,n.v),Math.max(n.n,n.v));break;\n     case 'switch':out=a?(values[src[1]]??n.n):(z??n.v);break;\n    }\n   }else if(n.kind==='logic'){\n    const rising=a&&!memo.was;\n    if(rising){memo.count++;memo.start=s.t;if(memo.first==null)memo.first=s.t}\n    switch(op){\n     case 'gt':out=a>y;break;case 'ge':out=a>=y;break;\n     case 'lt':out=a<y;break;case 'le':out=a<=y;break;\n     case 'eq':out=Math.abs(a-y)<1e-6;break;\n     case 'ne':out=a!==undefined&&Math.abs(a-y)>=1e-6;break;\n     case 'and':out=a&&y;break;\n     case 'or':out=a||y;break;\n     case 'xor':out=!!a!==!!y;break;\n     case 'not':out=a===false;break;\n     case 'edge':out=rising;break;\n     case 'fall':out=!a&&memo.was;break;\n     case 'once':out=rising&&memo.count===1;break;\n     case 'latch':out=memo.first!=null;break;\n     case 'delay':out=memo.first!=null&&s.t+1e-6>=memo.first+n.n;break;\n     case 'hold':out=a&&s.t+1e-6>=memo.start+n.n;break;\n     case 'count':out=memo.count>=n.n;break;\n    }\n    memo.was=a\n   }else if(n.kind==='act'){\n    const fired=!!(s.fired&(1<<key));\n    if(a&&(!fired||n.continuous&&spec.params.v)){\n     const r=c.rules[key],limit=spec.params.v;\n     let v=r.v;\n     if(limit&&src[1]!=null)v=clamp(Math.round(y/limit[2])*limit[2],limit[0],limit[1]);\n     fireRule(s,{do:r.do,v},c);\n     if(!fired){s.fired|=1<<key;events.push({i:key,t:s.t,x:s.x,y:s.y})}\n    }\n    out=n.continuous&&spec.params.v?!!a:!!(s.fired&(1<<key))\n   }\n   values[id]=spec.output==='bool'?!!out:clamp(out,-1e6,1e6)\n  }\n  return values\n }\n}\n\nself.onmessage=({data:{cfg,utc,id}})=>{\n if(windows[0].utc!==utc){windows[0]=epoch(utc);ephemeris.clear()}\n cfg.window=0;\n self.postMessage({id,report:evaluateWeather(cfg)})\n};";
+const trialSource="// Geometric heliocentric ecliptic coordinates. J2000 elements, AU / degrees.\n// JPL Solar System Dynamics, 1800–2050 model, https://ssd.jpl.nasa.gov/planets/approx_pos.html\n// Pluto row from the earlier nine-object table, https://gist.github.com/amkraft/7578514\nconst elementTable=[null,\n[.38709927,.20563593,7.00497902,252.2503235,77.45779628,48.33076593,.00000037,.00001906,-.00594749,149472.67411175,.16047689,-.12534081],\n[.72333566,.00677672,3.39467605,181.9790995,131.60246718,76.67984255,.00000390,-.00004107,-.00078890,58517.81538729,.00268329,-.27769418],\n[1.00000261,.01671123,-.00001531,100.46457166,102.93768193,0,.00000562,-.00004392,-.01294668,35999.37244981,.32327364,0],\n[1.52371034,.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891,.00001847,.00007882,-.00813131,19140.30268499,.44441088,-.29257343],\n[5.202887,.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-.00011607,-.00013253,-.00183714,3034.74612775,.21252668,.20469106],\n[9.53667594,.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-.0012506,-.00050991,.00193609,1222.49362201,-.41897216,-.28867794],\n[19.18916464,.04725744,.77263783,313.23810451,170.95427630,74.01692503,-.00196176,-.00004397,-.00242939,428.48202785,.40805281,.04240589],\n[30.06992276,.00859048,1.77004347,-55.12002969,44.96476227,131.78422574,.00026291,.00005105,.00035372,218.45945325,-.32241464,-.00508664],\n[39.48211675,.2488273,17.14001206,238.92903833,224.06891629,110.30393684,-.00031596,.00005170,.00004818,145.20780515,-.04062942,-.01183482]];\nconst AU=[0,.387,.723,1,1.524,5.203,9.54,19.19,30.07,39.48,100],compressed=[0,76,113,164,216,307,404,497,555,628,995];\nfunction scaleDistance(d,from=AU,to=compressed){\n let i=1;while(i<from.length-1&&from[i]<d)i++;\n return to[i-1]+(d-from[i-1])*(to[i]-to[i-1])/(from[i]-from[i-1]);\n}\nconst daysPerTick=6,rad=Math.PI/180,J2000=Date.UTC(2000,0,1,12);\nfunction heliocentric(id,day,E){\n if(!id)return {x:0,y:0,z:0};\n const row=elementTable[id],t=day/36525;\n const a=row[0]+row[6]*t,e=row[1]+row[7]*t,inc=rad*(row[2]+row[8]*t);\n const lon=rad*(row[3]+row[9]*t),peri=rad*(row[4]+row[10]*t),node=rad*(row[5]+row[11]*t);\n if(E===undefined){\n  const m=(lon-peri)%(2*Math.PI);E=m;\n  for(let k=0;k<6;k++)E-=(E-e*Math.sin(E)-m)/(1-e*Math.cos(E));\n }\n const x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E);\n const u=x*Math.cos(peri-node)-y*Math.sin(peri-node),v=x*Math.sin(peri-node)+y*Math.cos(peri-node);\n return {x:u*Math.cos(node)-v*Math.cos(inc)*Math.sin(node),y:u*Math.sin(node)+v*Math.cos(inc)*Math.cos(node),z:v*Math.sin(inc)};\n}\nfunction epoch(stamp){\n const utc=stamp.length===10?stamp+'T12:00:00Z':stamp;\n const day=(Date.parse(utc)-J2000)/86400000;\n const p=heliocentric(9,day);\n return {date:utc.slice(0,10),utc,day,rotation:3.31+Math.atan2(p.y,p.x)}\n}\nfunction plotPlanet(id,t,win,E){\n const p=heliocentric(id,win.day+t*daysPerTick,E),d=Math.hypot(p.x,p.y);\n const a=win.rotation-Math.atan2(p.y,p.x);\n const r=scaleDistance(d);\n return {x:sunX+r*Math.cos(a),y:sunY+r*Math.sin(a),au:Math.hypot(d,p.z),z:p.z};\n}\nfunction orbit(b,t,win){\n const o=plotPlanet(b.id,t,win),q=plotPlanet(b.id,t+.0001,win),p=plotPlanet(b.id,t-.0001,win);\n o.vx=(q.x-p.x)*5000;o.vy=(q.y-p.y)*5000;return o\n}\nfunction utcAt(win,t){return new Date(Math.round(J2000+(win.day+t*daysPerTick)*86400000)).toISOString().slice(0,19)+'Z'}\nfunction dateAt(win,t){return utcAt(win,t).slice(0,10)}\n\n// Styx Vector · fictional, compressed two-dimensional orbital sandbox.\n// All positions, gravity parameters, resources and velocities are game units.\nconst TAU=2*Math.PI,deg=Math.PI/180,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));\nconst sunX=715,sunY=332,DT=1/60,END=84;\nconst planets=[\n ['太阳',36,38500,'#ffb133'],['水星',7,70,'#b1a795'],\n ['金星',12,280,'#e69750'],['地球',15,630,'#3eb6ff'],\n ['火星',11,200,'#ef7b58'],['木星',34,14200,'#dfa06b'],\n ['土星',26,6700,'#f5d395'],['天王星',17,950,'#81d5df'],\n ['海王星',19,1300,'#5174f7'],['冥王星',16,155,'#b4a49e']\n].map(([name,r,mu,tint],id)=>({id,name,r,mu,tint}));\nconst engines=[\n {name:'离子引擎',short:'离子',force:.80,use:1.25,weight:.93,desc:'推力偏小，适合长时间巡航'},\n {name:'脉冲引擎',short:'脉冲',force:1.44,use:2.62,weight:1,desc:'推力均衡，适合分段点火'},\n {name:'裂隙引擎',short:'裂隙',force:2.36,use:4.75,weight:1.14,desc:'短时爆发，燃料消耗较快'},\n {name:'星核引擎',short:'星核',force:1.82,use:1.45,weight:.86,desc:'轻量星核，同时提升推力与续航'}\n];\nconst modules=[\n {name:'折叠光帆',desc:'展开后受到向外的太阳光压。'},\n {name:'偏转翼',desc:'展开后放大转向效果，消耗少量燃料。'},\n {name:'储能舱',desc:'展开后一次补充 24 格燃料。'}\n];\nconst modes=['节能','标准','过载'];\nconst conditions={\n time:['飞行时间 ≥',0,83,.5,'s'],fuel:['剩余燃料 ≤',0,100,1,'%'],speed:['飞行速度 ≥',1,90,1,'u/s'],\n near:['接近天体',1,500,1,'u'],exit:['离开天体',1,500,1,'u'], closest:['越过近地点',1,500,1,'u'],\n event:['天象开始'],deploy:['组件已展开'],done:['上一条已执行']\n};\nconst actions={\n throttle:['引擎功率',0,100,5,'%'],mix:['燃料分配',0,100,5,'% 主推'],mode:['燃烧模式',modes],\n balance:['移动配重',-100,100,1,'%'],turn:['转向指令',-100,100,1,'%'],\n open:['展开组件'],close:['收起组件'],drop:['抛离组件'],off:['关闭引擎'],\n blink:['相位闪烁'],harvest:['收集星尘']\n};\nconst windows=['2033-09-15','2026-12-25','2019-06-15','2031-10-15','2034-01-15'].map(epoch);\nconst baseRules=()=>[\n {when:'time',n:3,body:5,do:'mix',v:85},\n {when:'time',n:6,body:5,do:'mode',v:0},\n {when:'near',n:165,body:5,do:'off',v:0},\n {when:'closest',n:160,body:5,do:'balance',v:35},\n {when:'near',n:225,body:0,do:'open',v:0}\n];\nconst phenomena=[\n ['太阳耀斑','向外的光压增强，展开光帆时影响更大','#ff994c'],\n ['离子风暴','引擎输出降至 62%，耗油速度不变','#a992ff'],\n ['星际尘流','受到阻力，收起组件可减轻影响','#f5c887'],\n ['极光充能','每秒补充 1.8 格燃料','#66f3dc']\n];\nfunction weather(seed){\n if(!seed)return [];\n function pick(n){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}\n const a=pick(4),b=(a+1+pick(3))%4;\n return [a,b].map((type,i)=>{const start=6+i*14+pick(6);return {type,start,end:start+4+pick(4)}})\n}\nconst newSeed=()=>1+Math.floor(Math.random()*1000000000);\nconst defaults=()=>({name:'游隼',station:0,objective:'free',tech:[],window:0,seed:2509,angle:-3,kick:16,engine:1,fuel:86,balance:0,module:0,throttle:50,rules:baseRules()});\nconst upgrades=[\n ['phase','折相棱镜',160,'部件','每次飞行可穿过一层地球光盾。'],\n ['harvest','星尘采集',100,'程序','解锁动作「收集星尘」，单次补充 28 格燃料。'],\n ['echo','幻影分身',180,'部件','抵消一次巡轨哨卫的碰撞。'],\n ['blink','相位闪烁',320,'程序','解锁动作「相位闪烁」，每次飞行可虚化 2.5 秒。'],\n ['anchor','潮汐锚',200,'部件','削弱地球引力脉冲的扰动 85%。'],\n ['memory','扩展指令集',140,'程序','程序容量从 8 块扩至 16 块。'],\n ['core','星核引擎',420,'部件','在制造台解锁第四种轻量引擎。'],\n ['screen','星云屏障',240,'部件','抵消离子风暴、星际尘流、冰晶逆流和磁暴涡旋。']\n];\nconst defensePhase=7;\nfunction defenses(){return {rings:2,guards:5,pulse:true,arc:1.34,rate:.844}}\nfunction shieldPhase(c,d,i,t){return .85*defensePhase+.44+i*1.77+t*d.rate*(i?-1:1)}\nfunction sentry(c,d,i,t){const a=i*TAU/d.guards-defensePhase-t*d.rate*.91;return {x:Math.cos(a)*47,y:Math.sin(a)*47}}\nfunction pulse(c,t){return Math.max(0,Math.sin(t*1.08+defensePhase))**3}\nfunction protection(c,s,d,ds,prev,row){\n if(d.rings===0||ds[3]>62||s.blink>s.t)return -1;\n const x=s.x-row[3].x,y=s.y-row[3].y;\n for(let i=0;i<d.rings;i++){\n  const r=28+9*i;\n  if(ds[3]<=r&&prev[3]>r&&Math.abs(Math.sin(Math.atan2(y,x)-shieldPhase(c,d,i,s.t)))<Math.sin(d.arc)){\n   if(c.tech.includes('phase')&&!s.phaseUsed)s.phaseUsed=true;else return 10\n  }\n }\n if(ds[3]<40||ds[3]>54)return -1;\n for(let i=0;i<d.guards;i++){\n  const q=sentry(c,d,i,s.t);\n  if(Math.hypot(x-q.x,y-q.y)<6){\n   if(c.tech.includes('echo')&&s.echoUsed==null)s.echoUsed=i;\n   if(s.echoUsed!==i)return 11;\n  }\n }\n return -1\n}\n\nconst ephemeris=new Map();\nfunction positions(win){\n if(!ephemeris.has(win)){\n  if(ephemeris.size>=3)ephemeris.delete(ephemeris.keys().next().value);\n  const table=[];\n  for(let i=0;i<=END/DT+1;i++)table.push(planets.map(b=>orbit(b,i*DT,windows[win])));\n  ephemeris.set(win,table);\n }\n return ephemeris.get(win)\n}\nfunction initial(c,p){\n const a=Math.atan2(sunY-p.y,sunX-p.x)+c.angle*deg;\n const station=stationOf(c),h=a+station.offset*deg,kick=c.kick+station.boost;\n return {x:p.x+Math.cos(h)*17.2,y:p.y+Math.sin(h)*17.2,vx:p.vx+Math.cos(a)*kick,vy:p.vy+Math.sin(a)*kick,\n  fuel:Math.min(100,c.fuel+station.supply),used:0,balance:c.balance,throttle:c.throttle,mix:100,turn:0,open:false,dropped:false,spent:false,mode:1,t:0,fired:0};\n}\nfunction fireRule(s,r,c){\n switch(r.do){\n  case 'blink':if(c.tech.includes('blink')&&!s.blink)s.blink=s.t+2.5;break;\n  case 'harvest':if(c.tech.includes('harvest')&&!s.harvest){s.harvest=true;s.fuel=Math.min(100,s.fuel+28)}break;\n  case 'off':s.throttle=0;break;\n  case 'open':\n   if(s.dropped)break;\n   s.open=true;\n   if(c.module===2&&!s.spent){s.fuel=Math.min(100,s.fuel+24);s.spent=true}\n   break;\n  case 'close':s.open=false;break;\n  case 'drop':s.dropped=true;s.open=false;break;\n  default:s[r.do]=r.v;\n }\n}\nfunction checkRules(c,s,ds,prev,events){\n for(let i=0;i<c.rules.length;i++){\n  const r=c.rules[i];\n  if(r.disabled||s.fired&(1<<i))continue;\n  const d=ds[r.body],last=prev[r.body];\n  let yes=false;\n  switch(r.when){\n   case 'time':yes=s.t>=r.n-1e-6;break;\n   case 'speed':yes=Math.hypot(s.vx,s.vy)>=r.n;break;\n   case 'fuel':yes=s.fuel<=r.n;break;\n   case 'near':yes=d<=r.n;break;\n   case 'exit':yes=last<=r.n&&d>r.n;break;\n   case 'closest':yes=d<=r.n&&last<d&&prev.minima[r.body]===last;break;\n   case 'deploy':yes=s.open;break;\n   case 'event':yes=s.event>=0&&(r.n===-1||s.event===r.n);break;\n   case 'done':yes=i>0&&!!(s.fired&(1<<(i-1)));break;\n  }\n  if(yes){\n   fireRule(s,r,c);s.fired|=1<<i;\n   events.push({i,t:s.t,x:s.x,y:s.y});\n  }\n }\n}\nfunction gravity(s,row,out){\n let ax=0,ay=0;\n for(let i=0;i<planets.length;i++){\n  const b=planets[i],dx=row[i].x-s.x,dy=row[i].y-s.y,r2=Math.max(dx*dx+dy*dy,b.r*b.r);\n  const k=b.mu/(r2*Math.sqrt(r2));ax+=k*dx;ay+=k*dy\n }\n for(let i=10;i<row.length;i++){\n  const b=catalog[i],dx=row[i].x-s.x,dy=row[i].y-s.y,d2=dx*dx+dy*dy+(row[i].z||0)**2;\n  if(d2>=b.reach*b.reach)continue;\n  const r2=Math.max(b.r*b.r,d2),k=b.mu*minorFalloff(b,d2)/(r2*Math.sqrt(r2));\n  ax+=k*dx;ay+=k*dy\n }\n out.x=ax;out.y=ay;\n}\nfunction flightMass(c,s){return engines[c.engine].weight+.0034*s.fuel+(s.dropped?0:c.module===2?.24:.10)}\nfunction push(c,s){\n const engine=engines[c.engine],mass=flightMass(c,s);\n const heat=[.73,1,1.38][s.mode],cost=[.51,1,1.94][s.mode];\n const speed=Math.hypot(s.vx,s.vy)||1,nx=s.vx/speed,ny=s.vy/speed;\n const steer=s.turn/100,mix=s.mix/100,wing=s.open&&c.module===1;\n const demand=DT*engine.use*cost*s.throttle/100*(.72+.28*mix+Math.abs(steer)*.24+(wing?.1:0));\n const fraction=demand?Math.min(1,s.fuel/demand):0;\n const power=DT*engine.force*heat*s.throttle/100*fraction/(mass-.0017*Math.min(s.fuel,demand))*(s.event===1&&!c.tech.includes('screen')?.62:1);\n const along=power*mix*(1-.10*Math.abs(s.balance)/100);\n const across=power*(.15+1.6*(1-mix))*(steer+s.balance/230)*(wing?2.25:1)*(1-s.balance*.0035);\n if(across){\n  const h=across/(2*speed+along),cs=(1-h*h)/(1+h*h),sn=2*h/(1+h*h);\n  s.vx=(speed+along)*(cs*nx-sn*ny);s.vy=(speed+along)*(sn*nx+cs*ny)\n }else{s.vx+=along*nx;s.vy+=along*ny}\n s.used+=Math.min(s.fuel,demand);s.fuel=Math.max(0,s.fuel-demand);\n if(s.event===3)s.fuel=Math.min(100,s.fuel+1.8*DT);\n if(s.event===2&&!c.tech.includes('screen')){const k=1-DT*(s.open?.023:.009);s.vx*=k;s.vy*=k}\n if(s.event===0){\n  const x=s.x-sunX,y=s.y-sunY,k=DT*(s.open&&c.module===0?1.5:.46)/Math.max(50,Math.hypot(x,y));\n  s.vx+=x*k;s.vy+=y*k\n }\n if(s.open&&c.module===0){\n  const dx=s.x-sunX,dy=s.y-sunY,r=Math.max(60,Math.hypot(dx,dy));\n  const k=DT*12400/(mass*r*r*r);\n  s.vx+=dx*k;s.vy+=dy*k;\n }\n}\nfunction orbitNode(c){return c.circuit?.nodes.find(n=>n.kind==='when'&&n.op==='orbit')}\nfunction prepareParking(c,s,p){\n const node=orbitNode(c);\n if(!node||node.disabled||!node.n)return null;\n const x=s.x-p.x,y=s.y-p.y,r=Math.hypot(x,y);\n const dir=Math.sign(node.n),rate=dir*Math.sqrt(planets[9].mu*(2/r-1/18))/r;\n s.vx=p.vx-rate*y;s.vy=p.vy+rate*x;\n s.arc=0;s.parked=true;\n return {x,y,dir,angle:Math.abs(node.n),turn:0,field:{}}\n}\n\n// One deterministic velocity-Verlet simulation is shared by the trajectory,\n// timeline and launch. Success is solely first contact with the moving Earth.\nfunction simulate(c,extra=null,brief=false){\n const circuit=c.circuit?circuitRunner(c):null;\n let signals=null;\n const table=positions(c.window),s=initial(c,table[0][9]),a={},def=defenses(c);\n const frames=[],events=[],passes=[],influence=new Map(),alerts=weather(c.seed);\n if(extra)alerts.push({...extra,unexpected:true});\n alerts.sort((a,b)=>a.start-b.start);\n const tracker=taskTracker(c);\n let targetGap=Infinity,targetT=0;\n let closest=Infinity,closestT=0,first=-1,boost=0,assist=null;\n const win=windows[c.window];\n let ds=new Array(catalog.length),prev=new Array(catalog.length).fill(Infinity);\n const minima=new Array(catalog.length).fill(Infinity);prev.minima=minima;\n let row=fillBodies([],table[0],0,win),other=[],oldX=s.x,oldY=s.y;\n const hold=prepareParking(c,s,row[9]);\n let depart=null;\n gravity(s,row,a);\n if(hold)gravity(row[9],row,hold.field);\n for(let k=0;k<=END/DT;k++){\n  s.t=k*DT;s.moonGap=s.rockGap=Infinity;\n  s.event=-1;\n  for(const e of alerts)if(s.t>=e.start&&s.t<e.end)s.event=e.type;\n  for(let i=0;i<row.length;i++){\n   const b=catalog[i],dx=row[i].x-s.x,dy=row[i].y-s.y;\n   const d=i<10?Math.hypot(dx,dy):Math.sqrt(dx*dx+dy*dy+row[i].z**2);ds[i]=d;\n   if(i>=10){\n    const contact=d<=b.r||(k&&(b.kind==='moon'?moonSweep(b,s,other,row,oldX,oldY,win,prev[i]):crossedMinor(oldX,oldY,other[i],dx,dy,b)));\n    const gap=contact?0:d-b.r;\n    if(b.kind==='moon'&&gap<s.moonGap){s.moonGap=gap;s.moonId=i}\n    if(b.kind==='asteroid'&&gap<s.rockGap){s.rockGap=gap;s.rockId=i}\n    if(first<0&&contact)first=i+2\n   }else if(d<=b.r)first=i;\n   if(i===3&&d<closest){closest=d;closestT=s.t}\n   if(i===0||i===9||i===3)continue;\n   const limit=i<10?b.r*4.5:b.reach;\n   if(d<limit){\n    if(!influence.has(i))influence.set(i,{body:i,gain:0,min:Infinity,work:0,speed:Math.hypot(s.vx,s.vy)});\n    const pass=influence.get(i);\n    if(d<pass.min){pass.min=d;pass.t=s.t;pass.x=s.x;pass.y=s.y}\n    // Credit work by this moving body only; engine thrust is excluded.\n    const g=DT*b.mu*(i<10?1:minorFalloff(b,d*d))/Math.max(d,b.r)**3;\n    pass.work+=g*(dx*row[i].vx+dy*row[i].vy+(i>=10?row[i].z*row[i].vz:0));\n    pass.gain=Math.sqrt(Math.max(0,pass.speed**2+2*pass.work))-pass.speed;\n    if(d>pass.min+3&&pass.gain>boost){boost=pass.gain;assist=i}\n   }else if(influence.has(i)){\n    const pass=influence.get(i);passes.push({...pass,end:s.t});influence.delete(i);\n    if(pass.gain>boost){boost=pass.gain;assist=i}\n   }\n  }\n  if(!s.moonPass||s.moonGap<s.moonPass.gap)s.moonPass={id:s.moonId,gap:s.moonGap,t:s.t};\n  if(!s.rockPass||s.rockGap<s.rockPass.gap)s.rockPass={id:s.rockId,gap:s.rockGap,t:s.t};\n  s.inBelt=ds[0]>=beltInner&&ds[0]<=beltOuter;\n  if(hold&&s.parked&&first<0){\n   const p=row[9],x=s.x-p.x,y=s.y-p.y;\n   hold.turn+=hold.dir*Math.atan2(hold.x*y-hold.y*x,hold.x*x+hold.y*y);\n   hold.x=x;hold.y=y;\n   s.arc=hold.turn/deg;\n   if(s.arc>=hold.angle){\n    const dv=hold.dir*(c.kick+stationOf(c).boost)/ds[9];\n    s.vx-=dv*y;s.vy+=dv*x;s.parked=false;s.released=true;\n    depart={x:s.x,y:s.y,t:s.t,vx:s.vx,vy:s.vy,arc:s.arc}\n   }\n  }\n  if(first<0){\n   if(circuit){s.boost=boost;signals=circuit(s,ds,prev,events,row)}\n   else checkRules(c,s,ds,prev,events);\n  }\n  if(first<0)first=protection(c,s,def,ds,prev,row);\n  tracker.observe(s,ds,first,boost);\n  if(s.targetDist<targetGap){targetGap=s.targetDist;targetT=s.t}\n  const last=first>=0||k===END/DT||Math.hypot(s.x-sunX,s.y-sunY)>980;\n  if((!brief&&k%3===0)||last)frames.push({...s,values:!brief&&signals?{...signals}:undefined,dist:Math.max(0,ds[3]-planets[3].r),speed:Math.hypot(s.vx,s.vy),boost,assist});\n  if(last)break;\n  for(let i=0;i<ds.length;i++)minima[i]=Math.min(minima[i],ds[i]);\n  const swap=prev;prev=ds;ds=swap;prev.minima=minima;\n// The next step starts at this step's endpoint. Reuse the acceleration.\n  oldX=s.x;oldY=s.y;\n  const host=row[9],park=s.parked;\n  if(park){\n   const field=hold.field;\n   s.vx-=host.vx+field.x*DT*.5;s.vy-=host.vy+field.y*DT*.5\n  }\n  s.vx+=a.x*DT*.5;s.vy+=a.y*DT*.5;\n  const ux=s.vx,uy=s.vy;\n  if(!park){\n   if(s.event>=4)applyWeather(c,s);\n   push(c,s);\n   // prev is the current set of distances after the scratch arrays were swapped.\n   const d=prev[3];\n   if(def.pulse&&d<125){\n    const strength=DT*6*pulse(c,s.t)*(1-d/125)*(c.tech.includes('anchor')?.15:1)/d;\n    s.vx+=(s.x-row[3].x)*strength;s.vy+=(s.y-row[3].y)*strength\n   }\n  }\n  s.x+=(ux+s.vx)*DT*.5;s.y+=(uy+s.vy)*DT*.5;\n  const prior=row;row=fillBodies(other,table[k+1],(k+1)*DT,win);other=prior;\n  if(park){\n   const next=row[9],field=hold.field;\n   s.x+=next.x-host.x;s.y+=next.y-host.y;\n   gravity(next,row,field);\n   s.vx+=next.vx-field.x*DT*.5;s.vy+=next.vy-field.y*DT*.5\n  }\n  gravity(s,row,a);s.vx+=a.x*DT*.5;s.vy+=a.y*DT*.5;\n\n }\n const last=frames[frames.length-1];\n return {depart,frames,events,passes,alerts,last,first,closest:Math.max(0,closest-planets[3].r),closestT,targetGap,targetT,boost,assist,won:last.achieved,awards:tracker.awards};\n}\n\n// Mean Kepler elements (JPL SSD) and sidereal days (NASA/NSSDC, see README).\n// Angles are in degrees. The two-body model is not a Horizons ephemeris.\nconst minorBodies=[],beltDust=[],beltInner=scaleDistance(2.1),beltOuter=scaleDistance(3.3);\n{\n // parent,name,r,tint,NAIF ID,English name,P,a,e,ω,M0,i,Ω,days past J2000,plane,pole α,δ\n const moons=[\n [3,\"月球\",3.1,\"#cbd4de\",301,\"Moon\",27.321661,384400,0.0554,318.15,135.27,5.16,125.08,0,\"ecliptic\",null,null],\n [4,\"火卫一\",1.15,\"#bc9981\",401,\"Phobos\",0.31891,9375,0.015,216.3,189.7,1.1,169.2,0,\"Laplace\",317.7,52.9],\n [4,\"火卫二\",0.9,\"#d9bfa6\",402,\"Deimos\",1.262441,23457,0,0,205,1.8,54.3,0,\"Laplace\",316.6,53.5],\n [5,\"木卫一\",2.25,\"#ffce63\",501,\"Io\",1.769138,421800,0.004,49.1,330.9,0,0,0,\"Laplace\",268.1,64.5],\n [5,\"木卫二\",2.05,\"#ddccab\",502,\"Europa\",3.551181,671100,0.009,45,345.4,0.5,184,0,\"Laplace\",268.1,64.5],\n [5,\"木卫三\",3.6,\"#ceb59e\",503,\"Ganymede\",7.154553,1070400,0.001,198.3,324.8,0.2,58.5,0,\"Laplace\",268.2,64.6],\n [5,\"木卫四\",3.25,\"#a59b95\",504,\"Callisto\",16.689017,1882700,0.007,43.8,87.4,0.3,309.1,0,\"Laplace\",268.7,64.8],\n [6,\"土卫一\",1.18,\"#c3c3c8\",601,\"Mimas\",0.942422,186000,0.02,160.4,275.3,1.6,66.2,0,\"Laplace\",40.6,83.5],\n [6,\"土卫二\",1.4,\"#b3e4fb\",602,\"Enceladus\",1.370218,238400,0.005,119.5,57,0,0,0,\"Laplace\",40.6,83.5],\n [6,\"土卫三\",1.68,\"#efdcd7\",603,\"Tethys\",1.887802,295000,0.001,335.3,0,1.1,273,0,\"Laplace\",40.6,83.5],\n [6,\"土卫四\",1.57,\"#ded9da\",604,\"Dione\",2.736916,377700,0.002,116,212,0,0,0,\"Laplace\",40.6,83.5],\n [6,\"土卫五\",1.86,\"#aba7a4\",605,\"Rhea\",4.517503,527200,0.001,44.3,31.5,0.3,133.7,0,\"Laplace\",40.6,83.5],\n [6,\"土卫六\",3.4,\"#e5ac53\",606,\"Titan\",15.945448,1221900,0.029,78.3,11.7,0.3,78.6,0,\"Laplace\",36.4,84],\n [6,\"土卫八\",1.77,\"#beb2a6\",608,\"Iapetus\",79.331002,3561700,0.028,254.5,74.8,7.6,86.5,0,\"Laplace\",288.7,78.9],\n [7,\"天卫五\",1.17,\"#a7b8c1\",705,\"Miranda\",1.413479,129846,0.001,154.8,73,4.4,100.9,0,\"equatorial\",257.311,-15.175],\n [7,\"天卫一\",1.71,\"#d4deec\",701,\"Ariel\",2.520379,190929,0.001,9.6,193.5,0,0,0,\"equatorial\",257.311,-15.175],\n [7,\"天卫二\",1.65,\"#9eafbb\",702,\"Umbriel\",4.144177,265986,0.004,183.4,253,0.1,174.8,0,\"equatorial\",257.311,-15.175],\n [7,\"天卫三\",2.11,\"#c4c6bf\",703,\"Titania\",8.705869,436298,0.002,184,68.1,0.1,29.5,0,\"equatorial\",257.311,-15.175],\n [7,\"天卫四\",1.98,\"#bfafa3\",704,\"Oberon\",13.463237,583511,0.002,132.2,143.6,0.1,76.8,0,\"equatorial\",257.311,-15.175],\n [8,\"海卫七\",0.92,\"#8e97a9\",807,\"Larissa\",0.554654,73600,0.001,222,215.1,0.2,317.4,0,\"equatorial\",299.36,43.46],\n [8,\"海卫八\",1.26,\"#a0a4a7\",808,\"Proteus\",1.122315,117700,0.001,357.2,297.4,0.6,355.5,0,\"equatorial\",299.36,43.46],\n [8,\"海卫一\",2.65,\"#c2d4ea\",801,\"Triton\",5.876854,354800,0,0,63,157.3,177.7,0,\"equatorial\",299.36,43.46],\n [8,\"海卫二\",1.1,\"#b3b8cb\",802,\"Nereid\",360.133039,5513900,0.751,296.8,318.5,5.1,319.5,7304.5,\"ecliptic\",null,null],\n [9,\"卡戎\",3.55,\"#c9bbb7\",901,\"Charon\",6.387222,19600,0,0,304.1,0,0,0,\"equatorial\",132.993,-6.163],\n [9,\"冥卫五\",0.78,\"#929fb5\",905,\"Styx\",20.16155,43200,0.025,322.5,358.1,0,0,0,\"equatorial\",132.993,-6.163],\n [9,\"冥卫二\",1.13,\"#cecbd8\",902,\"Nix\",24.85463,49300,0.015,31.4,338.2,0,0,0,\"equatorial\",132.993,-6.163],\n [9,\"冥卫四\",0.83,\"#b2aabf\",904,\"Kerberos\",32.16756,58300,0.01,32.1,276.1,0.4,314.3,0,\"equatorial\",132.993,-6.163],\n [9,\"冥卫三\",1.2,\"#d1cbd0\",903,\"Hydra\",38.20177,65200,0.009,139.3,335,0.3,114.3,0,\"equatorial\",132.993,-6.163]\n ];\n // One linear magnification per host in compressed space keeps the innermost\n // moon outside its enlarged planet. AU projection always uses aKm.\n const magnification=new Map();\n for(const [parent,name,r,tint,naif,english,period,aKm,e,argDeg,meanDeg,iDeg,nodeDeg,epochDay,frame,raDeg,decDeg] of moons){\n  const elements={aKm,e,argDeg,meanDeg,iDeg,nodeDeg,epochDay,frame,raDeg,decDeg};\n  const basis=orbitalBasis(elements);\n  if(!magnification.has(parent))magnification.set(parent,(planets[parent].r+2*r+2)/(aKm*(1-e)));\n  const orbitRadius=aKm*magnification.get(parent);\n  const dir=Math.sign(basis.P[0]*basis.Q[1]-basis.P[1]*basis.Q[0]);\n  minorBodies.push({id:10+minorBodies.length,kind:'moon',parent,name,english,naif,au:aKm/149597870.7,\n   elements,basis,orbitRadius,r,period,phase:meanDeg*deg,dir,tint,mu:+(.94*r*r).toFixed(4),reach:4*r+2})\n }\n // Main-belt bodies use a common fixed seed so an exported itinerary can be\n // replayed. Only the larger, catalogued rocks have a collision surface.\n let seed=37517;\n const roll=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);\n const named=[['谷神星',2.77,2.3],['灶神星',2.36,1.74],['智神星',2.772,1.66],['健神星',3.14,1.53]];\n const hues=['#b69e87','#a6a4a3','#b9b5aa','#c29e7a','#9895a0','#d0bead'];\n for(let i=0;i<548;i++){\n  const physical=i<36;\n  const [name,au,r]=named[i]||[physical?'主带 '+String(i-3).padStart(2,'0'):'微尘',\n   +(2.1+roll()*1.2).toFixed(5),+(physical?.76+.56*roll():.12+.37*roll()).toFixed(3)];\n  const phase=physical?((i*.61803399+roll()*.016)%1)*TAU:roll()*TAU;\n  const b={id:physical?10+minorBodies.length:-1,kind:'asteroid',parent:0,name,au,r,phase,\n   orbitRadius:scaleDistance(au),period:365.256*au**1.5,dir:1,tint:hues[Math.floor(roll()*hues.length)],\n   mu:physical?+(.62*r*r).toFixed(4):0,reach:physical?3.6*r:0};\n  (physical?minorBodies:beltDust).push(b)\n }\n}\nconst catalog=planets.concat(minorBodies);\n// P points to periapsis. Q points 90° ahead along the orbit.\n// The reference plane's ascending node is measured on the ICRF equator.\nfunction orbitalBasis({frame,iDeg,nodeDeg,argDeg,raDeg,decDeg}){\n const i=iDeg*deg,o=nodeDeg*deg,w=argDeg*deg,ra=raDeg*deg,dec=decDeg*deg;\n const co=Math.cos(o),so=Math.sin(o),ci=Math.cos(i),si=Math.sin(i);\n const cr=Math.cos(ra),sr=Math.sin(ra),cd=Math.cos(dec),sd=Math.sin(dec);\n const eps=23.439291111*deg,ce=Math.cos(eps),se=Math.sin(eps);\n function axis(u){\n  const c=Math.cos(u),s=Math.sin(u);\n  const x=c*co-s*so*ci,y=c*so+s*co*ci,z=s*si;\n  if(frame==='ecliptic')return [x,y,z];\n  const X=-sr*x-sd*cr*y+cd*cr*z;\n  const Y= cr*x-sd*sr*y+cd*sr*z;\n  const Z=cd*y+sd*z;\n  return [X,ce*Y+se*Z,-se*Y+ce*Z]\n }\n return {P:axis(w),Q:axis(w+Math.PI/2)}\n}\nconst moonFrames=new WeakMap();\nfunction moonBasis(b,win){\n let axes=moonFrames.get(win);\n if(!axes){axes=[];moonFrames.set(win,axes)}\n if(axes[b.id])return axes[b.id];\n const c=Math.cos(win.rotation),s=Math.sin(win.rotation);\n const map=([x,y,z])=>[c*x+s*y,s*x-c*y,z];\n return axes[b.id]={p:map(b.basis.P),q:map(b.basis.Q),minor:Math.sqrt(1-b.elements.e**2)}\n}\nfunction moonOffset(b,win,E){\n const {p,q,minor}=moonBasis(b,win),a=Math.cos(E)-b.elements.e,h=minor*Math.sin(E);\n return {x:a*p[0]+h*q[0],y:a*p[1]+h*q[1],z:a*p[2]+h*q[2]}\n}\nfunction lunarState(b,t,win,host,out){\n const {p,q,minor}=moonBasis(b,win),{e,epochDay}=b.elements;\n const n=TAU/b.period;\n const M=(b.phase+n*((win.day-epochDay)%b.period+daysPerTick*t))%TAU;\n let E=M;\n if(e)for(let j=0;j<9;j++){\n  const step=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));\n  E-=step;if(Math.abs(step)<1e-13)break\n }\n const c=Math.cos(E),s=Math.sin(E),a=b.orbitRadius;\n const x=a*(c-e),y=a*minor*s,k=a*n*daysPerTick/(1-e*c);\n out.x=host.x+x*p[0]+y*q[0];out.y=host.y+x*p[1]+y*q[1];out.z=x*p[2]+y*q[2];\n out.vx=host.vx+k*(minor*c*q[0]-s*p[0]);out.vy=host.vy+k*(minor*c*q[1]-s*p[1]);\n out.vz=k*(minor*c*q[2]-s*p[2]);\n return out\n}\nfunction minorAt(b,t,win,row,out={}){\n const p=row?row[b.parent]:orbit(planets[b.parent],t,win);\n if(b.kind==='moon')return lunarState(b,t,win,p,out);\n const omega=-b.dir*TAU/b.period;\n const a=win.rotation-b.phase+omega*(win.day+daysPerTick*t);\n const dx=Math.cos(a)*b.orbitRadius,dy=Math.sin(a)*b.orbitRadius;\n out.x=p.x+dx;out.y=p.y+dy;out.z=0;\n out.vx=p.vx-dy*omega*daysPerTick;out.vy=p.vy+dx*omega*daysPerTick;out.vz=0;\n return out\n}\n// Keep the shared major-planet tables small. Reuse two scratch rows for\n// adjacent integration steps, including the relative segment of each moon.\nfunction fillBodies(out,row,t,win){\n for(let i=0;i<planets.length;i++)out[i]=row[i];\n for(const b of minorBodies)out[b.id]=minorAt(b,t,win,row,out[b.id]);\n return out\n}\nfunction minorFalloff(b,d2){\n const f=Math.max(0,1-d2/(b.reach*b.reach));\n return f*f\n}\nfunction crossedMinor(px,py,q,x,y,b,z=0){\n const a=q.x-px,c=q.y-py,h=q.z||0,r=b.r;\n if((x>r&&a>r)||(x< -r&&a< -r)||(y>r&&c>r)||(y< -r&&c< -r)||(z>r&&h>r)||(z< -r&&h< -r))return false;\n const dx=x-a,dy=y-c,dz=z-h;\n const t=clamp(-(a*dx+c*dy+h*dz)/(dx*dx+dy*dy+dz*dz||1),0,1);\n return (a+t*dx)**2+(c+t*dy)**2+(h+t*dz)**2<=r*r\n}\n// Bound curvature by the minimum orbital radius. A straight segment can\n// cut across a planet when one physics step spans 113° of a fast orbit.\n// Only subdivide close passes. Integrate the moon's force over that same\n// interval, correcting the endpoint trapezoid in the Verlet velocity.\nfunction moonSweep(b,s,prev,next,px,py,win,previousD){\n const q=prev[b.id],p=next[b.id],h=prev[b.parent],g=next[b.parent];\n const dx=(g.x-h.x)-(s.x-px),dy=(g.y-h.y)-(s.y-py);\n const e=b.elements.e,n=TAU*daysPerTick*DT/b.period;\n const travel=b.orbitRadius*n*Math.sqrt((1+e)/(1-e))+Math.abs(dx)+Math.abs(dy);\n if(previousD>b.reach+travel)return false;\n const steps=Math.ceil(Math.max(travel/b.r, n*Math.sqrt(b.orbitRadius/(.12*b.r))/(1-e)));\n if(steps<=1)return crossedMinor(px,py,q,p.x-s.x,p.y-s.y,b,p.z);\n const start=s.t-DT;\n const point={},host={vx:0,vy:0},last={x:q.x-px,y:q.y-py,z:q.z};\n let ax=0,ay=0;\n for(let j=0;j<=steps;j++){\n  const u=j/steps;\n  host.x=h.x+u*(g.x-h.x);host.y=h.y+u*(g.y-h.y);\n  const m=j===0?q:j===steps?p:lunarState(b,start+u*DT,win,host,point);\n  const x=m.x-px-u*(s.x-px),y=m.y-py-u*(s.y-py),z=m.z;\n  if(j&&crossedMinor(0,0,last,x,y,b,z))return true;\n  const r2=x*x+y*y+z*z;\n  if(r2<b.reach*b.reach){\n   const weight=(j===0||j===steps)?(.5/steps-.5):1/steps;\n   const k=DT*weight*b.mu*minorFalloff(b,r2)/Math.max(b.r,Math.sqrt(r2))**3;\n   ax+=x*k;ay+=y*k\n  }\n  last.x=x;last.y=y;last.z=z\n }\n s.vx+=ax;s.vy+=ay;\n return false\n}\n\n// Fictional traffic. Bearings are layout choices on the opening chart.\n// All windows use the same phase convention and clock as minorAt().\nconst fleet=[];\nfunction isFleet(b){\n return b?.kind==='satellite'||b?.kind==='ship'||b?.kind==='warship'\n}\n{\n const start=windows[0];\n const types={\n  satellite:['人造卫星','#68ebd6'],ship:['宇宙飞船','#a9baff'],warship:['太空军舰','#ff8a95']\n };\n // Kind, name, host, radius (u), period (game days), starting bearing,\n // direction, hull radius (u), reward. Append only, to preserve saved IDs.\n const routes=[\n  ['satellite','极夜中继星',9,39,127,59,1,4.2,270],\n  ['satellite','蓝湾观测星',3,59,115,126,1,3.2,653],\n  ['satellite','赤土测绘星',4,41,83,206,-1,3.5,518],\n  ['satellite','光环信标',6,78,179,234,1,4,608],\n  ['ship','白鹭号',9,55,198,-66,-1,5.4,383],\n  ['ship','向日葵号',5,94,330,-106,1,5.8,630],\n  ['ship','信风号',0,328,1820,-46,1,6.4,810],\n  ['ship','远帆号',8,83,288,-155,-1,5.8,698],\n  ['warship','长城号',9,73,272,92,1,6.8,495],\n  ['warship','玄武号',5,118,472,136,-1,6.8,788],\n  ['warship','守望号',0,456,2930,212,1,7.5,720],\n  ['warship','曙光号',3,88,338,15,-1,6.6,990]\n ];\n for(const [kind,name,parent,orbitRadius,period,bearing,dir,r,bounty] of routes){\n  const [role,tint]=types[kind];\n  const moon=minorBodies.find(m=>m.kind==='moon'&&m.parent===parent);\n  const au=moon?orbitRadius*moon.au/moon.orbitRadius:scaleDistance(orbitRadius,compressed,AU);\n  const phase=start.rotation-bearing*deg-dir*TAU*(start.day%period)/period;\n  const b={id:catalog.length,name,kind,role,parent,orbitRadius,period,phase,dir,au,r,bounty,tint,\n   mu:0,reach:r};\n  fleet.push(b);minorBodies.push(b);catalog.push(b)\n }\n}\n\n// Pluto outposts share the abandoned ice field, cargo and research score.\n// Only the launch offset and station bonus affect the simulation.\nconst launchFee=100,startingCash=300;\nconst stations=[\n ['冥原',0,0,0,0,'标准弹射，朝向与发射角一致','#ff9148'],\n ['冰脊',20,12,1.5,0,'起点偏右 12°，初速 +1.5 u/s','#66d8ff'],\n ['极光',50,-15,0,18,'起点偏左 15°，补充 18 格燃料','#63efc2'],\n ['暮湾',95,24,3,0,'起点偏右 24°，初速 +3 u/s','#c4a0ff'],\n ['星冠',160,-24,3,18,'起点偏左 24°，初速 +3 u/s，补充 18 格燃料','#ffcb66']\n].map(([name,merit,offset,boost,supply,desc,color],id)=>({id,name,merit,offset,boost,supply,desc,color}));\nconst stationOf=c=>stations[c.station]||stations[0];\nconst contracts=new Map();\nfunction contract(id,name,goal,cash,merit,group,body=null){\n if(!id.startsWith('body:')){\n  cash=Math.round(cash*.25);\n  merit=Math.max(1,Math.floor(merit/4))\n }\n contracts.set(id,{id,name,goal,cash,merit,group,body})\n}\ncontract('belt','主带勘探','进入火星与木星之间的小行星带',65,6,'区域勘探');\ncontract('outer','外缘测绘','日距缩至 490 u 以内',24,2,'区域勘探');\ncontract('giants','巨行星区','日距缩至 355 u 以内',32,3,'区域勘探');\ncontract('inner','内圈采样','日距缩至 210 u 以内',50,5,'区域勘探');\ncontract('corona','日冕观测','日距缩至 95 u 以内',85,7,'区域勘探',0);\ncontract('earthScan','地球侦察','进入地球中心 95 u 内',95,9,'区域勘探',3);\nconst scanRanges=[[1,36],[2,46],[4,50],[5,90],[6,75],[7,65],[8,65]];\nfor(const [body,range] of scanRanges)\n contract('scan:'+body,planets[body].name+'测绘','进入'+planets[body].name+'中心 '+range+' u 内',75,6,'行星测绘',body);\ncontract('moon','卫星取样','与天然卫星的表面净距小于 5 u',48,4,'飞行研究');\ncontract('dust','主带取样','与小行星的表面净距小于 5 u',60,5,'飞行研究');\ncontract('assist','引力弹弓','引力助推达到 0.05 u/s',65,6,'飞行研究');\ncontract('anomaly','天象记录','观测到两次不同天象',38,3,'飞行研究');\ncontract('speed','极速测试','速度达到 38 u/s',40,3,'飞行研究');\ncontract('coast','静默滑行','连续关闭引擎飞行 8 秒',36,3,'飞行研究');\ncontract('long','长航记录','飞行达到 45 秒',45,4,'飞行研究');\ncontract('body:3','命中地球','穿过地球全部防线并接触地表',1200,90,'地球防线',3);\nfor(const b of minorBodies){\n if(isFleet(b))contract('body:'+b.id,'击毁'+b.name,'撞击'+b.role+' · '+b.name,b.bounty,\n  ({satellite:9,ship:13,warship:19})[b.kind],b.role,b.id);\n else if(b.kind==='asteroid')contract('body:'+b.id,'击碎'+b.name,'撞击主带小行星 · '+b.name,b.id<42?210:140,b.id<42?16:12,'小行星',b.id)\n}\nfor(const b of catalog){\n if(b.id===9||contracts.has('body:'+b.id))continue;\n contract('body:'+b.id,'抵达'+b.name,'接触'+b.name+'表面',b.kind==='moon'?45:55,3,b.kind==='moon'?'天然卫星':'行星与太阳',b.id)\n}\nconst openFlight={id:'free',name:'自由飞行',goal:'未指定目标',body:null};\nconst objectiveFor=c=>c.objective?.startsWith('body:')&&contracts.get(c.objective)||openFlight;\nconst flightCost=c=>launchFee+upgrades.reduce((v,[k,,price])=>v+(c.tech.includes(k)?price:0),0);\nfunction objectiveBody(c){\n const id=objectiveFor(c).body;\n return id===null?null:catalog[id]\n}\nfunction taskTracker(c){\n const main=objectiveFor(c),target=objectiveBody(c),awards=[],seen=new Set(),cost=flightCost(c);\n let pay=0,merit=0,won=false,coast=null,weatherMask=0;\n function grant(id,t){\n  if(seen.has(id))return;\n  const task=contracts.get(id);if(!task)return;\n  const selected=main.id===id;\n  const cash=task.cash,points=task.merit;\n  seen.add(id);pay+=cash;merit+=points;\n  if(selected)won=true;\n  awards.push({id,name:task.name,t,cash,merit:points,selected})\n }\n function observe(s,ds,first,boost){\n  const t=s.t;\n  if(ds[0]<=490)grant('outer',t);\n  if(ds[0]<=355)grant('giants',t);\n  if(s.inBelt)grant('belt',t);\n  if(ds[0]<=210)grant('inner',t);\n  if(ds[0]<=95)grant('corona',t);\n  if(ds[3]<=95)grant('earthScan',t);\n  for(const [id,r] of scanRanges)if(ds[id]<=r)grant('scan:'+id,t);\n  if(s.moonGap<5)grant('moon',t);\n  if(s.rockGap<5)grant('dust',t);\n  if(boost>=.05)grant('assist',t);\n  if(s.event>=0)weatherMask|=1<<s.event;\n  if(weatherMask&(weatherMask-1))grant('anomaly',t);\n  if(Math.hypot(s.vx,s.vy)>=38)grant('speed',t);\n  if(s.parked||!s.throttle)coast??=t;else coast=null;\n  if(coast!==null&&t-coast>=8-1e-6)grant('coast',t);\n  if(t>=45)grant('long',t);\n  if((first>=0&&first<10)||first>=12)grant('body:'+(first<10?first:first-2),t);\n  if(!target)won=pay>=cost;\n  s.bounty=pay;s.merit=merit;s.completed=awards.length;s.achieved=won;\n  s.targetDist=target&&target.id>=10&&first===target.id+2?0:Math.max(0,ds[target?.id??3]-(target||planets[3]).r)\n }\n return {awards,observe}\n}\n\n// The first four entries and their effects belong to the regular forecast.\nphenomena.push(\n ['彗尾顺流','沿航向加速 0.74 u/s²，不耗燃料','#68f1ca'],\n ['冰晶逆流','减速 0.56 u/s²，展开组件时增至 1.18 u/s²','#9cdcff'],\n ['引力回潮','额外向太阳加速 0.60 u/s²','#ffc875'],\n ['磁暴涡旋','航向每秒顺时针偏转 1.25°，关闭引擎时降至 0.45°','#e09aff'],\n ['逆旋星风','航向每秒逆时针偏转 0.5°，展开偏转翼时加倍','#6ccaff'],\n ['日冕横波','绕太阳沿顺时针切线方向加速 0.36 u/s²','#ffac91'],\n ['星雾凝露','每秒回收 3 格燃料，展开组件时回收 6 格','#89efa9'],\n ['热蚀风','每秒损失 2.2 格燃料，关闭引擎时降至 0.6 格','#ff8586']\n);\n\nfunction weatherBlocked(type){\n return type===1||type===2||type===5||type===7\n}\n\n// Each branch is an alternative flight. Stratify times across the gaps in\n// the forecast, then shuffle which effect occurs in each slot.\nfunction weatherCases(seed){\n const cases=Array(16).fill(null);\n if(!seed)return cases;\n const [a,b]=weather(seed);\n let state=(seed^0x4f524249)>>>0;\n const draw=n=>{\n  state=(Math.imul(state,1664525)+1013904223)>>>0;\n  return Math.floor(state/4294967296*n)\n };\n const types=[4,5,6,7,8,9,10,11];\n // The regular forecast guarantees at least 3 s before a and 2 s between\n // a and b. A late slot is used only if it fits before flight second 30.\n const gaps=[[3,a.start,3],[a.end,b.start,b.end<=28?3:5]];\n if(b.end<=28)gaps.push([b.end,30,2]);\n let k=8;\n for(const [lo,hi,count] of gaps){\n  for(let i=0;i<count;i++){\n   const duration=2+draw(1+Math.min(4,(hi-lo-2)*4))/4;\n   const slots=(hi-lo-duration)*4+1;\n   const start=lo+Math.floor((i+draw(1024)/1024)*slots/count)/4;\n   const type=types.splice(draw(types.length),1)[0];\n   cases[k++]={type,start,end:start+duration}\n  }\n }\n return cases\n}\n\n// Called once per physics step, after circuit evaluation and before push().\nfunction applyWeather(c,s){\n const type=s.event;\n if(type<4||weatherBlocked(type)&&c.tech.includes('screen'))return;\n switch(type){\n  case 4:case 5:{\n   const speed=Math.hypot(s.vx,s.vy);\n   if(!speed)break;\n   const accel=type===4?.74:s.open?-1.18:-.56;\n   const scale=Math.max(0,1+DT*accel/speed);\n   s.vx*=scale;s.vy*=scale;\n   break\n  }\n  case 6:case 9:{\n   const x=s.x-sunX,y=s.y-sunY,r=Math.hypot(x,y)||1;\n   if(type===6){s.vx-=DT*.6*x/r;s.vy-=DT*.6*y/r}\n   else {s.vx-=DT*.36*y/r;s.vy+=DT*.36*x/r}\n   break\n  }\n  case 7:case 8:{\n   // Exact rotations preserve speed. Positive y points down in the map.\n   const rate=type===7?(s.throttle>0?1.25:.45):(s.open&&c.module===1?-1:-.5);\n   const w=rate*deg*DT,cos=Math.cos(w),sin=Math.sin(w),vx=s.vx;\n   s.vx=vx*cos-s.vy*sin;s.vy=vx*sin+s.vy*cos;\n   break\n  }\n  case 10:s.fuel=Math.min(100,s.fuel+DT*(s.open?6:3));break;\n  case 11:{\n   const loss=Math.min(s.fuel,DT*(s.throttle>0?2.2:.6));\n   s.fuel-=loss;s.used+=loss;\n   break\n  }\n }\n}\n\nfunction weatherInfo(){\n return {\n  branches:16,weight:1/16,forecastOnly:8,\n  rule:'种子为 0 时全程晴空。否则保留两次预报，8 个分支仅有预报，其余 8 个分支各额外出现一种编号 4–11 的天象。额外天象出现在飞行第 3–30 秒内的预报空档，持续 2–3 秒。',\n  trigger:'飞行时间满足 start ≤ t < end 时 event 为天象编号，否则为 -1。when.event 的 n=-1 代表任意天象。屏障抵消效果但保留触发信号。',\n  physics:'额外效果在每步程序执行后、引擎计算前施加。地图向右为 +x，向下为 +y。关闭引擎指 throttle=0。燃料限制在 0–100，热蚀损失计入已耗燃料。',\n  screenBlocks:phenomena.map((_,i)=>i).filter(weatherBlocked),\n  effects:phenomena.map(([name,effect],type)=>({type,name,effect}))\n }\n}\n\n// There are exactly 16 equally likely outcomes. Share identical branches\n// instead of estimating the rate from a noisy sample of repeated launches.\nfunction evaluateWeather(c,nominal){\n const paths=weatherCases(c.seed);\n const groups=new Map();\n for(const extra of paths){\n  if(!groups.has(extra))groups.set(extra,0);\n  groups.set(extra,groups.get(extra)+1)\n }\n const results=[];\n let hits=0;\n for(const [extra,weight] of groups){\n  const trial=!extra&&nominal?nominal:simulate(c,extra,true);\n  if(trial.won)hits+=weight;\n  results.push({extra,weight,first:trial.first,won:trial.won,closest:+trial.closest.toFixed(3),\n   targetGap:+trial.targetGap.toFixed(3),targetTime:+trial.targetT.toFixed(3),\n   cash:trial.last.bounty,merit:trial.last.merit,\n   closestTime:+trial.closestT.toFixed(3),duration:+trial.last.t.toFixed(3),fuel:+trial.last.fuel.toFixed(2)})\n }\n const mean=k=>results.reduce((n,r)=>n+r[k]*r.weight,0)/paths.length;\n return {hits,total:paths.length,percent:100*hits/paths.length,expectedCash:mean('cash'),expectedMerit:mean('merit'),results}\n}\n\n// The circuit is plain data. No script input or external runtime is needed.\nconst circuitSpec={when:{},param:{},math:{},logic:{},act:{}};\nconst graphNames={when:'触发条件',param:'参数与传感器',math:'数值运算',logic:'逻辑与时序',act:'执行动作'};\nconst graphColors={when:'#6ab8ff',param:'#60e2c7',math:'#e8c568',logic:'#bba1ff',act:'#ff9457'};\nconst worldParam=[0,catalog.length-1,1,5];\n{\n const add=(kind,op,name,inputs,output,params={})=>circuitSpec[kind][op]={name,inputs,output,params};\n const real=[-9999,9999,.01,0];\n add('when','autoLaunch','自动发射',[],'bool');\n add('when','orbit','绕飞离轨',[],'bool',{n:[-360,360,1,360]});\n for(const [op,[title,min,max,step]] of Object.entries(conditions)){\n  if(op==='done')continue;\n  const value=({time:5,speed:22,fuel:30,near:150,exit:150,closest:160})[op];\n  const params=op==='event'?{n:[-1,phenomena.length-1,1,-1]}:op==='deploy'?{}:{n:[min,max,step,value]};\n  if(['near','exit','closest'].includes(op))params.body=worldParam;\n  add('when',op,title,[],'bool',params)\n }\n add('when','belt','位于小行星带',[],'bool');\n add('param','moonGap','最近卫星净距',[],'num');\n add('param','rockGap','最近小行星净距',[],'num');\n add('when','start','起飞时',[],'bool');\n add('when','coast','惯性滑行中',[],'bool');\n add('when','pulse','引力脉冲来袭',[],'bool');\n add('when','period','周期信号',[],'bool',{n:[.1,84,.1,3]});\n const params={\n  constant:'常数',time:'飞行时间',fuel:'剩余燃料',used:'已耗燃料',speed:'当前航速',vx:'横向速度',vy:'纵向速度',\n  distance:'距天体中心',height:'距天体表面',radial:'接近速度',gravity:'天体引力强度',total:'合引力大小',boost:'引力助推增速',\n  balance:'配重位置',throttle:'引擎功率',mix:'主推占比',turn:'转向力度',mode:'燃烧模式',mass:'当前总质量',\n  bounty:'已获资金',merit:'已获战功',event:'天象编号',open:'组件展开状态',pulse:'地球脉冲强度',shields:'光盾层数',guards:'哨卫数量'\n };\n for(const [op,title] of Object.entries(params)){\n  add('param',op,title,[],'num',op==='constant'?{v:[-9999,9999,.01,30]}:\n   ['distance','height','radial','gravity'].includes(op)?{body:[0,catalog.length-1,1,3]}:{})\n }\n for(const [op,title] of Object.entries({add:'相加',sub:'相减',mul:'相乘',div:'相除',min:'取较小值',max:'取较大值',mod:'取余数',abs:'绝对值',neg:'取反数',round:'四舍五入',clamp:'限制范围',switch:'数值选择'})){\n  const unary=['abs','neg','round','clamp'].includes(op);\n  add('math',op,title,op==='switch'?['bool','num','num']:unary?['num']:['num','num'],'num',\n   op==='clamp'?{n:real,v:[-9999,9999,.01,100]}:unary?{}:op==='switch'?{n:real,v:[-9999,9999,.01,100]}:{v:[-9999,9999,.01,1]})\n }\n for(const [op,title] of Object.entries({gt:'大于 >',ge:'大于等于 ≥',lt:'小于 <',le:'小于等于 ≤',eq:'等于',ne:'不等于'}))\n  add('logic',op,title,['num','num'],'bool',{v:[-9999,9999,.01,30]});\n for(const [op,title] of Object.entries({and:'与 · AND',or:'或 · OR',not:'非 · NOT',xor:'异或 · XOR',delay:'延时触发',hold:'持续满足',latch:'锁存',edge:'上升沿',fall:'下降沿',once:'首次脉冲',count:'计次触发'})){\n  add('logic',op,title,['and','or','xor'].includes(op)?['bool','bool']:['bool'],'bool',\n   ['delay','hold'].includes(op)?{n:[0,83,.1,2]}:op==='count'?{n:[1,100,1,2]}:{})\n }\n for(const [op,[title,min,max,step]] of Object.entries(actions)){\n  const value=({mode:1,throttle:70,mix:65,turn:30,balance:20})[op];\n  const p=op==='mode'?{v:[0,2,1,1]}:min!==undefined?{v:[min,max,step,value]}:{};\n  add('act',op,title,p.v?['bool','num']:['bool'],'bool',p)\n }\n}\nfunction nodeDefaults(kind,op){\n return Object.fromEntries(Object.entries(circuitSpec[kind][op].params).map(([key,range])=>[key,range[3]]))\n}\nfunction orderCircuit(circuit){\n const nodes=new Map(circuit.nodes.map(n=>[n.id,n])),visiting=new Set(),done=new Set(),ordered=[];\n const incoming=new Map();\n for(const e of circuit.edges){\n  if(!incoming.has(e.to))incoming.set(e.to,[]);\n  incoming.get(e.to).push(e.from)\n }\n const visit=id=>{\n  if(done.has(id))return;\n  if(visiting.has(id))throw Error('存在循环连线，请断开回路');\n  if(!nodes.has(id))throw Error('连线引用了不存在的节点');\n  visiting.add(id);\n  for(const a of incoming.get(id)||[])visit(a);\n  visiting.delete(id);ordered.push(nodes.get(id));done.add(id)\n };\n for(const n of nodes.values())visit(n.id);\n return ordered\n}\nfunction ensureCircuit(c){\n if(!c.circuit){\n  const nodes=[],edges=[];\n  let prev;\n  for(const [i,r] of c.rules.entries()){\n   const id=i*2+1,y=55+i*155;\n   if(r.when!=='done'){\n    const node={id,kind:'when',op:r.when,x:42,y};\n    for(const k in nodeDefaults('when',r.when))node[k]=r[k];\n    nodes.push(node)\n   }\n   const a={id:id+1,kind:'act',op:r.do,x:r.when==='done'?737:391,y};\n   if(r.disabled)a.disabled=true;\n   if(circuitSpec.act[r.do].params.v)a.v=r.v;\n   nodes.push(a);\n   if(r.when!=='done'||prev)edges.push({from:r.when==='done'?prev:id,to:a.id,port:0});\n   prev=a.id\n  }\n  c.circuit={nodes,edges}\n }\n const g=c.circuit;\n c.rules=orderCircuit(g).filter(n=>n.kind==='act').map(n=>{\n  const pred=g.nodes.find(q=>q.id===g.edges.find(e=>e.to===n.id&&e.port===0)?.from);\n  return {id:n.id,when:pred?.kind==='when'?pred.op:pred?.kind==='act'?'done':'logic',n:pred?.n??0,body:pred?.body??5,do:n.op,v:n.v??0,disabled:!!n.disabled||!pred}\n });\n return g\n}\nfunction circuitRunner(c){\n const g=c.circuit,values={},specs=orderCircuit(g).map(n=>{\n  const spec=circuitSpec[n.kind][n.op],src=spec.inputs.map((_,i)=>g.edges.find(e=>e.to===n.id&&e.port===i)?.from);\n  return {n,spec,src,key:c.rules.findIndex(r=>r.id===n.id),memo:{count:0}}\n });\n const def=defenses(c),force={};\n return function step(s,ds,prev,events,row){\n  const speed=Math.hypot(s.vx,s.vy);\n  for(const {n,spec,src,key,memo} of specs){\n   const id=n.id,op=n.op,k=n.body,b=row[k],d=ds[k],a=values[src[0]],y=values[src[1]]??n.v,z=values[src[2]];\n   let out=spec.output==='bool'?false:0;\n   if(n.disabled){values[id]=out;continue}\n   if(n.kind==='when'){\n    switch(op){\n     case 'autoLaunch':case 'start':out=s.t===0;break;\n     case 'orbit':out=!!s.released;break;\n     case 'time':out=s.t+1e-6>=n.n;break;\n     case 'speed':out=speed>=n.n;break;\n     case 'fuel':out=s.fuel<=n.n;break;\n     case 'near':out=d<=n.n;break;\n     case 'exit':out=prev[k]<=n.n&&d>n.n;break;\n     case 'closest':out=d<=n.n&&prev[k]<d&&prev.minima[k]===prev[k];break;\n     case 'event':out=s.event>=0&&(n.n===-1||s.event===n.n);break;\n     case 'deploy':out=s.open;break;\n     case 'coast':out=s.parked||!s.throttle||s.fuel<=0;break;\n     case 'period':out=s.t>0&&Math.round(s.t/DT)%Math.round(n.n/DT)===0;break;\n     case 'belt':out=ds[0]>=beltInner&&ds[0]<=beltOuter;break;\n     case 'pulse':out=def.pulse&&ds[3]<125&&pulse(c,s.t)>.15;break;\n    }\n   }else if(n.kind==='param'){\n    switch(op){\n     case 'constant':out=n.v;break;\n     case 'time':out=s.t;break;\n     case 'speed':out=speed;break;\n     case 'distance':out=d;break;\n     case 'height':out=d-catalog[k].r;break;\n     case 'radial':out=((b.x-s.x)*(s.vx-b.vx)+(b.y-s.y)*(s.vy-b.vy)-(k>=10?b.z*b.vz:0))/Math.max(.01,d);break;\n     case 'gravity':out=catalog[k].mu*(k<10?1:minorFalloff(catalog[k],d*d))/Math.max(catalog[k].r,d)**2;break;\n     case 'total':gravity(s,row,force);out=Math.hypot(force.x,force.y);break;\n     case 'open':out=+s.open;break;\n     case 'mass':out=flightMass(c,s);break;\n     case 'shields':out=def.rings;break;\n     case 'guards':out=def.guards;break;\n     case 'pulse':out=def.pulse?pulse(c,s.t):0;break;\n     default:out=s[op]??0\n    }\n   }else if(n.kind==='math'&&a!==undefined){\n    switch(op){\n     case 'add':out=a+y;break;\n     case 'sub':out=a-y;break;\n     case 'mul':out=a*y;break;\n     case 'div':out=y===0?0:a/y;break;\n     case 'mod':out=y===0?0:a%y;break;\n     case 'min':out=Math.min(a,y);break;\n     case 'max':out=Math.max(a,y);break;\n     case 'abs':out=Math.abs(a);break;\n     case 'round':out=Math.round(a);break;\n     case 'neg':out=-a;break;\n     case 'clamp':out=clamp(a,Math.min(n.n,n.v),Math.max(n.n,n.v));break;\n     case 'switch':out=a?(values[src[1]]??n.n):(z??n.v);break;\n    }\n   }else if(n.kind==='logic'){\n    const rising=a&&!memo.was;\n    if(rising){memo.count++;memo.start=s.t;if(memo.first==null)memo.first=s.t}\n    switch(op){\n     case 'gt':out=a>y;break;case 'ge':out=a>=y;break;\n     case 'lt':out=a<y;break;case 'le':out=a<=y;break;\n     case 'eq':out=Math.abs(a-y)<1e-6;break;\n     case 'ne':out=a!==undefined&&Math.abs(a-y)>=1e-6;break;\n     case 'and':out=a&&y;break;\n     case 'or':out=a||y;break;\n     case 'xor':out=!!a!==!!y;break;\n     case 'not':out=a===false;break;\n     case 'edge':out=rising;break;\n     case 'fall':out=!a&&memo.was;break;\n     case 'once':out=rising&&memo.count===1;break;\n     case 'latch':out=memo.first!=null;break;\n     case 'delay':out=memo.first!=null&&s.t+1e-6>=memo.first+n.n;break;\n     case 'hold':out=a&&s.t+1e-6>=memo.start+n.n;break;\n     case 'count':out=memo.count>=n.n;break;\n    }\n    memo.was=a\n   }else if(n.kind==='act'){\n    const fired=!!(s.fired&(1<<key));\n    if(a&&(!fired||n.continuous&&spec.params.v)){\n     const r=c.rules[key],limit=spec.params.v;\n     let v=r.v;\n     if(limit&&src[1]!=null)v=clamp(Math.round(y/limit[2])*limit[2],limit[0],limit[1]);\n     fireRule(s,{do:r.do,v},c);\n     if(!fired){s.fired|=1<<key;events.push({i:key,t:s.t,x:s.x,y:s.y})}\n    }\n    out=n.continuous&&spec.params.v?!!a:!!(s.fired&(1<<key))\n   }\n   values[id]=spec.output==='bool'?!!out:clamp(out,-1e6,1e6)\n  }\n  return values\n }\n}\n\nself.onmessage=({data:{cfg,utc,id}})=>{\n if(windows[0].utc!==utc){windows[0]=epoch(utc);ephemeris.clear()}\n cfg.window=0;\n self.postMessage({id,report:evaluateWeather(cfg)})\n};";
 // Geometric heliocentric ecliptic coordinates. J2000 elements, AU / degrees.
 // JPL Solar System Dynamics, 1800–2050 model, https://ssd.jpl.nasa.gov/planets/approx_pos.html
 // Pluto row from the earlier nine-object table, https://gist.github.com/amkraft/7578514
@@ -58250,8 +58397,8 @@ function plotPlanet(id,t,win,E){
  return {x:sunX+r*Math.cos(a),y:sunY+r*Math.sin(a),au:Math.hypot(d,p.z),z:p.z};
 }
 function orbit(b,t,win){
- const o=plotPlanet(b.id,t,win),q=plotPlanet(b.id,t+.0001,win);
- o.vx=(q.x-o.x)*10000;o.vy=(q.y-o.y)*10000;return o
+ const o=plotPlanet(b.id,t,win),q=plotPlanet(b.id,t+.0001,win),p=plotPlanet(b.id,t-.0001,win);
+ o.vx=(q.x-p.x)*5000;o.vy=(q.y-p.y)*5000;return o
 }
 function utcAt(win,t){return new Date(Math.round(J2000+(win.day+t*daysPerTick)*86400000)).toISOString().slice(0,19)+'Z'}
 function dateAt(win,t){return utcAt(win,t).slice(0,10)}
@@ -58423,10 +58570,13 @@ function push(c,s){
  const steer=s.turn/100,mix=s.mix/100,wing=s.open&&c.module===1;
  const demand=DT*engine.use*cost*s.throttle/100*(.72+.28*mix+Math.abs(steer)*.24+(wing?.1:0));
  const fraction=demand?Math.min(1,s.fuel/demand):0;
- const power=DT*engine.force*heat*s.throttle/100*fraction/mass*(s.event===1&&!c.tech.includes('screen')?.62:1);
+ const power=DT*engine.force*heat*s.throttle/100*fraction/(mass-.0017*Math.min(s.fuel,demand))*(s.event===1&&!c.tech.includes('screen')?.62:1);
  const along=power*mix*(1-.10*Math.abs(s.balance)/100);
  const across=power*(.15+1.6*(1-mix))*(steer+s.balance/230)*(wing?2.25:1)*(1-s.balance*.0035);
- s.vx+=along*nx-across*ny;s.vy+=along*ny+across*nx;
+ if(across){
+  const h=across/(2*speed+along),cs=(1-h*h)/(1+h*h),sn=2*h/(1+h*h);
+  s.vx=(speed+along)*(cs*nx-sn*ny);s.vy=(speed+along)*(sn*nx+cs*ny)
+ }else{s.vx+=along*nx;s.vy+=along*ny}
  s.used+=Math.min(s.fuel,demand);s.fuel=Math.max(0,s.fuel-demand);
  if(s.event===3)s.fuel=Math.min(100,s.fuel+1.8*DT);
  if(s.event===2&&!c.tech.includes('screen')){const k=1-DT*(s.open?.023:.009);s.vx*=k;s.vy*=k}
@@ -58440,6 +58590,17 @@ function push(c,s){
   s.vx+=dx*k;s.vy+=dy*k;
  }
 }
+function orbitNode(c){return c.circuit?.nodes.find(n=>n.kind==='when'&&n.op==='orbit')}
+function prepareParking(c,s,p){
+ const node=orbitNode(c);
+ if(!node||node.disabled||!node.n)return null;
+ const x=s.x-p.x,y=s.y-p.y,r=Math.hypot(x,y);
+ const dir=Math.sign(node.n),rate=dir*Math.sqrt(planets[9].mu*(2/r-1/18))/r;
+ s.vx=p.vx-rate*y;s.vy=p.vy+rate*x;
+ s.arc=0;s.parked=true;
+ return {x,y,dir,angle:Math.abs(node.n),turn:0,field:{}}
+}
+
 // One deterministic velocity-Verlet simulation is shared by the trajectory,
 // timeline and launch. Success is solely first contact with the moving Earth.
 function simulate(c,extra=null,brief=false){
@@ -58456,6 +58617,10 @@ function simulate(c,extra=null,brief=false){
  let ds=new Array(catalog.length),prev=new Array(catalog.length).fill(Infinity);
  const minima=new Array(catalog.length).fill(Infinity);prev.minima=minima;
  let row=fillBodies([],table[0],0,win),other=[],oldX=s.x,oldY=s.y;
+ const hold=prepareParking(c,s,row[9]);
+ let depart=null;
+ gravity(s,row,a);
+ if(hold)gravity(row[9],row,hold.field);
  for(let k=0;k<=END/DT;k++){
   s.t=k*DT;s.moonGap=s.rockGap=Infinity;
   s.event=-1;
@@ -58490,6 +58655,17 @@ function simulate(c,extra=null,brief=false){
   if(!s.moonPass||s.moonGap<s.moonPass.gap)s.moonPass={id:s.moonId,gap:s.moonGap,t:s.t};
   if(!s.rockPass||s.rockGap<s.rockPass.gap)s.rockPass={id:s.rockId,gap:s.rockGap,t:s.t};
   s.inBelt=ds[0]>=beltInner&&ds[0]<=beltOuter;
+  if(hold&&s.parked&&first<0){
+   const p=row[9],x=s.x-p.x,y=s.y-p.y;
+   hold.turn+=hold.dir*Math.atan2(hold.x*y-hold.y*x,hold.x*x+hold.y*y);
+   hold.x=x;hold.y=y;
+   s.arc=hold.turn/deg;
+   if(s.arc>=hold.angle){
+    const dv=hold.dir*(c.kick+stationOf(c).boost)/ds[9];
+    s.vx-=dv*y;s.vy+=dv*x;s.parked=false;s.released=true;
+    depart={x:s.x,y:s.y,t:s.t,vx:s.vx,vy:s.vy,arc:s.arc}
+   }
+  }
   if(first<0){
    if(circuit){s.boost=boost;signals=circuit(s,ds,prev,events,row)}
    else checkRules(c,s,ds,prev,events);
@@ -58502,19 +58678,38 @@ function simulate(c,extra=null,brief=false){
   if(last)break;
   for(let i=0;i<ds.length;i++)minima[i]=Math.min(minima[i],ds[i]);
   const swap=prev;prev=ds;ds=swap;prev.minima=minima;
-  gravity(s,row,a);s.vx+=a.x*DT*.5;s.vy+=a.y*DT*.5;
-  if(s.event>=4)applyWeather(c,s);
-  push(c,s);
-  if(def.pulse&&ds[3]<125){
-   const k=DT*6*pulse(c,s.t)*(1-ds[3]/125)*(c.tech.includes('anchor')?.15:1)/ds[3];
-   s.vx+=(s.x-row[3].x)*k;s.vy+=(s.y-row[3].y)*k
+// The next step starts at this step's endpoint. Reuse the acceleration.
+  oldX=s.x;oldY=s.y;
+  const host=row[9],park=s.parked;
+  if(park){
+   const field=hold.field;
+   s.vx-=host.vx+field.x*DT*.5;s.vy-=host.vy+field.y*DT*.5
   }
-  oldX=s.x;oldY=s.y;s.x+=s.vx*DT;s.y+=s.vy*DT;
+  s.vx+=a.x*DT*.5;s.vy+=a.y*DT*.5;
+  const ux=s.vx,uy=s.vy;
+  if(!park){
+   if(s.event>=4)applyWeather(c,s);
+   push(c,s);
+   // prev is the current set of distances after the scratch arrays were swapped.
+   const d=prev[3];
+   if(def.pulse&&d<125){
+    const strength=DT*6*pulse(c,s.t)*(1-d/125)*(c.tech.includes('anchor')?.15:1)/d;
+    s.vx+=(s.x-row[3].x)*strength;s.vy+=(s.y-row[3].y)*strength
+   }
+  }
+  s.x+=(ux+s.vx)*DT*.5;s.y+=(uy+s.vy)*DT*.5;
   const prior=row;row=fillBodies(other,table[k+1],(k+1)*DT,win);other=prior;
+  if(park){
+   const next=row[9],field=hold.field;
+   s.x+=next.x-host.x;s.y+=next.y-host.y;
+   gravity(next,row,field);
+   s.vx+=next.vx-field.x*DT*.5;s.vy+=next.vy-field.y*DT*.5
+  }
   gravity(s,row,a);s.vx+=a.x*DT*.5;s.vy+=a.y*DT*.5;
+
  }
  const last=frames[frames.length-1];
- return {frames,events,passes,alerts,last,first,closest:Math.max(0,closest-planets[3].r),closestT,targetGap,targetT,boost,assist,won:last.achieved,awards:tracker.awards};
+ return {depart,frames,events,passes,alerts,last,first,closest:Math.max(0,closest-planets[3].r),closestT,targetGap,targetT,boost,assist,won:last.achieved,awards:tracker.awards};
 }
 
 // Mean Kepler elements (JPL SSD) and sidereal days (NASA/NSSDC, see README).
@@ -58807,7 +59002,7 @@ function taskTracker(c){
   if(s.event>=0)weatherMask|=1<<s.event;
   if(weatherMask&(weatherMask-1))grant('anomaly',t);
   if(Math.hypot(s.vx,s.vy)>=38)grant('speed',t);
-  if(!s.throttle)coast??=t;else coast=null;
+  if(s.parked||!s.throttle)coast??=t;else coast=null;
   if(coast!==null&&t-coast>=8-1e-6)grant('coast',t);
   if(t>=45)grant('long',t);
   if((first>=0&&first<10)||first>=12)grant('body:'+(first<10?first:first-2),t);
@@ -58941,6 +59136,7 @@ const worldParam=[0,catalog.length-1,1,5];
  const add=(kind,op,name,inputs,output,params={})=>circuitSpec[kind][op]={name,inputs,output,params};
  const real=[-9999,9999,.01,0];
  add('when','autoLaunch','自动发射',[],'bool');
+ add('when','orbit','绕飞离轨',[],'bool',{n:[-360,360,1,360]});
  for(const [op,[title,min,max,step]] of Object.entries(conditions)){
   if(op==='done')continue;
   const value=({time:5,speed:22,fuel:30,near:150,exit:150,closest:160})[op];
@@ -59045,6 +59241,7 @@ function circuitRunner(c){
    if(n.kind==='when'){
     switch(op){
      case 'autoLaunch':case 'start':out=s.t===0;break;
+     case 'orbit':out=!!s.released;break;
      case 'time':out=s.t+1e-6>=n.n;break;
      case 'speed':out=speed>=n.n;break;
      case 'fuel':out=s.fuel<=n.n;break;
@@ -59053,7 +59250,7 @@ function circuitRunner(c){
      case 'closest':out=d<=n.n&&prev[k]<d&&prev.minima[k]===prev[k];break;
      case 'event':out=s.event>=0&&(n.n===-1||s.event===n.n);break;
      case 'deploy':out=s.open;break;
-     case 'coast':out=!s.throttle||s.fuel<=0;break;
+     case 'coast':out=s.parked||!s.throttle||s.fuel<=0;break;
      case 'period':out=s.t>0&&Math.round(s.t/DT)%Math.round(n.n/DT)===0;break;
      case 'belt':out=ds[0]>=beltInner&&ds[0]<=beltOuter;break;
      case 'pulse':out=def.pulse&&ds[3]<125&&pulse(c,s.t)>.15;break;
@@ -59182,7 +59379,7 @@ const icons={
 };
 const icon=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[n]+'"/></svg>';
 function ship(c,f){
- const fire=f?f.throttle>0&&f.fuel>0:true;
+ const fire=f?!f.parked&&f.throttle>0&&f.fuel>0:true;
  const accent=['#5ef6ff','#ff8c44','#b493ff','#7cfbc0'][c.engine];
  const mod=c.module,spread=f?.open?1:.35;
  const fins=side=>`<g transform="scale(1 ${side})">
@@ -59349,6 +59546,97 @@ function refreshSize(){
  W=canvas.clientWidth;H=canvas.clientHeight;dpr=Math.min(2,window.devicePixelRatio||1);
  canvas.width=Math.max(1,Math.floor(W*dpr));canvas.height=Math.max(1,Math.floor(H*dpr));needPaint=true;
 }
+let parkMix=0,parkHost=null,parkTable;
+function localOrbit(f,row,table){
+ parkMix=0;
+ if(!parkCam||linear||follow||trackedBody!==-1||!sim.frames[0].parked)return;
+ const end=sim.depart?.t??Infinity;
+ const t=clamp((f.t-end-.25)/4,0,1);
+ parkMix=1-t*t*(3-2*t);
+ if(!parkMix)return;
+ parkHost=row[9];parkTable=table;
+ const close=Math.min(W,H)/67,newScale=mapScale+(close-mapScale)*parkMix;
+ const cx=(W/2-mapX)/mapScale,cy=(H/2-mapY)/mapScale;
+ mapScale=newScale;
+ mapX=W/2-(cx+(parkHost.x-cx)*parkMix)*mapScale;
+ mapY=H/2-(cy+(parkHost.y-cy)*parkMix)*mapScale
+}
+function localPoint(p){
+ if(!parkMix)return screen(p);
+ const k=Math.min(p.t,sim.depart?.t??Infinity),host=parkTable[Math.round(k/DT)][9];
+ return screen({x:p.x+parkMix*(parkHost.x-host.x),y:p.y+parkMix*(parkHost.y-host.y)})
+}
+function orbitOverlay(f){
+ if(!parkMix||!showPath)return;
+ const c=screen(parkHost),p=screen(f),r=Math.hypot(p.x-c.x,p.y-c.y),e=sim.depart;
+ const dir=Math.sign(parkedArc(cfg)),past=e&&f.t>=e.t;
+ const ring=22.4*mapScale;
+ ctx.save();ctx.globalAlpha=parkMix;
+ ctx.strokeStyle='#ebf6d93d';ctx.lineWidth=1;ctx.beginPath();
+ for(let i=0;i<72;i++){
+  const a=i*TAU/72,dx=Math.cos(a),dy=Math.sin(a),len=i%6?3:8;
+  ctx.moveTo(c.x+dx*ring,c.y+dy*ring);
+  ctx.lineTo(c.x+dx*(ring+len),c.y+dy*(ring+len))
+ }
+ ctx.stroke();
+ if(!past){
+  ctx.strokeStyle='#cfff35bf';ctx.lineWidth=1.8;ctx.beginPath();
+  const a=Math.atan2(p.y-c.y,p.x-c.x);
+  ctx.arc(c.x,c.y,ring+1,a-dir*(f.arc||0)*deg,a,dir<0);ctx.stroke();
+  ctx.beginPath();ctx.setLineDash([2,4]);
+  ctx.moveTo(c.x+(p.x-c.x)*16*mapScale/r,c.y+(p.y-c.y)*16*mapScale/r);
+  ctx.lineTo(p.x,p.y);ctx.stroke();ctx.setLineDash([])
+ }
+ if(e){
+  const q=localPoint(e),b=parkTable[Math.round(e.t/DT)][9];
+  const a=Math.atan2(e.vy-b.vy,e.vx-b.vx);
+  ctx.save();ctx.translate(q.x,q.y);ctx.rotate(a);
+  ctx.shadowBlur=7;ctx.shadowColor='#ccff00';ctx.strokeStyle='#ccff00';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(47,0);ctx.moveTo(39,-5);ctx.lineTo(47,0);ctx.lineTo(39,5);ctx.stroke();
+  ctx.restore();circle(q.x,q.y,9,'#cfff38',1.5);
+ }
+ const arc=Math.min(Math.floor(f.arc||0),Math.abs(parkedArc(cfg)));
+ const t=past?'离轨加速':(dir>0?'顺时针':'逆时针')+'   '+arc+'° / '+Math.abs(parkedArc(cfg))+'°';
+ const x=12,y=H-44;
+ ctx.fillStyle='#0b0e0cea';ctx.fillRect(x,y,151,31);
+ ctx.fillStyle='#ccff00';ctx.fillRect(x,y,3,31);
+ ctx.font='bold 12px "Microsoft YaHei",sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+ ctx.fillText(t,x+11,y+15);ctx.restore()
+}
+function orbitManual(){
+ if(!parkCam||!sim.frames[0].parked)return;
+ if(parkMix){
+  const cx=mapX,cy=mapY,scale=mapScale;
+  parkCam=false;zoom=1;panX=panY=0;mapSetup(visualSample(sim,elapsed));
+  zoom=scale/mapScale;mapSetup(visualSample(sim,elapsed));panX=cx-mapX;panY=cy-mapY
+ }
+ parkCam=false;orbitReadout()
+}
+
+// A contact can end a run between regular telemetry samples.
+function visualIndex(frames,t){
+ let lo=0,hi=frames.length;
+ while(lo+1<hi){
+  const mid=(lo+hi)>>1;
+  if(frames[mid].t<=t)lo=mid;else hi=mid
+ }
+ return lo
+}
+function visualSample(result,t){
+ const frames=result.frames,i=visualIndex(frames,t),a=frames[i],b=frames[i+1];
+ if(!b||t<=a.t)return a;
+ const k=(t-a.t)/(b.t-a.t),vx=a.vx+(b.vx-a.vx)*k,vy=a.vy+(b.vy-a.vy)*k;
+ // Only motion is continuous. Never anticipate an action or interpolate its signal.
+ return {...a,t,x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,vx,vy,speed:Math.hypot(vx,vy)}
+}
+function visualBodyAt(body,t,win){
+ return body.id<planets.length?orbit(body,t,win):minorAt(body,t,win)
+}
+function visualTargetGap(f,c){
+ const b=objectiveBody(c)||planets[3],p=visualBodyAt(b,f.t,windows[c.window]);
+ // Major planets have an astronomical z in AU, not a displacement from the game plane.
+ return Math.max(0,Math.hypot(p.x-f.x,p.y-f.y,b.id<planets.length?0:p.z)-b.r)
+}
 function mapSetup(f){
  const key=cfg.window+'-'+linear;
  if(key!==orbitCache){
@@ -59372,12 +59660,13 @@ function mapSetup(f){
  mapScale=Math.max(zoom<.35?.012:.04,base*zoom);
  // Fast inner moons can complete almost a revolution between 20 Hz vehicle
  // frames. Re-evaluate the moon and host at the display clock together.
- const t=typeof elapsed==='number'?clamp(elapsed,0,sim.last.t):f.t;
+ const t=f.t;
  const k=Math.round(t/DT);
  const row=Math.abs(k*DT-t)<1e-10?table[k]:planets.map(b=>orbit(b,t,windows[cfg.window]));
  const focus=follow?project(f):trackedBody>=planets.length?mapMinorPoint(catalog[trackedBody],t,row):
   trackedBody>=0?project(row[trackedBody]):{x:(minX+maxX)/2,y:(minY+maxY)/2};
  mapX=W/2-focus.x*mapScale+panX;mapY=H/2-focus.y*mapScale+panY;
+ localOrbit(f,row,table);
  return {t,row}
 }
 function orbitLines(t){
@@ -59772,7 +60061,7 @@ function drawDefense(e,t,f){
  ctx.restore()
 }
 function drawTrack(f){
- const pts=sim.frames.map(screen);
+ const pts=sim.frames.map(localPoint);
  // A single segment can span millions of pixels at moon scale. Clip before
  // drawing so the canvas never has to tessellate off-screen dashes.
  const close=linear&&mapScale>180;
@@ -59804,13 +60093,14 @@ function drawTrack(f){
   }
   ctx.stroke();ctx.restore()
  }
- const k=f===sim.last?pts.length-1:Math.min(pts.length-1,Math.round(f.t*20));
+ let k=visualIndex(sim.frames,f.t);
+ if(f.t>sim.frames[k].t){k++;pts.splice(k,0,localPoint(f))}
  if(showPath){
   poly(k,pts.length-1,'#030b1755',4.5,[]);
   poly(k,pts.length-1,sim.won?'#6af1ce':'#ff9957',1.95,[6,6]);
   const target=objectiveBody(cfg),t=sim.targetT??sim.closestT;
-  if(target&&Number.isFinite(t)){
-   const closest=pts[Math.min(pts.length-1,Math.round(t*20))];
+  if(!parkMix&&target&&Number.isFinite(t)){
+   const closest=localPoint(visualSample(sim,t));
    const win=windows[cfg.window];
    let at;
    if(target.id<planets.length)at=screen(orbit(target,t,win));
@@ -59824,7 +60114,7 @@ function drawTrack(f){
    }
   }
   for(const e of sim.events){
-   const p=screen(e);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.PI/4);ctx.fillStyle=f.t>=e.t?'#65e0bd':'#ff9552';ctx.fillRect(-3,-3,6,6);ctx.restore()
+   const p=localPoint(e);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.PI/4);ctx.fillStyle=f.t>=e.t?'#65e0bd':'#ff9552';ctx.fillRect(-3,-3,6,6);ctx.restore()
   }
  }
  poly(0,k,'#ff793946',7,[]);poly(0,k,'#ffac64',2.3,[]);
@@ -59834,8 +60124,8 @@ function craft(f){
  const p=screen(f),to=screen({x:f.x+f.vx*.02,y:f.y+f.vy*.02});
  if(p.x<-60||p.x>W+60||p.y<-60||p.y>H+60)return;
  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(to.y-p.y,to.x-p.x));
- if(f.t===0)ctx.translate(11,0);
- const on=f.throttle&&f.fuel>0,turn=on?clamp(f.turn/100+f.balance/230,-1,1):0;
+ if(!f.parked&&f.t===0)ctx.translate(11,0);
+ const on=!f.parked&&f.throttle&&f.fuel>0,turn=on?clamp(f.turn/100+f.balance/230,-1,1):0;
  ctx.rotate(turn*(f.open&&cfg.module===1?.35:.23));
  ctx.shadowColor='#010816';ctx.shadowBlur=3;
  if(on){
@@ -60043,7 +60333,7 @@ const earthBreakup=(()=>{
 })();
 function paint(){
  if(!W||!H||!sim)return;
- const f=frame(),{t,row}=mapSetup(f);
+ const f=visualSample(sim,elapsed),{t,row}=mapSetup(f);
  syncNavigation(t,row);
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.drawImage(sky,0,0,W,H);
  const impact=sim.first===3&&blast>0?earthBreakup.camera(row[3],f,1-blast):null;
@@ -60058,6 +60348,7 @@ function paint(){
   for(const b of planets)if(!impact||b.id!==3)paintBody(b,row[b.id],t);
   paintSmallBodies(smallBodies,true);
   drawDefense(row[3],t,f);
+  if(!impact)orbitOverlay(f);
   if(!impact)craft(f);
   bodyLabels(f)
  }
@@ -60107,7 +60398,7 @@ function offsetStamp(utc,seconds){
 }
 
 // An isolated node viewport. Coordinates in the circuit are independent of screen scale.
-const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
+const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint,boardFit,boardCancel,boardAdd,bpFreePoint}=(()=>{
  const root=$('wire'),WIDTH=230;
  const cards=new Map(),pointers=new Map();
  let zoom=1,px=0,py=0,view='home',pending=null,chosen=null,gesture=null;
@@ -60118,8 +60409,16 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
     <g class="bc-links"></g><path class="bc-preview"/>
    </svg><div class="bc-cards"></div>
   </div>
+  <div class="bpEmpty bpCanvasTools" hidden>
+    <button data-bp="add">${icon('plus')}添加首个节点</button>
+    <small>或从蓝图库载入已有方案</small>
+   </div>
   <div class="bc-toolbar">
-   <div class="bc-heading">${icon('blocks')}飞行电路<small></small></div>
+   <div class="bc-heading">${icon('blocks')}<strong>飞行蓝图</strong><small></small></div>
+   <div class="bpCanvasTools">
+   <button data-bp="add" title="添加节点 (A)">${icon('plus')}添加节点</button>
+   <button data-bp="tidy" title="按连线自动排列节点并查看全图">整理</button>
+   </div>
    <div class="bc-tools">
     <button data-view="home" title="返回首组节点" aria-label="返回首组节点">${icon('center')}</button>
     <button data-view="out" title="缩小" aria-label="缩小电路">−</button>
@@ -60149,7 +60448,7 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   if(lastPoint&&pending)preview(lastPoint)
  }
  function setZoom(desired,p={x:root.clientWidth/2,y:root.clientHeight/2},anchor=world(p)){
-  zoom=bound(desired,.08,2.6);view='manual';
+  zoom=bound(desired,Math.min(.08,zoom),2.6);view='manual';
   px=p.x-anchor.x*zoom;py=p.y-anchor.y*zoom;updateView()
  }
  function layout(kind){
@@ -60164,7 +60463,7 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   let h=list.length?Math.max(...list.map(c=>c.node.y+c.height))-top:418;
   if(kind==='home'){w=bound(w,580,820);h=bound(h,418,460)}
   const margin=short()?18:36,bar=short()?44:62,footer=short()?34:46;
-  zoom=bound(Math.min((width-2*margin)/w,(height-bar-footer)/h),.08,1.18);
+  zoom=bound(Math.min((width-2*margin)/w,(height-bar-footer)/h),kind==="fit" ? .002 : .08,1.18);
   px=(width-w*zoom)/2-left*zoom;
   py=bar-top*zoom+(kind==='fit'?Math.max(0,(height-bar-footer-h*zoom)/2):0);
   updateView()
@@ -60219,9 +60518,10 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   const name=element('div','bc-name',el);
   name.innerHTML=icon(node.disabled?'pause':({when:'bolt',logic:'blocks',act:'tool',math:'plus',param:'speed'})[node.kind]||'blocks');
   element('strong','',name,desc.title);
-  element('em','',name,node.disabled?'已停用':desc.category);
+  element('em','',name,node.disabled?'已停用':desc.category+"　"+node.id);
   const detail=element('div','bc-detail',el,desc.detail);
   detail.title=desc.detail||'';
+  el.title='双击编辑参数';
   const c={el,node,desc,height};
   const level=(height+58)/2;
   c.inputs=ins.map((input,i)=>buildSocket(c,'in',i,input,82+i*24));
@@ -60297,7 +60597,8 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   root.classList.toggle('readonly',launched);
   cards.clear();lines=[];cardList.replaceChildren();edges.replaceChildren();
   circuit().nodes.forEach(createCard);circuit().edges.forEach(createEdge);
-  dom('.bc-heading small').textContent=`${cards.size} 个节点  /  ${lines.length} 条连线`;
+  dom('.bc-heading small').textContent=`${cards.size} 节点 · ${lines.length} 线`;
+  dom('.bpEmpty').hidden=launched||!!cards.size;
   clearLink();
   syncBoard(frame());
   if(view==='manual')updateView();else layout(view)
@@ -60305,10 +60606,10 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
  function prompt(){
   tip.classList.toggle('editing',!!(pending||chosen));
   tip.textContent=launched?'只读回放 · 亮起的线表示有信号':
-    pending?'选择'+(pending.type==='num'?'数值':'开关')+(pending.side==='in'?'输出端':'输入端')+'，点空白处取消':
+    pending?'连接'+(pending.type==='num'?'数值':'开关')+(pending.side==='in'?'输出':'输入')+' · 拖到空白处添加节点':
     chosen?'点连线中央的 × 断开，或按 Delete':
-    !cards.size?'先从指令库添加一个节点':
-    short()?'点端口连线 · 点连线中央断开 · 双指缩放':'拖动节点排布，拖动端口连线 · 点连线中央断开 · 拖动空白处平移'
+    !cards.size?'绿色圆口传递开关　/　蓝色方口传递数值':
+    short()?'双击空白处添加 · 拖出连线自动配对':'双击空白处添加节点　/　双击节点改参数　/　拖线到空白处自动配对'
  }
  function clearLink(){
   ghost.removeAttribute('d');hovered?.el.classList.remove('target');
@@ -60376,7 +60677,7 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   return {middle:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},span:Math.max(6,Math.hypot(a.x-b.x,a.y-b.y))}
  }
  root.addEventListener('pointerdown',e=>{
-  if(e.button!==0||e.target.closest('.bc-tools'))return;
+  if(e.button!==0||e.target.closest('.bc-tools,.bpCanvasTools'))return;
   e.preventDefault();root.focus({preventScroll:true});
   const p=here(e);pointers.set(e.pointerId,p);root.setPointerCapture(e.pointerId);
   if(pointers.size>1){
@@ -60405,7 +60706,7 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
  });
  root.addEventListener('pointermove',e=>{
   const p=here(e);
-  if(!pointers.has(e.pointerId)){if(pending&&!gesture)preview(p);return}
+  if(!pointers.has(e.pointerId)){if(pending&&!gesture&&!$('bpPick'))preview(p);return}
   pointers.set(e.pointerId,p);
   if(!gesture)return;
   const g=gesture;
@@ -60417,6 +60718,7 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   }
   const dx=p.x-g.start.x,dy=p.y-g.start.y;
   if(!g.moved&&Math.hypot(dx,dy)<4)return;
+  if(!g.moved&&g.kind==='node'&&!launched)checkpointWire();
   g.moved=true;
   if(g.kind==='pan'){
    view='manual';px=g.x+dx;py=g.y+dy;updateView()
@@ -60433,10 +60735,15 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   else if(g.kind==='pan'&&!g.moved)clearLink();
   else if(g.kind==='line'&&g.cut&&!g.moved)removeLine(g.line);
   else if(g.kind==='wire'&&!launched){
-   if(g.moved)connect(g.origin,hitPort(here(e)));
+   if(g.moved){
+    const p=here(e),target=hitPort(p);
+    const blank=p.x>0&&p.y>0&&p.x<root.clientWidth&&p.y<root.clientHeight&&!document.elementFromPoint(e.clientX,e.clientY)?.closest('.bc-node,.bc-toolbar,.bc-wire');
+    if(!target&&blank)boardAdd(p,g.origin);else connect(g.origin,target)
+   }
    else if(g.second)connect(g.origin,g.port);
    else if(g.again)clearLink()
   }
+  if(!cancelled)bpTapEnd(g,here(e));
  }
  root.addEventListener('pointerup',release);
  root.addEventListener('pointercancel',release);
@@ -60445,13 +60752,14 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   e.preventDefault();if(launched)return;
   const port=socketByEl(e.target),wire=e.target.closest('.bc-wire');
   if(port?.side==='in')removeLine(lines.find(line=>line.to===port));
-  else if(wire)removeLine(lines[+wire.dataset.edge]);else clearLink()
+  else if(wire)removeLine(lines[+wire.dataset.edge]);else if(!e.target.closest('.bc-node,.bc-tools,.bpCanvasTools'))boardAdd(here(e));else clearLink()
  });
  root.addEventListener('wheel',e=>{
   e.preventDefault();
   if(!gesture)setZoom(zoom*Math.exp(-bound(e.deltaY*(e.deltaMode?18:1),-300,300)*.0015),here(e))
  },{passive:false});
  root.addEventListener('click',e=>{
+  const action=e.target.closest('[data-bp]');if(action)return bpAction(action.dataset.bp);
   const btn=e.target.closest('[data-view]');
   if(btn){
    const key=btn.dataset.view;
@@ -60465,7 +60773,7 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   if(socket===pending)clearLink();else if(pending&&socket.side!==pending.side)connect(pending,socket);else arm(socket)
  });
  root.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){clearLink();return}
+  if(e.key==='Escape'){if(!pending&&!chosen)focusNode(null);clearLink();return}
   if(e.key===' '||e.key==='Enter'){
    e.stopPropagation();
    if(e.target.matches('.bc-node')){e.preventDefault();focusNode(+e.target.dataset.id)}
@@ -60473,7 +60781,12 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   }
   if(e.key==='Delete'||e.key==='Backspace'){
    if(chosen)removeLine(chosen);
-   else{const port=socketByEl(e.target);if(port?.side==='in')removeLine(lines.find(line=>line.to===port))}
+   else{
+    const port=socketByEl(e.target);
+    if(port?.side==='in')removeLine(lines.find(line=>line.to===port));
+    else if(pending||port)clearLink();
+    else if(!launched)bpAction('delete')
+   }
   }else if(e.key==='Home')boardHome();
   else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
    view='manual';
@@ -60486,7 +60799,44 @@ const {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}=(()=>{
   e.preventDefault();e.stopPropagation()
  });
  new ResizeObserver(()=>{if(root.clientWidth&&root.clientHeight){layout(view);prompt()}}).observe(root);
- return {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint}
+// Called inside the viewport; all creation cursors are resolved in board coordinates.
+function boardFit(){layout('fit')}
+function boardCancel(){clearLink()}
+function boardAdd(p={x:root.clientWidth/2,y:root.clientHeight/2},socket=null){
+ if(launched)return;
+ const r=rect();
+ if(!socket)clearLink();
+ else preview(p);
+ bpPicker.open({x:r.left+p.x,y:r.top+p.y},world(p),socket)
+}
+function bpFreePoint(at,kind,op,socket){
+ view='manual';
+ const spec=circuitSpec[kind][op],h=106+Math.max(0,spec.inputs.length-1)*24;
+ const ox=Math.round(at.x-(socket?(socket.side==='in'?WIDTH:0):WIDTH/2));
+ const oy=Math.round(at.y-(socket?(socket.side==='in'?(h+58)/2:82+24*spec.inputs.indexOf(socket.type)):h/2));
+ const positions=[];
+ for(let i=-5;i<=5;i++)for(let j=-8;j<=8;j++){
+  const x=ox+i*300,y=oy+j*(h+30);
+  if(circuit().nodes.some(n=>x+WIDTH+30>n.x&&n.x+WIDTH+30>x&&y+h+16>n.y&&n.y+(cards.get(n.id)?.height||154)+16>y))continue;
+  const facing=!socket||((socket.side==='out'?x-pos(socket).x:pos(socket).x-x-WIDTH)>0);
+  positions.push({x,y,dist:Math.hypot(x-ox,y-oy)+(facing?0:440)})
+ }
+ const best=positions.sort((a,b)=>a.dist-b.dist)[0];
+ return best?{x:best.x,y:best.y}:boardSpawnPoint()
+}
+let bpTap=null;
+function bpTapEnd(g,p){
+ if(launched||g.moved||!['node','pan'].includes(g.kind)){bpTap=null;return}
+ const id=g.c?.node.id??null;
+ if(g.kind==='pan'&&selectedNode!=null)focusNode(null);
+ const now=performance.now();
+ if(bpTap&&bpTap.id===id&&now-bpTap.time<370&&Math.hypot(p.x-bpTap.p.x,p.y-bpTap.p.y)<12){
+  bpTap=null;
+  if(id==null)boardAdd(p);else bpFocusField()
+ }else bpTap={id,time:now,p}
+}
+
+ return {renderBoard,syncBoard,boardHome,boardReveal,boardSpawnPoint,boardFit,boardCancel,boardAdd,bpFreePoint}
 })();
 
 let selectedNode=null,paletteKind='when';
@@ -60494,6 +60844,390 @@ const undoWires=[],redoWires=[];
 const nodeById=id=>cfg.circuit.nodes.find(n=>n.id===id);
 const actionLimit=()=>cfg.tech.includes('memory')?16:8;
 const isLocked=op=>['blink','harvest'].includes(op)&&!cfg.tech.includes(op);
+// Positions are in board pixels. Never sort the circuit itself: node order breaks ties in flight.
+function tidyBlueprint(circuit){
+ const nodes=circuit?.nodes;
+ if(!nodes?.length)return false;
+ const all=nodes.map(node=>({node,ins:[],outs:[],left:0,col:0,row:0}));
+ const byId=new Map(all.map(v=>[v.node.id,v]));
+ if(byId.size!==all.length)return false;
+ for(const {from,to,port=0} of circuit.edges||[]){
+  const a=byId.get(from),b=byId.get(to);
+  if(!a||!b)return false;
+  a.outs.push({peer:b,port});b.ins.push({peer:a,port});b.left++
+ }
+ // Longest path first, then pull shorter input branches next to their consumers.
+ const order=all.filter(v=>!v.left);
+ for(const v of order)for(const {peer} of v.outs){
+  peer.col=Math.max(peer.col,v.col+1);
+  if(!--peer.left)order.push(peer)
+ }
+ if(order.length!==all.length)return false;
+ for(const v of order.reverse())if(v.outs.length)v.col=Math.min(...v.outs.map(e=>e.peer.col))-1;
+
+ const groups=[],loose=[];
+ for(const seed of all){
+  if(seed.seen)continue;
+  if(!seed.ins.length&&!seed.outs.length){loose.push(seed);continue}
+  const members=new Set([seed]),cols=[];
+  for(const v of members){
+   v.seen=true;
+   (cols[v.col]??=[]).push(v);
+   for(const e of [...v.ins,...v.outs])members.add(e.peer)
+  }
+  const rows=Math.max(...cols.map(c=>c.length));
+  const pitch=cols.some(c=>c.some(v=>v.node.op==='switch'))?180:155;
+  // Order parallel branches by their neighbours and the target socket, not old coordinates.
+  function center(col){col.forEach((v,i)=>v.row=i+(rows-col.length)/2)}
+  cols.forEach(center);
+  for(const dir of ['outs','ins','outs']){
+   for(const col of dir==='ins'?cols:cols.slice().reverse()){
+    for(const v of col){
+     const links=v[dir];
+     v.key=links.length?links.reduce((sum,e)=>sum+e.peer.row+(dir==='outs'?e.port*.15:0),0)/links.length:v.row
+    }
+    col.sort((a,b)=>a.key-b.key);center(col)
+   }
+  }
+  groups.push({cols,rows,pitch})
+ }
+
+ // A 230 px card needs space for a cable and its delete handle. Compact long chains.
+ let changed=false;
+ const step=groups.some(g=>g.cols.length>2)||loose.length>4?300:350;
+ function place({node},col,y){
+  const x=40+step*col;
+  y=Math.round(y);
+  if(node.x!==x||node.y!==y){node.x=x;node.y=y;changed=true}
+ }
+ const limit=groups.length<=6?1:Math.ceil(Math.sqrt(groups.reduce((a,g)=>a+g.cols.length*g.rows,0)));
+ let x=0,y=55,bottom=y;
+ for(const {cols,rows,pitch} of groups){
+  if(x&&x+cols.length>limit){x=0;y=bottom}
+  cols.forEach((col,i)=>col.forEach(v=>place(v,x+i,y+v.row*pitch)));
+  x+=cols.length;
+  bottom=Math.max(bottom,y+rows*pitch+(rows>1?25:0))
+ }
+ const width=Math.ceil(Math.sqrt(loose.length));
+ loose.forEach((v,i)=>place(v,i%width,bottom+(groups.length?40:0)+Math.floor(i/width)*180));
+ return changed
+}
+
+const bpStore=(()=>{
+ const key='ProjectPluto.blueprints.v1',format='ProjectPluto.blueprint.v1';
+ let current='';
+ const fail=msg=>{throw Error(msg)};
+ function validName(value){
+  const s=typeof value==='string'?value.trim():'';
+  if(!s||[...s].length>24||/[\u0000-\u001f<>]/.test(s))fail('请输入 1 至 24 个字符的蓝图名称，不能包含尖括号。');
+  return s
+ }
+ function read(){
+  let raw;
+  try{raw=localStorage.getItem(key)}catch{fail('浏览器禁止本地存储，请允许此网站保存数据。')}
+  if(raw===null)return [];
+  try{
+   const list=JSON.parse(raw);
+   if(!Array.isArray(list)||new Set(list.map(item=>validName(item.name))).size!==list.length||
+    list.some(item=>item.name!==item.name.trim()||!Array.isArray(item.circuit?.nodes)||!Array.isArray(item.circuit?.edges)))throw Error();
+   return list
+  }catch{fail('本地蓝图库无法读取，已保留原数据。')}
+ }
+ function write(items){
+  try{localStorage.setItem(key,JSON.stringify(items))}
+  catch{fail('蓝图库保存失败，请检查浏览器存储权限和剩余空间。')}
+ }
+ // Temporary equipment suspensions are derived from this player's loadout.
+ function snapshot(){
+  const g=clone(cfg.circuit);
+  for(const n of g.nodes)if(n.gearDisabled){delete n.gearDisabled;delete n.disabled}
+  return g
+ }
+ function prepare(raw){
+  let moved=false;
+  const base=windows[cfg.baseWindow??cfg.window].utc;
+  const nodes=raw?.nodes;
+  if(Array.isArray(nodes)&&nodes.length<=80){
+   for(const n of nodes){
+    if(n?.kind!=='when'||n.op!=='autoLaunch')continue;
+    const s=n.launchUTC;
+    if(typeof s==='string'&&s<base&&s>='1800-01-01T12:00:00Z'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)
+     &&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.slice(0,-1)+'.000Z'){
+     n.launchUTC=base;moved=true
+    }
+   }
+  }
+  return {graph:readBlueprint(raw),moved}
+ }
+ function ready(){
+  if(launched||pendingReport||activeClock)return false;
+  if(pendingTime()){toast('请先应用或放弃尚未提交的预约时刻。');return false}
+  return true
+ }
+ function attempt(fn){
+  try{fn()}catch(e){toast(e.message||'无法处理这份蓝图。')}
+ }
+ function confirmAction(title,detail,action,yes,back){
+  showModal(title,'<section class="bpLib"><p id="bpQuestion"></p><div class="bpBar"><button id="bpBack" class="secondary">取消</button><button id="bpAccept" class="primary"></button></div></section>');
+  $('bpQuestion').textContent=detail;$('bpAccept').textContent=action;
+  $('bpBack').onclick=back;
+  $('bpAccept').onclick=()=>attempt(()=>{if(ready())yes()})
+ }
+ function form(graph,initial,imported=false,moved=false){
+  showModal(imported?'导入蓝图':'保存蓝图','<form id="bpForm" class="bpLib"><label for="bpName">蓝图名称</label>'+
+   '<input id="bpName" required autocomplete="off" placeholder="给这套程序起个名字">'+
+   '<p>'+graph.nodes.length+' 个节点 · '+graph.edges.length+' 条连线。仅保存程序和布局，保留当前机体与装备。'+
+   (moved?'原预约已过期，将调整为当前游戏时刻。':'')+(imported?'保存后可在蓝图库中载入。':'修改名称可另存一份。')+'</p>'+
+   '<div class="bpBar"><button class="secondary" type="button" id="bpCancel">取消</button><button class="primary" type="submit">保存到本机</button></div></form>');
+  const input=$('bpName');
+  input.value=initial;input.focus();input.select();
+  $('bpCancel').onclick=imported?library:closeModal;
+  $('bpForm').onsubmit=e=>{
+   e.preventDefault();
+   attempt(()=>{
+    if(!ready())return;
+    const name=validName(input.value),items=read();
+    const save=()=>{
+     if(JSON.stringify(read())!==JSON.stringify(items))fail('蓝图库刚刚有变动，请重新打开。');
+     write([{name,circuit:graph},...items.filter(item=>item.name!==name)]);
+     if(imported)library();
+     else{current=name;closeModal();showInspector()}
+     toast('已保存「'+name+'」')
+    };
+    if(items.some(item=>item.name===name)){
+     confirmAction('覆盖蓝图','「'+name+'」已存在。覆盖后将替换原来的节点和连线。','确认覆盖',save,()=>form(graph,name,imported,moved))
+    }else save()
+   })
+  }
+ }
+ function download(item){
+  const blob=new Blob([JSON.stringify({format,name:item.name,circuit:item.circuit},null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.download='蓝图-'+item.name.replace(/[\\/:*?"|]/g,'_')+'.json';
+  a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+ function library(){
+  const items=read();
+  showModal('蓝图库','<section class="bpLib" id="bpLibrary"><div class="bpBar"><span>本机保存 · '+items.length+' 份</span>'+
+   '<input type="file" accept=".json,application/json" id="bpFile" hidden><button id="bpImport" class="secondary">导入 JSON</button></div>'+
+   '<p>'+(items.length?'载入只替换当前程序，可以撤销。缺少装备的动作会暂时停用。':'暂无蓝图。可在蓝图页保存当前程序，或导入一份蓝图文件。')+'</p></section>');
+  const panel=$('bpLibrary'),file=$('bpFile');
+  $('bpImport').onclick=()=>file.click();
+  file.onchange=async()=>{
+   const f=file.files[0];file.value='';
+   if(!f)return;
+   if(f.size>512000)return toast('文件过大，请选择小于 500 KB 的蓝图。');
+   const alive=()=>panel.isConnected&&!$('shade').hidden;
+   let obj;
+   try{obj=JSON.parse((await f.text()).replace(/^\uFEFF/,''))}
+   catch{if(alive())toast('文件无法读取，请检查 JSON 格式。');return}
+   if(!alive()||!ready())return;
+   attempt(()=>{
+    if(obj?.format!==format)fail('请选择从蓝图库导出的 JSON 文件。');
+    const name=validName(obj.name),{graph,moved}=prepare(obj.circuit);
+    form(graph,name,true,moved)
+   })
+  };
+  for(const item of items){
+   const row=document.createElement('div');row.className='bpRow';
+   row.innerHTML='<div><b></b><small></small></div><div class="bpBar"><button class="secondary bpRemove">删除</button><button class="secondary bpExport">导出</button><button class="secondary bpLoad">载入</button></div>';
+   row.querySelector('b').textContent=item.name;
+   row.querySelector('small').textContent=item.circuit.nodes.length+' 个节点 · '+item.circuit.edges.length+' 条连线';
+   row.querySelector('.bpExport').onclick=()=>attempt(()=>download(item));
+   row.querySelector('.bpRemove').onclick=()=>confirmAction('删除蓝图','删除本机的「'+item.name+'」？当前画布会保留。','确认删除',()=>{
+    const latest=read();
+    if(JSON.stringify(latest.find(i=>i.name===item.name))!==JSON.stringify(item))fail('蓝图已被修改，请重新打开。');
+    write(latest.filter(i=>i.name!==item.name));
+    if(current===item.name){current='';showInspector()}
+    library();toast('已删除「'+item.name+'」')
+   },library);
+   row.querySelector('.bpLoad').onclick=()=>attempt(()=>{
+    if(!ready())return;
+    const {graph,moved}=prepare(clone(item.circuit));
+    const load=()=>{
+     checkpointWire();current=item.name;cfg.circuit=graph;
+     rerunCircuit(null);boardFit();closeModal();toast('已载入「'+item.name+'」')
+    };
+    if(moved)confirmAction('预约已过期','载入时将预约调整为当前游戏时刻。原蓝图保持不变。','调整并载入',load,library);
+    else load()
+   });
+   panel.append(row)
+  }
+ }
+ function open(mode){
+  if(!ready())return;
+  attempt(()=>{
+   if(mode==='load')return library();
+   const {graph,moved}=prepare(snapshot());form(graph,current,false,moved)
+  })
+ }
+ return {open,reset(name=''){current=name},name:()=>current}
+})();
+
+// Shared sidebar / cursor palette. Entries keep their actual kind, even for duplicate op names.
+const bpKinds={when:'条件',param:'参数',math:'运算',logic:'逻辑',act:'动作'};
+const bpModules=Object.entries(circuitSpec).flatMap(([kind,group])=>
+ Object.entries(group).map(([op,s])=>({kind,op,s})));
+function bpMatches(query,kind,socket){
+ const q=query.toLowerCase().trim().split(/\s+/);
+ return bpModules.filter(m=>{
+  if(kind&&kind!==m.kind)return false;
+  if(socket){
+   if(m.op==='orbit'&&orbitNode(cfg)||isLocked(m.op)||m.op==='autoLaunch'&&automaticNode(cfg))return false;
+   if(socket.side==='out'?!m.s.inputs.includes(socket.type):m.s.output!==socket.type)return false;
+  }
+  return q.every(w=>(m.s.name+' '+m.op+' '+graphNames[m.kind]).toLowerCase().includes(w))
+ }).sort((a,b)=>Number(b.s.name.toLowerCase().startsWith(q[0]))-Number(a.s.name.toLowerCase().startsWith(q[0])))
+}
+function bpOptions(list,all){
+ return list.map(({kind,op,s})=>`<button type="button" data-add="${op}" data-bpk="${kind}" title="${bpKinds[kind]} · ${s.name}${isLocked(op)?' · 需装载军备':''}" ${isLocked(op)?'disabled':''}>
+ ${icon(isLocked(op)?'shop':'plus')}<span>${s.name}</span>${all?'<small style="color:'+graphColors[kind]+'">'+bpKinds[kind]+'</small>':''}</button>`).join('')||'<p class="bpNone">没有匹配的节点</p>'
+}
+function bpKeys(e,box){
+ if(e.isComposing||!['Enter','ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')return;
+ e.preventDefault();e.stopPropagation();
+ const choices=[...box.querySelectorAll('button:not(:disabled)')],prev=box.querySelector('.bpHit');
+ if(!choices.length)return;
+ if(e.key==='Enter'){(prev||choices[0]).click();return}
+ prev?.classList.remove('bpHit');
+ const index=choices.indexOf(prev),dir=e.key==='ArrowUp'?-1:1;
+ const b=choices[(index<0?dir<0?choices.length-1:0:(index+dir+choices.length)%choices.length)];
+ b.classList.add('bpHit');b.scrollIntoView({block:'nearest'})
+}
+function bpSidebar(){
+ const search=$('bpSearch'),box=$('wirePalette');
+ if(!search)return;
+ function paint(){
+  const q=search.value.trim();
+  $('wireKinds').querySelectorAll('button').forEach(b=>b.classList.toggle('picked',!q&&b.dataset.kind===paletteKind));
+  box.innerHTML=bpOptions(bpMatches(q,q?'':paletteKind),!!q);
+  box.scrollTop=0;
+  if(q)box.querySelector('button:enabled')?.classList.add('bpHit')
+ }
+ search.oninput=paint;
+ search.onkeydown=e=>{
+  if(e.key==='Escape'&&!e.isComposing){search.value='';paint();$('wire').focus();e.stopPropagation();return}
+  bpKeys(e,box)
+ };
+ paint()
+}
+// A popup lives outside the transform so its text stays at normal size at any zoom.
+const bpPicker=(()=>{
+ let panel=null;
+ function close(focus=false){
+  if(!panel)return;
+  panel.remove();panel=null;boardCancel();
+  if(focus)$('wire').focus({preventScroll:true})
+ }
+ function open(point,at,socket){
+  if(launched||viewMode()!=='design'||$('wire').hidden)return;
+  close();
+  const wrap=panel=document.createElement('section');
+  wrap.id='bpPick';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','添加节点');
+  const label=socket?'接入'+(socket.type==='num'?'数值':'开关')+(socket.side==='in'?'输入':'输出'):'添加节点';
+  wrap.innerHTML=`<div class="bpPickHead"><strong>${label}</strong><small>${socket?'仅显示兼容节点':'↑ ↓ 选择　↵ 添加'}</small><button aria-label="关闭">${icon('close')}</button></div>
+  <input type="search" autocomplete="off" placeholder="搜索名称或类型" aria-label="搜索可用节点" spellcheck="false">
+  <div class="bpCats">${Object.entries({'':'全部',...bpKinds}).map(([k,name])=>`<button data-cat="${k}">${name}</button>`).join('')}</div>
+  <div class="bpResults"></div>`;
+  document.body.append(wrap);
+  const find=wrap.querySelector('input'),results=wrap.querySelector('.bpResults');
+  let filter='';
+  const buttons=wrap.querySelectorAll('[data-cat]');
+  function paint(){
+   const q=find.value.trim(),list=bpMatches(q,filter,socket);
+   for(const b of buttons){
+    b.disabled=!bpMatches('',b.dataset.cat,socket).length;
+    b.classList.toggle('picked',b.dataset.cat===filter)
+   }
+   results.innerHTML=bpOptions(list,true);
+   results.scrollTop=0;results.querySelector('button:enabled')?.classList.add('bpHit')
+  }
+  find.oninput=()=>{filter='';paint()};
+  wrap.onclick=e=>{
+   const b=e.target.closest('button');if(!b||b.disabled)return;
+   if(b.dataset.cat!=null){
+    filter=b.dataset.cat;find.value='';paint();return
+   }
+   close(true);
+   if(b.dataset.add)addModule(b.dataset.bpk,b.dataset.add,null,at,socket)
+  };
+  wrap.onkeydown=e=>{
+   e.stopPropagation();
+   if(e.key==='Escape'&&!e.isComposing){e.preventDefault();close(true)}
+   else if(e.target===find)bpKeys(e,results)
+  };
+  paint();
+  const {width,height}=wrap.getBoundingClientRect();
+  wrap.style.left=Math.max(8,Math.min(innerWidth-width-8,point.x+width>innerWidth-8?point.x-width+18:point.x-18))+'px';
+  wrap.style.top=Math.max(8,Math.min(innerHeight-height-8,point.y-50))+'px';
+  if(!matchMedia('(pointer:coarse)').matches)find.focus({preventScroll:true})
+ }
+ document.addEventListener('pointerdown',e=>{if(panel&&!panel.contains(e.target))close()},true);
+ document.addEventListener('focusin',e=>{if(panel&&!panel.contains(e.target))close()},true);
+ window.addEventListener('resize',()=>{if(panel&&!matchMedia('(pointer:coarse)').matches)close()});
+ return {open,close}
+})();
+function bpFocusField(){
+ const el=$('inspector')?.querySelector('input[type=number],#nodeDate,select:not([data-prop=op])')||$('inspector')?.querySelector('select');
+ if(!el||launched)return;
+ el.focus({preventScroll:true});
+ if(el.type==='number')el.select()
+}
+function bpHistoryState(){
+ for(const [key,stack] of [['undo',undoWires],['redo',redoWires]]){
+  const el=$('editor').querySelector('[data-edit='+key+']');
+  if(el)el.disabled=!stack.length
+ }
+}
+function bpSnapshot(){
+ return {graph:clone(cfg.circuit),id:selectedNode,name:bpStore.name()}
+}
+function bpRestore(u){
+ const from=u?undoWires:redoWires;
+ if(!from.length)return;
+ if(pendingTime())return toast('请先应用或放弃发射时刻的修改');
+ (u?redoWires:undoWires).push(bpSnapshot());
+ const old=from.pop();
+ bpStore.reset(old.name);
+ cfg.circuit=old.graph;rerunCircuit(old.id);
+ if(old.id!=null)boardReveal(old.id)
+}
+function bpOrganize(){
+ if(launched)return;
+ const graph=clone(cfg.circuit);
+ if(tidyBlueprint(graph)){
+  checkpointWire();
+  const byId=new Map(graph.nodes.map(n=>[n.id,n]));
+  // Keep schedule drafts attached to their original node.
+  for(const n of cfg.circuit.nodes){const {x,y}=byId.get(n.id);n.x=x;n.y=y}
+  saveCircuitPosition();renderBoard();bpHistoryState()
+ }
+ boardFit()
+}
+function bpAction(action){
+ if(launched||!$('shade').hidden||viewMode()!=='design'||$('wire').hidden)return;
+ bpPicker.close();
+ if(action==='save'||action==='load')bpStore.open(action);
+ else if(action==='tidy')bpOrganize();
+ else if(action==='add')boardAdd();
+ else if(action==='fit')boardFit();
+ else if(action==='undo'||action==='redo')bpRestore(action==='undo');
+ else $('editor').querySelector('[data-edit="'+action+'"]')?.click()
+}
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.isComposing||e.altKey||viewMode()!=='design'||$('wire').hidden||!$('shade').hidden||launched||$('wire').dataset.busy||$('bpPick'))return;
+ const mod=e.ctrlKey||e.metaKey;
+ if(e.target.closest('input,select,textarea,[contenteditable]')){
+  if(mod&&e.code==='KeyS'&&e.target.closest('#editor')){e.preventDefault();e.target.blur();bpAction('save')}
+  return
+ }
+ const key=mod?({KeyS:'save',KeyZ:e.shiftKey?'redo':'undo',KeyY:'redo',KeyD:'copy'})[e.code]:
+ ({KeyA:'add',Slash:'add',KeyF:'fit',Delete:'delete',Backspace:'delete'})[e.code];
+ if(!key)return;
+ e.preventDefault();e.stopPropagation();if(!e.repeat||key==='undo'||key==='redo')bpAction(key)
+});
+
 function describeNode(n){
  const {kind,op}=n,s=circuitSpec[kind][op];
  const ins=kind==='act'?['触发','数值']:op==='switch'?['条件','真值','假值']:['A','B'];
@@ -60502,6 +61236,7 @@ function describeNode(n){
  let detail=body;
  if(kind==='when'){
   if(op==='autoLaunch')detail=niceStamp(n.launchUTC)+' UTC';
+   else if(op==='orbit')detail=n.n?(n.n>0?'顺时针 ':'逆时针 ')+Math.abs(n.n)+'° 后离轨':'直接发射';
   else if(op==='event')detail=n.n===-1?'任意天象':phenomena[n.n][0];
   else if(n.n!==undefined)detail=body+' '+n.n+' '+(conditions[op]?.[4]||'s');
   else detail='条件成立时输出真'
@@ -60520,14 +61255,15 @@ function describeNode(n){
 }
 function saveCircuitPosition(){
  if(launched)return;
- profile.draft=clone(cfg);saveGame()
+ profile.draft=clone(cfg);profile.pads[cfg.station]=profile.draft;saveGame();bpHistoryState()
 }
 function resetBoardState(){
+ bpStore.reset();bpPicker.close();
  undoWires.length=redoWires.length=0;selectedNode=null;
  boardHome()
 }
 function checkpointWire(){
- undoWires.push(clone(cfg.circuit));if(undoWires.length>40)undoWires.shift();
+ undoWires.push(bpSnapshot());if(undoWires.length>40)undoWires.shift();
  redoWires.length=0
 }
 function rerunCircuit(id=selectedNode){
@@ -60549,22 +61285,30 @@ function unlinkNode(to,port){
  if(launched)return;
  checkpointWire();cfg.circuit.edges=cfg.circuit.edges.filter(e=>e.to!==to||e.port!==port);rerunCircuit(to)
 }
-function addModule(kind,op,model){
+function addModule(kind,op,model,at=null,socket=null){
  if(launched||isLocked(op))return;
+ if(op==='orbit'&&orbitNode(cfg)){const n=orbitNode(cfg);selectNode(n.id);boardReveal(n.id);return}
  if(op==='autoLaunch'&&automaticNode(cfg)){
   const id=automaticNode(cfg).id;selectNode(id);boardReveal(id);return
  }
  if(kind==='act'&&cfg.rules.length>=actionLimit())return toast('动作容量已满，可删除动作或扩展指令集');
  if(cfg.circuit.nodes.length>=80)return toast('当前电路最多容纳 80 个节点');
+ if(socket&&!nodeById(socket.id))return;
+ const place=at?bpFreePoint(at,kind,op,socket):boardSpawnPoint();
  checkpointWire();
  let id=1;while(nodeById(id))id++;
- cfg.circuit.nodes.push({kind,op,...nodeDefaults(kind,op),...model,id,...boardSpawnPoint(),...(op==='autoLaunch'?{launchUTC:windows[cfg.baseWindow].utc}:{})});
+ cfg.circuit.nodes.push({kind,op,...nodeDefaults(kind,op),...model,id,...place,...(op==='autoLaunch'?{launchUTC:windows[cfg.baseWindow].utc}:{})});
+ if(socket){
+  const next=socket.side==='out'?{from:socket.id,to:id,port:circuitSpec[kind][op].inputs.indexOf(socket.type)}:{from:id,to:socket.id,port:socket.i};
+  cfg.circuit.edges=cfg.circuit.edges.filter(e=>e.to!==next.to||e.port!==next.port);
+  cfg.circuit.edges.push(next)
+ }
  rerunCircuit(id);boardReveal(id);$('editor').scrollTop=0
 }
 function syncInspector(f){
  if(!$('wireLive'))return;
  const v=f.values?.[selectedNode];
- $('wireLive').textContent=v==null?'—':typeof v==='number'?Number(v.toFixed(3)):v?'真':'假';
+ $('wireLive').textContent=selectedNode==null?cfg.rules.length+' / '+actionLimit():v==null?'—':typeof v==='number'?Number(v.toFixed(3)):v?'真':'假';
  $('wirePrediction').textContent=verdictText(cfg,sim);
  $('wirePrediction').className=sim.won?'good':'hot'
 }
@@ -60574,6 +61318,7 @@ function inspectorProperties(n){
  const props=Object.entries(s.params).map(([key,[min,max,step]])=>{
   let tag=key==='body'?'指定天体':op==='clamp'?(key==='v'?'上限':'下限'):op==='switch'?(key==='v'?'为假时':'为真时'):
   op==='constant'?'常数':kind==='act'?'执行值':key==='v'?'B 缺省值':op==='count'?'触发次数':op==='event'?'选择天象':(kind==='logic'||op==='period')?'时间 (s)':'阈值';
+  if(op==='orbit')tag='绕飞角 (°)';
   const unit=kind==='act'?actions[op][4]:conditions[op]?.[4];
   if(unit)tag+=' ('+unit+')';
   const input=key==='body'?combo(key,catalog.map(b=>[b.id,b.parent==null?b.name:b.parent?planets[b.parent].name+' · '+b.name:b.name])):
@@ -60585,55 +61330,77 @@ function inspectorProperties(n){
  const ports=desc.inputs.map((input,i)=>{
   const parent=nodeById(cfg.circuit.edges.find(e=>e.to===n.id&&e.port===i)?.from);
   const alt=input.type==='num'&&i>0?'使用设定值':'待连线';
-  return `<div class="wireport"><i class="${input.type}"></i>${input.name}<span>${parent?'#'+parent.id+' · '+describeNode(parent).title:alt}</span>
+  return `<div class="wireport"><i class="${input.type}"></i>${input.name}${parent?`<button class="bpSource" data-source="${parent.id}" title="定位来源节点">#${parent.id} · ${describeNode(parent).title}</button>`:`<span>${alt}</span>`}
   ${parent&&!launched?`<button data-unlink="${i}" title="断开输入">${icon('close')}</button>`:''}</div>`
  }).join('');
- const sub=({belt:'位于火星和木星之间的主带环区时为真。',moonGap:'到最近卫星表面的净距，单位 u。',rockGap:'到最近实体小行星表面的净距，不含装饰碎屑。',latch:'首次为真后保持真。',hold:'输入持续为真达到设定秒数时输出真。',delay:'首次收到真信号后等待指定时间，再保持为真。',count:'累计收到指定次数的上升沿后输出真。',period:'每个周期发出一个持续一帧的真信号。',switch:'条件为真使用第二路数值，否则使用第三路。',event:kind==='param'?'无天象为 −1。'+phenomena.map(([name],i)=>i+' '+name).join('、')+'。':'',radial:'朝所选天体接近时为正，远离时为负。',mix:'分给主推的比例越低，可用于转向的推力越多。',turn:'正值顺时针，负值逆时针。',closest:'在设定距离内，刚开始远离天体时触发。',start:'在起飞瞬间输出一次真信号。'})[op]||'';
+ const sub=({orbit:'正角度顺时针，负角度逆时针，0 为直射。离轨时输出真。可在改装页设置。',belt:'位于火星和木星之间的主带环区时为真。',moonGap:'到最近卫星表面的净距，单位 u。',rockGap:'到最近实体小行星表面的净距，不含装饰碎屑。',latch:'首次为真后保持真。',hold:'输入持续为真达到设定秒数时输出真。',delay:'首次收到真信号后等待指定时间，再保持为真。',count:'累计收到指定次数的上升沿后输出真。',period:'每个周期发出一个持续一帧的真信号。',switch:'条件为真使用第二路数值，否则使用第三路。',event:kind==='param'?'无天象为 −1。'+phenomena.map(([name],i)=>i+' '+name).join('、')+'。':'',radial:'朝所选天体接近时为正，远离时为负。',mix:'分给主推的比例越低，可用于转向的推力越多。',turn:'正值顺时针，负值逆时针。',closest:'在设定距离内，刚开始远离天体时触发。',start:'在起飞瞬间输出一次真信号。'})[op]||'';
  return `<div class="line"><b style="color:${desc.color}">#${n.id}　${desc.title}</b><div class="wireTools">
- ${launched?'':`<button data-edit="copy" title="复制节点">${icon('duplicate')}</button><button data-edit="toggle" title="停用或启用">${icon(n.disabled?'play':'pause')}</button><button data-edit="delete" title="删除节点">${icon('trash')}</button>`}</div></div>
- ${op==='autoLaunch'?scheduleEditor(n):`<label class="pair">模块类型${combo('op',Object.entries(circuitSpec[kind]).filter(([k])=>!isLocked(k)&&(k!=='autoLaunch'||!automaticNode(cfg))).map(([k,v])=>[k,v.name]))}</label>`}
+ ${launched?'':`<button data-edit="copy" title="复制节点 (Ctrl + D)">${icon('duplicate')}复制</button><button data-edit="toggle" title="停用或启用">${icon(n.disabled?'play':'pause')}${n.disabled?'启用':'停用'}</button><button data-edit="delete" title="删除节点 (Delete)">${icon('trash')}删除</button>`}</div></div>
+ ${op==='autoLaunch'?scheduleEditor(n):`<label class="pair">模块类型${combo('op',Object.entries(circuitSpec[kind]).filter(([k])=>!isLocked(k)&&(k!=='orbit'||!orbitNode(cfg)||op==='orbit')&&(k!=='autoLaunch'||!automaticNode(cfg))).map(([k,v])=>[k,v.name]))}</label>`}
  ${props}
  ${kind==='act'&&s.params.v?`<label class="pair">执行模式<select data-prop="continuous"><option value="0">仅执行一次</option><option value="1" ${n.continuous?'selected':''}>条件为真时持续更新</option></select></label>`:''}
  ${ports}${sub?'<p class="subtext">'+sub+'</p>':''}`
 }
 function showInspector(){
  const p=$('editor'),n=nodeById(selectedNode);
- const selected=paletteKind;
- p.innerHTML=`<div class="programHead"><h2>模块库 <b>动作 ${cfg.rules.length} / ${actionLimit()}</b></h2>
- <div class="wireTools">${launched?'':`
- <button data-edit="undo" title="撤销" ${undoWires.length?'':'disabled'}>${icon('reset')}</button>
- <button data-edit="redo" title="重做" ${redoWires.length?'':'disabled'}>${icon('reset')}</button>`}</div></div>
- <div class="wireStatus"><span id="wirePrediction"></span><span>信号 <b id="wireLive"></b></span></div>
- ${launched?'':`<div id="wireKinds">${Object.keys(circuitSpec).map(k=>`<button data-kind="${k}" style="--nc:${graphColors[k]}" class="${selected===k?'picked':''}">${({when:'条件',param:'参数',math:'运算',logic:'逻辑',act:'动作'})[k]}</button>`).join('')}</div>
- <div id="wirePalette">${Object.entries(circuitSpec[selected]).map(([op,s])=>`<button data-add="${op}" title="${s.name}" style="--nc:${graphColors[selected]}" ${isLocked(op)?'disabled':''}>${icon(isLocked(op)?'shop':'plus')}${s.name}</button>`).join('')}</div>`}
- <div id="inspector">${n?inspectorProperties(n):'<h3>选择一个节点</h3><p class="subtext">从模块库添加节点，或点画布上的节点编辑参数。把右侧输出接到左侧输入。一个输出能接多条线。</p><p class="subtext">绿色端口传递真假，蓝色端口传递数字。每个动作默认只执行一次，输出会保持为真。</p>'}</div>
- <details class="wireGuide"><summary>查看编程示例</summary><p>用“剩余燃料”接“小于”并把 B 设为 30，再把结果接到“燃烧模式”的触发口，选择节能。需要多个条件同时成立时，在动作前加一个“与”门。</p>
- <p>数值线优先于手动设定的数值。持续模式在信号为真时每帧更新。多条指令同时生效时，依赖节点优先，其余按创建顺序。动作之间也可以串联。</p></details>
- ${launched?'':'<button class="clearCircuit" data-edit="empty">清空电路</button>'}`;
+ const name=bpStore.name();
+ p.innerHTML=`${launched?'':`<div class="bpActions">
+  <button data-edit="empty" title="新建空白蓝图，可撤销">新建</button>
+  <button id="bpSave" class="bpMain" data-bp="save" title="保存蓝图 (Ctrl + S)">${icon('layers')}保存蓝图</button>
+  <button id="bpLoad" data-bp="load" title="载入或管理已存蓝图">蓝图库</button>
+  <div class="wireTools">
+   <button data-edit="undo" title="撤销 (Ctrl + Z)" aria-label="撤销" ${undoWires.length?'':'disabled'}>${icon('reset')}</button>
+   <button data-edit="redo" title="重做 (Ctrl + Y)" aria-label="重做" ${redoWires.length?'':'disabled'}>${icon('reset')}</button>
+  </div></div>`}
+  <div class="wireStatus"><span id="wirePrediction"></span><span>${n?'信号':'动作'} <b id="wireLive"></b></span></div>
+  ${n?`<div id="inspector">${inspectorProperties(n)}</div>`:''}
+  ${launched?'':`<div class="bpTray">
+   <div class="bpFind"><input id="bpSearch" type="search" aria-label="搜索全部节点" autocomplete="off" placeholder="搜索全部节点" spellcheck="false">${icon('plus')}</div>
+   <div id="wireKinds">${Object.entries(bpKinds).map(([k,label])=>`<button data-kind="${k}" style="--nc:${graphColors[k]}">${label}</button>`).join('')}</div>
+   <div id="wirePalette"></div>
+   </div>`}
+   <details class="wireGuide"><summary>连线示例与快捷键</summary>
+   <p>把「剩余燃料」接到「小于」的 A 口，把 B 设为 30。将结果接到「燃烧模式」的触发口，模式设为节能。</p>
+   <p>绿色圆口传递开关，蓝色方口传递数值。拖到空白处可以自动接入新节点。点连线中央断开，点输入来源可定位上游节点。</p>
+   <p>数值连线优先于手动设置。持续模式在条件成立时每帧更新。多条指令同时生效时，先执行上游节点，其余按创建顺序执行。</p>
+   <p>A 添加　F 全览　Delete 删除<br>Ctrl+D 复制　Ctrl+S 保存蓝图<br>Ctrl+Z 撤销　Ctrl+Y 重做</p></details>`;
+ const heading=$('wire').querySelector('.bc-heading strong');
+ heading.textContent=name||'飞行蓝图';heading.title=heading.textContent;
+ if(n?.op==='orbit')$('inspector').querySelector('[data-edit=copy]')?.remove();
  if(n?.op==='autoLaunch'){
-  const inspector=$('inspector');p.querySelector('.wireStatus').after(inspector);
-  inspector.querySelector('[data-edit=copy]')?.remove();
+  $('inspector').querySelector('[data-edit=copy]')?.remove();
   setupScheduleEditor(n)
  }
  if(launched)p.querySelectorAll('select,input,button').forEach(el=>el.disabled=true);
+ else bpSidebar();
  syncInspector(frame())
 }
+$('editor').addEventListener('keydown',e=>{
+ const el=e.target;
+ if(!el.matches('input[type=number][data-prop]')||e.isComposing)return;
+ if(e.key==='Enter'||e.key==='Escape'){
+  e.preventDefault();e.stopPropagation();
+  if(e.key==='Escape')el.value=nodeById(selectedNode)[el.dataset.prop];
+  el.blur();$('wire').focus({preventScroll:true})
+ }
+});
+
 $('editor').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||launched||b.disabled)return;
+ if(b.dataset.bp)return bpAction(b.dataset.bp);
+ if(b.dataset.source){selectNode(+b.dataset.source);boardReveal(selectedNode);return}
  const {kind,edit,add,unlink}=b.dataset;
- if(kind){paletteKind=kind;showInspector();return}
- if(add)return addModule(paletteKind,add);
+ if(kind){paletteKind=kind;$('bpSearch').value='';$('bpSearch').oninput();return}
+ if(add)return addModule(b.dataset.bpk||paletteKind,add);
  if(unlink!=null)return unlinkNode(selectedNode,+unlink);
  if(!edit)return;
  const n=nodeById(selectedNode);
  if(edit==='copy'&&n)return addModule(n.kind,n.op,n);
- if(edit==='undo'||edit==='redo'){
-  const u=edit==='undo';
-  if(!(u?undoWires:redoWires).length)return;
-  (u?redoWires:undoWires).push(clone(cfg.circuit));cfg.circuit=(u?undoWires:redoWires).pop();rerunCircuit(null);boardHome();return
- }
+ if(edit==='undo'||edit==='redo')return bpRestore(edit==='undo');
+ if(edit==='empty'&&!cfg.circuit.nodes.length)return;
+ if(edit==='empty'&&pendingTime())return toast('请先应用或放弃发射时刻的修改');
  checkpointWire();
- if(edit==='empty'){cfg.circuit={nodes:[],edges:[]};selectedNode=null}
+ if(edit==='empty'){cfg.circuit={nodes:[],edges:[]};selectedNode=null;bpStore.reset();toast('已新建空白蓝图，可撤销返回上一张')}
  else if(edit==='delete'&&n){
   cfg.circuit.nodes=cfg.circuit.nodes.filter(q=>q!==n);
   cfg.circuit.edges=cfg.circuit.edges.filter(edge=>edge.to!==n.id&&edge.from!==n.id);
@@ -60643,16 +61410,26 @@ $('editor').addEventListener('click',e=>{
   n.disabled=!n.disabled
  }
  rerunCircuit()
+ if(edit==='empty'){boardHome();$('editor').scrollTop=0}
 });
 $('editor').addEventListener('change',e=>{
  const el=e.target,key=el.dataset.prop,n=nodeById(selectedNode);
  if(!key||!n||launched)return;
+ if(el.type==='number'){
+  const [lo,hi,step]=circuitSpec[n.kind][n.op].params[key];
+  const v=Number.isFinite(el.valueAsNumber)?+clamp(lo+Math.round((el.valueAsNumber-lo)/step)*step,lo,hi).toFixed(4):n[key];
+  el.value=v;
+  if(n[key]!==v){
+   checkpointWire();n[key]=v;recompute();renderBoard();syncInspector(frame());bpHistoryState()
+  }
+  return
+ }
  checkpointWire();
  if(key==='op'){
-  const node={kind:n.kind,id:n.id,x:n.x,y:n.y,op:el.value,...nodeDefaults(n.kind,el.value)};
+  const node={kind:n.kind,id:n.id,...(n.disabled?{disabled:true}:{}),x:n.x,y:n.y,op:el.value,...nodeDefaults(n.kind,el.value)};
   if(el.value==='autoLaunch')node.launchUTC=windows[cfg.baseWindow].utc;
   cfg.circuit.nodes[cfg.circuit.nodes.indexOf(n)]=node;
-  cfg.circuit.edges=cfg.circuit.edges.filter(e=>e.to!==node.id||describeNode(node).inputs[e.port]?.type===describeNode(nodeById(e.from)).output)
+  cfg.circuit.edges=cfg.circuit.edges.filter(e=>describeNode(nodeById(e.to)).inputs[e.port]?.type===describeNode(nodeById(e.from)).output)
  }else if(key==='continuous')n.continuous=el.value==='1';
  else{
   const [lo,hi,step,def]=circuitSpec[n.kind][n.op].params[key];
@@ -60663,6 +61440,81 @@ $('editor').addEventListener('change',e=>{
 
 // The editor changes the same design that the preview and flight use.
 // Only the two rendering functions are shared with the game controller.
+// One control in two views. Storing the release condition in the circuit keeps saved blueprints portable.
+function parkedArc(c){
+ const n=orbitNode(c);
+ return (n&&!n.disabled?n.n:0)||0
+}
+function orbitPanel(){
+ const n=parkedArc(cfg),amount=Math.abs(n);
+ return `<section id="orbitPanel">
+ <div class="orbitSelect" role="group" aria-label="起飞方式">
+  ${[[0,'直射'],[1,'顺时针绕飞'],[-1,'逆时针绕飞']].map(([i,text])=>`<button data-orbit="${i}" aria-pressed="${Math.sign(n)===i}">${text}</button>`).join('')}
+ </div>${!n?'':`
+ <div class="orbitRead"><label for="orbitAmount">离轨角</label><output id="arcOut">${amount}°</output><button id="orbitZoom" type="button"></button></div>
+ <input type="range" aria-label="转过多少度后离轨" id="orbitAmount" min="1" max="360" step="1" value="${amount}">
+ <div class="orbitLine"><span id="orbitETA"></span><button data-turn="90">¼ 圈</button><button data-turn="180">半圈</button><button data-turn="360">一圈</button></div>
+ <p class="subtext">载台沿冥王星轨道滑行。到达离轨点后沿切线弹射，启动引擎。绕飞计入航时，蓝图照常运行。</p>`}
+ </section>`
+}
+function orbitReadout(){
+ if(!$('arcOut'))return;
+ const n=Math.abs(parkedArc(cfg)),e=sim.depart;
+ $('arcOut').textContent=n+'°';
+ $('orbitAmount').value=n;
+ $('orbitETA').textContent=e?e.t.toFixed(2)+' s 离轨':flightVerdict(sim.first,sim.last.t);
+ $('orbitETA').classList.toggle('hot',!e);
+ $('orbitZoom').textContent=parkCam?'查看全程':'查看近轨';
+ $('orbitPanel').querySelectorAll('[data-turn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.turn===n))
+}
+function setOrbitDirection(dir){
+ if(launched||Math.sign(parkedArc(cfg))===dir)return;
+ const node=orbitNode(cfg);
+ if(!node&&cfg.circuit.nodes.length>=80)return toast('请先腾出一个蓝图节点');
+ checkpointWire();
+ if(node){
+  node.disabled=!dir;
+  if(dir)node.n=dir*(Math.abs(node.n)||360)
+ }else{
+  let id=1;while(nodeById(id))id++;
+  const y=cfg.circuit.nodes.reduce((bottom,n)=>Math.max(bottom,n.y+188),55);
+  cfg.circuit.nodes.push({id,kind:'when',op:'orbit',n:360*dir,x:42,y})
+ }
+ parkCam=!!dir;
+ if(dir){
+  if(linear)$('scale').click();
+  $('center').click();parkCam=true;
+  if(!showPath)$('path').click()
+ }
+ rerunCircuit(null);
+}
+function orbitAngle(amount,first){
+ const n=orbitNode(cfg);
+ if(launched||!n||n.disabled||Math.abs(n.n)===amount)return;
+ if(first)checkpointWire();
+ n.n=Math.sign(n.n)*amount;
+ recompute();orbitReadout()
+}
+let parkCam=true;
+$('editor').addEventListener('click',e=>{
+ const btn=e.target.closest('#orbitPanel button');
+ if(launched||!btn)return;
+ if(btn.dataset.orbit!=null)setOrbitDirection(+btn.dataset.orbit);
+ if(btn.dataset.turn)orbitAngle(+btn.dataset.turn,true);
+ if(btn.id==='orbitZoom'){
+  const next=!parkCam;
+  if(next&&linear)$('scale').click();
+  $('center').click();parkCam=next;needPaint=true;orbitReadout()
+ }
+});
+$('editor').addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id!=='orbitAmount'||launched)return;
+ orbitAngle(+el.value,!el.dataset.sliding);
+ el.dataset.sliding='1'
+});
+$('editor').addEventListener('change',e=>{if(e.target.id==='orbitAmount')delete e.target.dataset.sliding});
+
 const {renderEditor,syncEditor}=(()=>{
  const panel=$('editor');
  const parameters={
@@ -60679,7 +61531,7 @@ const {renderEditor,syncEditor}=(()=>{
  function slider([key,[label,min,max,step,unit,low,high,help]]){
   const attrs=`min="${min}" max="${max}" step="${step}" data-param="${key}"`;
   return `<div class="param" title="${help}">
-   <div class="line"><label for="${key}Range">${label}</label>
+   <div class="line"><label for="${key}Range">${parkedArc(cfg)&&key==='angle'?'入轨方位':parkedArc(cfg)&&key==='kick'?'离轨弹射':label}</label>
     <span class="value"><input type="number" id="${key}Value" aria-label="${label}数值" ${attrs} value="${format(cfg[key],step)}">${unit}</span></div>
    <div class="rail"><span>${low}</span>
     <input type="range" id="${key}Range" ${attrs} value="${cfg[key]}" style="--pc:${pc(cfg[key],min,max)}" aria-valuetext="${cfg[key]} ${unit}">
@@ -60698,6 +61550,7 @@ const {renderEditor,syncEditor}=(()=>{
   return `<div class="line"><h2 id="modelName"></h2><div class="designTools">
     <button class="secondary" id="templates">${icon('layers')}制造模板</button></div></div>
    <div class="blueprint" id="schematic"></div>
+   ${orbitPanel()}
    ${selector('engine','引擎类型',engines.slice(0,cfg.tech.includes('core')?4:3),['ion','bolt','storm','target'])}
    ${selector('module','机械组件',modules,['sail','wing','cell'])}
    <div class="sliders">${Object.entries(parameters).map(slider).join('')}</div>`
@@ -60711,6 +61564,7 @@ const {renderEditor,syncEditor}=(()=>{
    $(id).setAttribute('aria-pressed',tab===id);
   }
   const graph=tab==='code';
+  if(!graph)bpPicker.close();
   document.body.classList.toggle('wiring',graph);
   $('wire').hidden=!graph;$('space').hidden=graph;
   $('ruleCount').textContent=cfg.rules.filter(r=>!r.disabled).length;
@@ -60720,6 +61574,7 @@ const {renderEditor,syncEditor}=(()=>{
    panel.innerHTML=designView();
    $('modelName').textContent=cfg.name+'型';
    $('modelName').title=cfg.name+'型';
+   orbitReadout();
    if(launched)panel.querySelectorAll('input,select,button').forEach(el=>el.disabled=true);
   }
   syncEditor(frame());panel.scrollTop=scrollTop;needPaint=true
@@ -60769,9 +61624,10 @@ const {renderEditor,syncEditor}=(()=>{
   $(key+'Value').value=format(value,step);
   if(value===cfg[key])return;
   cfg[key]=value;recompute()
+  orbitReadout();
  }
  panel.addEventListener('input',e=>{
-  if(!launched&&e.target.type==='range')adjustSlider(e.target)
+  if(!launched&&e.target.type==='range'&&e.target.dataset.param)adjustSlider(e.target)
  });
  panel.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.type==='number'){e.preventDefault();e.target.blur()}
@@ -60927,19 +61783,21 @@ function initNavigation(){
   needPaint=true;
  }
  function overview(){
+  if(sim.frames[0].parked){parkCam=false;orbitReadout()}
   panX=panY=0;zoom=1;follow=false;trackedBody=-1;hideCard();refresh();
  }
  function freeCamera(){
   if(!follow&&trackedBody<0)return;
-  mapSetup(frame());
+  mapSetup(visualSample(sim,elapsed));
   const x=mapX,y=mapY;
   follow=false;trackedBody=-1;panX=panY=0;
-  mapSetup(frame());
+  mapSetup(visualSample(sim,elapsed));
   panX=x-mapX;panY=y-mapY;refresh();
  }
  function track(id,inner=false){
+  orbitManual();
   panX=panY=0;follow=false;trackedBody=id;
-  zoom=1;mapSetup(frame());
+  zoom=1;mapSetup(visualSample(sim,elapsed));
   const span=Math.min(W*.82,H*.7),b=catalog[id];
   // Fit the full projected path rather than a circle about the focus.
   // For an isolated outer satellite (Nereid), give the compact inner group
@@ -60957,6 +61815,7 @@ function initNavigation(){
   zoom=clamp(span/(mapScale*width),b.kind==='moon'?.035:.35,linear?800000:14);refresh();
  }
  function zoomAt(factor,x=W/2,y=H/2){
+  orbitManual();
   // A distant moon's automatic framing can be wider than the usual
   // heliocentric overview. Keep wheel and pinch zoom continuous there.
   const next=clamp(zoom*factor,zoom<.35?.035:.35,linear?800000:14);
@@ -61007,6 +61866,7 @@ function initNavigation(){
  $('zout').onclick=()=>zoomAt(1/1.5);
  $('path').onclick=()=>{showPath=!showPath;refresh()};
  $('focus').onclick=()=>{
+  orbitManual();
   if(follow){overview();return}
   hideCard();follow=true;trackedBody=-1;panX=panY=0;zoom=clamp(zoom,linear?3:1.65,linear?64:14);refresh();
  };
@@ -61023,6 +61883,7 @@ function initNavigation(){
  canvas.addEventListener('keydown',e=>{
   const step={ArrowLeft:[45,0],ArrowRight:[-45,0],ArrowUp:[0,45],ArrowDown:[0,-45]}[e.key];
   if(step){
+   orbitManual();
    freeCamera();panX+=step[0];panY+=step[1];needPaint=true;
   }else if(e.key==='+'||e.key==='=')zoomAt(1.5);
   else if(e.key==='-')zoomAt(1/1.5);
@@ -61078,6 +61939,7 @@ function initNavigation(){
    return;
   }
   if(navState.tap&&Math.hypot(p.x-navState.tap.x,p.y-navState.tap.y)<5)return;
+  orbitManual();
   navState.tap=null;
   const before=gesture();
   pointers.set(e.pointerId,p);
@@ -62241,7 +63103,7 @@ const {makeInvader, makeVehicle} = (() => {
     b.wing.rotation.y=b.s*(f?.turn||0)*.005*spread;
    }
    fuelLight.color.set(f?.spent?0x37445b:cyan);
-   const throttle=f&&f.fuel>0?Math.min(1,Math.max(0,f.throttle/100)):0;
+   const throttle=f&&!f.parked&&f.fuel>0?Math.min(1,Math.max(0,f.throttle/100)):0;
    burn.visible=throttle>0;
    const flicker=.94+.043*Math.sin(46*t)+.02*Math.sin(105*t);
    lens.color.copy(tint.color).multiplyScalar(throttle>0?.79+.21*flicker:.19);
@@ -62406,7 +63268,7 @@ function createAttitude(ship){
  function tick(time,dt,f,direction,right,up){
   if(lastTime!==null&&(time<lastTime||time-lastTime>2.5))reset();
   if(time===lastTime)return apply();
-  const burn=f.fuel>0?f.throttle/100:0,trim=f.balance/100,mix=f.mix/100;
+  const burn=!f.parked&&f.fuel>0?f.throttle/100:0,trim=f.balance/100,mix=f.mix/100;
   const gear=f.dropped?-1:f.open?1:0;
   const sample=f.t??time,speed=f.speed??Math.hypot(f.vx,f.vy);
   if(lastTime===null){
@@ -62420,8 +63282,7 @@ function createAttitude(ship){
   const wall=bounded(dt||interval,.0001,.12);
   const h=wall*bounded(1+.34*Math.log2(interval/wall),1,2.35);
   clock+=h;
-  // Project the change of heading into this frame's tangent plane. Use the
-  // distinct 20 Hz telemetry samples for the longitudinal acceleration.
+  // Derive the response from consecutive displayed velocity samples.
   const forward=oldForward.dot(direction),response=1-Math.exp(-h*13);
   turnRate+=(-Math.atan2(oldForward.dot(right),forward)/interval/rad-turnRate)*response;
   climbRate+=(-Math.atan2(oldForward.dot(up),forward)/interval/rad-climbRate)*response;
@@ -62607,13 +63468,13 @@ function createFlightPaths(scene,camera){
   shared.uTint.value.setHex(sim.won?0x47fbd5:0xffb052);
   layer.visible=showPath;
  }
- function tick(time,craftPoint){
+ function tick(time,craftPoint,row){
   layer.visible=showPath;
   if(!showPath)return;
   if(active!==sim||windowIndex!==cfg.window)reset();
   shared.uTime.value=time;
   shared.uShip.value.set(craftPoint.x,craftPoint.z);
-  const row=positions(cfg.window)[Math.round(time/DT)];
+
   for(let i=1;i<row.length;i++)bodyPhase[i]=-Math.atan2(row[i].y-sunY,row[i].x-sunX)/TAU;
   // Integrate the projected path once per camera update. Anchoring the
   // dash pattern at the interpolated nose keeps turns and scrubbing stable.
@@ -62896,8 +63757,10 @@ function makeInstruments(){
   mini.width=Math.round(w*dpr);mini.height=Math.round(h*dpr);
   cache=makeCanvas(mini.width,mini.height);
   const c=cache.getContext('2d'),a=plan.frames;
-  const xlo=Math.min(sunX-220,...a.map(p=>p.x)),xhi=Math.max(sunX+220,...a.map(p=>p.x));
-  const ylo=Math.min(sunY-220,...a.map(p=>p.y)),yhi=Math.max(sunY+220,...a.map(p=>p.y));
+  const target=objectiveBody(cfg)||planets[3];
+  const end=visualBodyAt(target,sim.targetT??sim.closestT,windows[cfg.window]);
+  const xlo=Math.min(sunX-220,end.x,...a.map(p=>p.x)),xhi=Math.max(sunX+220,end.x,...a.map(p=>p.x));
+  const ylo=Math.min(sunY-220,end.y,...a.map(p=>p.y)),yhi=Math.max(sunY+220,end.y,...a.map(p=>p.y));
   scale=Math.min((w-24)/(xhi-xlo),(h-22)/(yhi-ylo));
   dx=w/2-(xhi+xlo)*.5*scale;dy=h/2-(yhi+ylo)*.5*scale;
   c.scale(dpr,dpr);
@@ -62911,21 +63774,21 @@ function makeInstruments(){
    for(let i=0;i<=144;i++){
     const p=plotPlanet(b.id,0,windows[cfg.window],TAU*i/144);c.lineTo(X(p.x),Y(p.y))
    }
-   c.strokeStyle=b.id===3?'#49adfdbe':'#86b2e649';
-   c.lineWidth=b.id===3?1:.64;c.stroke()
+   c.strokeStyle=b.id===target.id?'#49adfdbe':'#86b2e649';
+   c.lineWidth=b.id===target.id?1:.64;c.stroke()
   }
   c.strokeStyle=sim.won?'#69eaca':'#ffd288';c.lineWidth=1.42;c.setLineDash([3.5,3]);
   c.beginPath();for(const p of a)c.lineTo(X(p.x),Y(p.y));c.stroke();c.setLineDash([]);
-  const end=orbit(planets[3],sim.closestT,windows[cfg.window]);
+
   c.strokeStyle='#88dfff';c.beginPath();c.arc(X(end.x),Y(end.y),4,0,TAU);c.stroke()
  }
- function draw({point,time},f){
+ function draw({point,time,row},f){
   if(!mini.clientWidth||!mini.clientHeight)return;
   if(sim!==plan||w!==mini.clientWidth||h!==mini.clientHeight||dpr!==Math.min(devicePixelRatio*1.5,2.5))layout();
   if(time===stamp)return;stamp=time;
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,mini.width,mini.height);g.drawImage(cache,0,0);
   g.scale(dpr,dpr);
-  const row=positions(cfg.window)[Math.round(time/DT)];
+
   for(const b of minorBodies){
    const q=minorAt(b,time,windows[cfg.window],row),size=b.parent?1.4:1;
    g.fillStyle=b.parent?'#bdd8f8c2':'#e1c5a6aa';
@@ -63750,16 +64613,10 @@ function* buildChase(scene,camera,vehicle){
  }
  function tick(t,f,delta){
   if(activeSim!==sim)reset();
-  const dt=clamp(delta||0,0,.12),frames=sim.frames;
-  const index=f===sim.last?frames.length-1:Math.min(frames.length-1,Math.round(f.t*20));
-  const next=frames[index+1]||f;
-  const u=typeof elapsed==='number'&&elapsed>=f.t&&elapsed<=next.t&&next.t>f.t?(elapsed-f.t)/(next.t-f.t):0;
-  // Use the same fractional clock for parent planets and their satellites.
-  // Camera easing below changes only the viewing direction.
-  const time=f.t+u*(next.t-f.t),win=windows[cfg.window];
+  const dt=clamp(delta||0,0,.12),time=f.t,win=windows[cfg.window];
   const row=planets.map(b=>orbit(b,time,win));
-  craftPoint.set(f.x+(next.x-f.x)*u,0,f.y+(next.y-f.y)*u);
-  const yaw=Math.atan2(f.vy+u*(next.vy-f.vy),f.vx+u*(next.vx-f.vx));
+  craftPoint.set(f.x,0,f.y);
+  const yaw=Math.atan2(f.vy,f.vx);
   direction.set(Math.cos(yaw),0,Math.sin(yaw));right.crossVectors(direction,up);
   if(!Number.isFinite(bearing)||time<lastTime||time-lastTime>2.5)bearing=yaw;
   const error=Math.atan2(Math.sin(yaw-bearing),Math.cos(yaw-bearing));
@@ -63796,7 +64653,7 @@ function* buildChase(scene,camera,vehicle){
   ship.scale.setScalar(.805*distance/7);
   ship.quaternion.setFromRotationMatrix(mount.makeBasis(right,direction,up));
   ship.visible=!blast;
-  vehicle.tick(t,cfg,f);
+  vehicle.tick(t,cfg,f.parked?{...f,throttle:0}:f);
   const angles=attitude.tick(time,dt,f,direction,right,up);
   nose.set(0,1,0).applyQuaternion(ship.quaternion);
   ship.position.copy(craftPoint).addScaledVector(nose,-anchor*.805*distance);
@@ -63834,7 +64691,7 @@ if(missionState.active&&!matchReducedMotion&&time>1.65&&time<9.5){
   dustPositions.needsUpdate=true;
   motes.material.color.set(f.event>=0?phenomena[f.event][2]:'#bedcff');
   motes.material.opacity=f.event>=0?.61:.33;
-  paths.tick(time,craftPoint);
+  paths.tick(time,craftPoint,row);
   flash.visible=shock.visible=blast>0;
   if(blast>0){
    const n=1-blast;
@@ -63843,7 +64700,7 @@ if(missionState.active&&!matchReducedMotion&&time>1.65&&time<9.5){
    shock.scale.setScalar(1+n*9);shock.material.opacity=.88*blast;
   }
   labels();
-  return {angles,point:craftPoint,time}
+  return {angles,point:craftPoint,time,row}
  }
  return {tick,reset}
 }
@@ -64747,6 +65604,7 @@ function makeYardHolograms(yard,pilot){
 
 const viewMode=()=>document.body.dataset.scene;
 function switchView(mode){
+ if(mode!=='design')bpPicker.close();
  if(['countdown','intro'].includes(viewMode())&&!['countdown','intro'].includes(mode))march.stop();
  if(viewMode()==='chase'&&mode!=='chase')sfx.media.off('slip');
  document.body.dataset.scene=mode;
@@ -65743,13 +66601,13 @@ function formGuard(){
   if(mode==='chase'){
    elapsedSky+=dt;
    $('lightWash').style.opacity=matchReducedMotion?0:clamp(1-elapsedSky*3,0,1);
-   const f=frame();
+   const f=visualSample(sim,elapsed);
    const flight=chase.tick(real,f,dt);renderer.render(stage,orbCam);
    if(!flight)return;
    if(missionState.active)return;
    if(document.body.classList.contains('sv-orbit')||document.body.classList.contains('sv-att'))flightHud.update(flight,f);
    {const field=$('chaseTitle'),value='FLIGHT　/　'+dateAt(windows[cfg.window],f.t);if(field.textContent!==value)field.textContent=value}
-   {const field=$('chaseLabel'),value=(!playing&&!pendingReport?'飞行暂停':pendingReport?flightVerdict(sim.first,f.t):cfg.name+'型 · '+(f.throttle&&f.fuel?'动力飞行':'惯性滑行'));if(field.textContent!==value)field.textContent=value}
+   {const field=$('chaseLabel'),value=(!playing&&!pendingReport?'飞行暂停':pendingReport?flightVerdict(sim.first,f.t):cfg.name+'型 · '+(f.parked?'绕飞冥王星 '+Math.floor(f.arc)+'°':f.throttle&&f.fuel?'动力飞行':'惯性滑行'));if(field.textContent!==value)field.textContent=value}
    {const field=$('chaseHint'),value=f.boost>.02?catalog[f.assist].name+' 引力助推  +'+f.boost.toFixed(2)+' u/s':modules[cfg.module].name+' · '+(f.dropped?'已抛离':f.open?'已展开':'已收起');if(field.textContent!==value)field.textContent=value}
    showEncounter($('flightEvent'),f)
   }else{
@@ -65771,6 +66629,7 @@ function formGuard(){
 // All menus share a single focusable dialog. Its presence suspends the flight clock.
 let returnFocus=null;
 function showModal(title,html){
+ bpPicker.close();
  if(pendingReport||activeClock)return;
  if($('shade').hidden)returnFocus=document.activeElement;
  $('modal').innerHTML=`<div class="line"><h2 id="mtitle">${title}</h2><button class="square" data-close aria-label="关闭">${icon('close')}</button></div>`+html;
@@ -66419,7 +67278,7 @@ document.addEventListener('visibilitychange',()=>{
 
 // Data-only exchange for the offline game. Mission context is read-only on
 // import. Build a fresh circuit using primitive values and the local schema.
-const {exportMission, makePrompt, importPlan}=(()=>{
+const {exportMission, makePrompt, importPlan,readBlueprint}=(()=>{
  const format='ProjectPluto.mission.v1';
  const envelope=['format','game','objective','station','allowedLaunch','window','bodies','minorBodies','motion','earthTrack','weather','defenses','tech','budget',
   'controls','circuitSpec','currentPlan','preview'];
@@ -66501,7 +67360,7 @@ const {exportMission, makePrompt, importPlan}=(()=>{
     'M=(L-peri) mod (2π)。从 E=M 开始，重复 6 次 E←E-(E-e*sin(E)-M)/(1-e*cos(E))。',
     'A=a*(cos(E)-e)，B=a*sqrt(1-e²)*sin(E)。将 (A,B) 在数学平面逆时针旋转 peri-node 得 (U,V)。将 (U,V*cos(I)) 逆时针旋转 node 得 (X,Y)，Z=V*sin(I)。',
     'rotationRad 适用于 baseUTC。每个候选时刻以该时刻冥王星的 X,Y 重算 rotationRad=3.31+atan2(Y,X)，一次飞行内保持不变。',
-    '用 hypot(X,Y) 在 distanceAU 和 distanceU 之间分段线性插值得 R。θ=rotationRad-atan2(Y,X)。游戏位置 P(t)=sun+R*(cos(θ),sin(θ))。速度为 (P(t+0.0001)-P(t))*10000。'
+    '用 hypot(X,Y) 在 distanceAU 和 distanceU 之间分段线性插值得 R。θ=rotationRad-atan2(Y,X)。游戏位置 P(t)=sun+R*(cos(θ),sin(θ))。速度为 (P(t+0.0001)-P(t-0.0001))*5000。'
    ],
    beltAU:[2.1,3.3],beltU:[scaleDistance(2.1),scaleDistance(3.3)],
    minorModel:[
@@ -66571,11 +67430,12 @@ const {exportMission, makePrompt, importPlan}=(()=>{
    uncertainty:{...weatherInfo(),cases:weatherCases(c.seed)},
    gameRules:{
     start:'取点火时冥王星游戏坐标 p，朝太阳顺时针转 angle 度的单位向量为 h。初始位置 p+17.2*顺时针旋转(h,station.offset度)，速度为冥王星速度+(kick+station.boost)*h，燃料 min(100,fuel+station.supply)。初始 mix=100、turn=0、mode=1，组件收起。以下仅是游戏积分规则。',
-    tick:'dt=window.timeStep。先判接触，再按依赖顺序执行节点、判防御、叠加半步引力、施加额外事件、执行引擎及常规预报、组件、地球脉冲。按速度向量 v 更新位置 p←p+v*dt，再按新星位加另半步引力。日距超过 980 u 或超过 maxSeconds 终止。每个情形重置程序并独立推演。',
+    orbit:'可选一个 when.orbit 节点。n 为绕飞角度，正值顺时针、负值逆时针，0 为直射。启用后从冥王星相对半径 17.2 沿切线以 sqrt(155*(2/17.2-1/18)) 起步，在冥王星共动系按差分引力滑行。期间蓝图和时钟照常运行，载台隔离引擎和天象推力。转过指定角度时沿切线追加 kick+station.boost，恢复正常飞行，节点输出真。',
+    tick:'dt=window.timeStep。先判接触，再按依赖顺序执行节点、判防御、叠加半步引力、施加额外事件、执行引擎及常规预报、组件、地球脉冲。用半步引力后、其他推力前后的平均速度更新位置，再按新星位加另半步引力。日距超过 980 u 或超过 maxSeconds 终止。每个情形重置程序并独立推演。',
     costs:'m=引擎 weight+0.0034*fuel+组件重量（储能舱 0.24，其他 0.10，抛离后 0）。设 u=throttle/100，j=mix/100，q=turn/100，b=balance，W=偏转翼已展开。每步需求 H=dt*引擎 use*[0.51,1,1.94][mode]*u*(0.72+0.28*j+0.24*abs(q)+(W?0.1:0))，耗油 min(fuel,H)。',
-    movement:'K=dt*引擎 force*[0.73,1,1.38][mode]*u*(H>0?min(1,fuel/H):0)/m，未屏蔽的事件 1 使 K 再乘 0.62。以当前速度单位方向为前，顺时针 90° 为右。速度增量为前*K*j*(1-0.10*abs(b)/100)+右*K*(0.15+1.6*(1-j))*(q+b/230)*(W?2.25:1)*(1-0.0035*b)。',
+    movement:'K=dt*引擎 force*[0.73,1,1.38][mode]*u*(H>0?min(1,fuel/H):0)/(m-0.0017*min(fuel,H))，未屏蔽的事件 1 使 K 再乘 0.62。以当前速度单位方向为前，顺时针 90° 为右。前向增速为 K*j*(1-0.10*abs(b)/100)，横向量为 K*(0.15+1.6*(1-j))*(q+b/230)*(W?2.25:1)*(1-0.0035*b)。先用 2*atan(横向量/(2*原速+前向增速)) 转向，再加前向增速。',
     forecast:'扣油后，事件 3 回补 1.8*dt，上限 100。未屏蔽事件 2 使速度乘 1-dt*(组件展开?0.023:0.009)。取 L=当前位置-sun，d=|L|。事件 0 加速度增量 dt*L*(光帆展开?1.5:0.46)/max(50,d)。展开光帆每步额外加 dt*12400*L/(m*max(60,d)³)。',
-    defense:'光盾从外向内越过半径时，若 abs(sin(地心方位角-phase-rate*t))<sin(arc) 则拦截。哨卫从 dx,dy 绕地球以 rate 旋转。脉冲在地心距离 d<125 时每步沿远离地球方向增加 dt*6*max(0,sin(1.08*t+defenses.phaseIndex))³/d 的速度，已装备 anchor 时再乘 0.15。只有已解锁且生效的科技可抵消对应效果。'
+    defense:'光盾从外向内越过半径时，若 abs(sin(地心方位角-phase-rate*t))<sin(arc) 则拦截。哨卫从 dx,dy 绕地球以 rate 旋转。脉冲在地心距离 d<125 时每步沿远离地球方向增加 dt*6*max(0,sin(1.08*t+defenses.phaseIndex))³*(1-d/125) 的速度，已装备 anchor 时再乘 0.15。只有已解锁且生效的科技可抵消对应效果。'
    },
    upgrades:gear,
    rewards:[...contracts.values()],
@@ -66692,7 +67552,7 @@ const {exportMission, makePrompt, importPlan}=(()=>{
   if(step&&Number((lo+Math.round((n-lo)/step)*step).toFixed(8))!==n)fail(label+'的步长必须为 '+step);
   return n;
  }
- function checkConnections(nodes,byId,edges){
+ function checkConnections(nodes,byId,edges,draft){
   const ports=new Map(nodes.map(n=>[n.id,new Set()]));
   for(const [i,e] of edges.entries()){
    const label='第 '+(i+1)+' 条连线';
@@ -66706,6 +67566,7 @@ const {exportMission, makePrompt, importPlan}=(()=>{
    if(ports.get(right.id).has(e.port))fail('节点 '+right.id+' 的端口 '+e.port+' 已连接，不能重复接线');
    ports.get(right.id).add(e.port);
   }
+  if(draft)return;
   for(const n of nodes){
    const linked=ports.get(n.id),spec=kindOf(n.kind,n.op);
    if(n.kind==='logic'&&(n.op==='or'||n.op==='xor')){
@@ -66734,7 +67595,7 @@ const {exportMission, makePrompt, importPlan}=(()=>{
    rows.set(col,Math.max(rows.get(col),n.y-55+height));
   }
  }
- function readCircuit(raw,c,legacyUTC){
+ function readCircuit(raw,c,legacyUTC,draft=false){
   const g=record(raw,'circuit',['nodes','edges']),byId=new Map();
   let count=0,appointment;
   const nodes=list(g.nodes,'程序节点',80).map((raw,i)=>{
@@ -66745,10 +67606,11 @@ const {exportMission, makePrompt, importPlan}=(()=>{
    const spec=kindOf(kind,op);
    if(!spec)fail('节点 '+id+' 的 kind 或 op 无效，请查阅 circuitSpec');
    if(kind==='act'){
-    if(locked(c,op))fail('节点 '+id+' 使用了尚未解锁的「'+spec.name+'」');
-    if(++count>maxActs(c))fail('动作节点数量超过当前上限 '+maxActs(c));
+    if(!draft&&locked(c,op))fail('节点 '+id+' 使用了尚未解锁的「'+spec.name+'」');
+    if(++count>(draft?16:maxActs(c)))fail('动作节点数量超过当前上限 '+(draft?16:maxActs(c)));
    }
    const n={id,kind,op};
+   if(op==='orbit'&&[...byId.values()].some(n=>n.op==='orbit'))fail('每套蓝图只能有一个绕飞离轨节点');
    if(scheduled(n)){
     if(appointment)fail('每个方案最多可放置一个自动发射节点');
     n.launchUTC=checkedUTC(a.launchUTC,c);
@@ -66778,7 +67640,7 @@ const {exportMission, makePrompt, importPlan}=(()=>{
    const to=numeric(a.to,[1,9999,1],label+'的目标 id');
    return {from,to,port:a.port};
   });
-  checkConnections(nodes,byId,edges);
+  checkConnections(nodes,byId,edges,draft);
   // Translate legacy flat schedules only after validating all supplied edges.
   if(legacyUTC&&!appointment){
    if(nodes.length>=80)fail('添加自动发射节点后程序不能超过 80 个节点');
@@ -66821,10 +67683,113 @@ const {exportMission, makePrompt, importPlan}=(()=>{
   ensureCircuit(candidate);
   return candidate;
  }
- return {exportMission,makePrompt,importPlan};
+ return {exportMission,makePrompt,importPlan,readBlueprint:raw=>readCircuit(raw,cfg,null,true)};
 })();
 
 // Keep all exchange state within this dialog. Received text is only parsed as JSON.
+// Preserve every scalar value, including unrounded ephemeris coefficients.
+// One header per homogeneous record shape, consecutive groups preserve order.
+function missionTables(source){
+ const m=JSON.parse(JSON.stringify(source));
+ function table(rows){
+  if(!rows.length)return rows;
+  const groups=[];
+  for(const row of rows){
+   const fields=Object.keys(row),last=groups.at(-1);
+   let group=last;
+   if(!group||group.columns.join('|')!==fields.join('|')){
+    group={columns:fields,rows:[]};groups.push(group)
+   }
+   group.rows.push(fields.map(k=>row[k]))
+  }
+  return groups.length===1?groups[0]:{groups}
+ }
+ for(const k of ['earthTrack','bodies','minorBodies'])m[k]=table(m[k]);
+ const batches=m.minorBodies.groups||[m.minorBodies];
+ for(const t of batches){
+  if(!t.columns)continue;
+  for(const key of ['elements','basis','au']){
+   const j=t.columns.indexOf(key);
+   if(j<0||typeof t.rows[0][j]!=='object')continue;
+   const names=Object.keys(t.rows[0][j]);
+   t.columns.splice(j,1,...names.map(n=>key+'.'+n));
+   for(const row of t.rows)row.splice(j,1,...names.map(n=>row[j][n]))
+  }
+ }
+ if(m.allowedLaunch.samples)m.allowedLaunch.samples=table(m.allowedLaunch.samples);
+ m.controls.rewards=table(m.controls.rewards);
+ m.preview.reliability.results=table(m.preview.reliability.results);
+ for(const [kind,ops] of Object.entries(m.circuitSpec)){
+  m.circuitSpec[kind]=table(Object.entries(ops).map(([op,s])=>({op,...s})))
+ }
+ return m
+}
+function missionBrief(raw,cup=false){
+ const split=raw.lastIndexOf('\n'),lines=raw.slice(0,split).split('\n');
+ const m=JSON.parse(raw.slice(split+1)),data=missionTables(m);
+ const p=m.preview,r=p.reliability,goal=m.objective;
+ const head=lines.slice(0,-3).filter(Boolean);
+ const example=lines.at(-2);
+ const intro=[
+   head.shift(),
+   '【先读局面】'+goal.name+' · '+m.station.name+'站 · '+m.window.epochUTC+'。本机基线 '+r.hits+'/'+r.total+'，常规结果「'+p.outcome+'」，'+p.targetTime+' s 时最近净距 '+p.targetGap+' u，余油 '+p.remainingFuel+'。',
+   '【读表】保留完整数据。columns 是字段顺序，rows 每行对应一个对象。groups 按顺序拼接各表。带点的列名表示嵌套字段，例如 basis.P。circuitSpec 按 kind 分表，op 是操作名。只在输入用表格，返回方案仍用普通对象。',
+   ...head,
+   '【返回格式示例】按当前局面重新设计，示例仅展示字段。',example
+ ];
+ const parts=[
+  ['目标、时钟与限制',['format','game','objective','station','window','budget','tech']],
+  ['当前方案与逐分支试算',['currentPlan','preview']],
+  ['装备、奖励与飞行规则',['controls','weather','defenses']],
+  ['蓝图节点与端口',['circuitSpec']],
+  ['星历模型与发射窗口',['motion','allowedLaunch']],
+  ['主星和地球轨迹',['bodies','earthTrack']],
+  ['卫星、小行星与舰船',['minorBodies']]
+ ];
+ const content=['{'];
+ // Still one JSON object for assistants with a calculation tool. Newlines separate individual rows.
+ for(const [,keys] of parts)for(const k of keys){
+  const v=JSON.stringify(data[k]).replace(/"rows":\[\[/g,'"rows":[\n[').replace(/\],\[/g,'],\n[');
+  content.push(JSON.stringify(k)+':'+v+',')
+ }
+ content[content.length-1]=content.at(-1).slice(0,-1);
+ content.push('}');
+ const finish=cup?'固定点火，不可预约。只提交一份符合示例结构的 JSON，禁止 autoLaunch 和 launchUTC。':
+  '请仅返回一份可导入的 JSON，含一个启用的 when.autoLaunch，时刻须在允许区间内。';
+ return [intro.join('\n'),'【数据索引】'+parts.map(([s])=>s).join(' → '),'【完整数据】',content.join('\n'),finish].join('\n')
+}
+function missionParts(text){
+ const list=[];
+ let part='';
+ for(const line of text.split('\n')){
+  if(part&&part.length+line.length>7600){list.push(part);part=''}
+  part+=(part?'\n':'')+line
+ }
+ if(part)list.push(part);
+ return list.map((s,i)=>'【《冥火逆轨》 '+(i+1)+' / '+list.length+'】'+(i+1<list.length?'这是分段输入，请只回复“收到”，等最后一段再作答。':'这是最后一段，请结合以上各段作答。')+'\n'+s)
+}
+function missionChunkBar(host,getText,send){
+ const details=document.createElement('details');
+ details.className='missionChunks';
+ details.innerHTML='<summary>分段复制 · 单次粘贴受限时使用</summary><div></div>';
+ host.after(details);
+ details.ontoggle=()=>{
+  if(!details.open)return;
+  const bar=details.querySelector('div');
+  bar.replaceChildren();
+  const chunks=missionParts(getText());
+  for(const [i,chunk] of chunks.entries()){
+   const b=document.createElement('button');
+   b.type='button';b.textContent='复制 '+(i+1)+'/'+chunks.length;
+   b.onclick=async()=>{
+    if(await send(chunk,'已复制第 '+(i+1)+' 段')!==false)b.classList.add('sent')
+   };
+   bar.append(b)
+  }
+ };
+ return details
+}
+
 function openExchange(){
  if(launched||pendingReport)return;
  const date=windows[cfg.window].date;
@@ -66833,11 +67798,11 @@ function openExchange(){
   '<section id="exchangeInput">'+
    '<div class="exMission"><span>'+icon('target')+'冥王星 · '+stationOf(cfg).name+'站</span><span id="exWindow"></span></div>'+
    '<label class="exTargetRow" for="exTarget">本次目标<select id="exTarget" aria-label="本次发射目标">'+targetPicker(cfg)+'</select></label>'+
-   '<h3><i>1</i>复制后，手动发给自己的 AI</h3>'+
-   '<p>你选择目标，AI 从库存中挑选军备、编程并预约发射。按 16 种天象评估命中率。自由飞行时按回本率评估。由你手动发送。</p>'+
+   '<h3><i>1</i>复制完整数据，发给自己的 AI</h3>'+
+   '<p>默认按表格整理全部星位、装备、蓝图和 16 种天象。可一次复制或分段发送。</p>'+
    '<button id="copyToAI" class="primary">'+icon('duplicate')+'一键复制给 AI</button>'+
-   '<div class="exDownloads"><button id="savePrompt">'+icon('export')+'下载提示词 .txt</button>'+
-   '<button id="saveMission">'+icon('export')+'导出星位 .json</button></div>'+
+   '<div class="exDownloads"><button id="savePrompt">'+icon('export')+'原始提示词 .txt</button>'+
+   '<button id="saveMission">'+icon('export')+'原始数据 .json</button></div>'+
    '<div id="exManual" hidden><p>浏览器未允许自动复制。已选中下方内容，按 Ctrl + C 或长按选择复制。</p>'+
    '<textarea id="exOriginal" spellcheck="false" readonly aria-label="手动复制内容"></textarea></div>'+
    '<div class="exImportHead"><h3><i>2</i>导入 AI 返回的方案</h3>'+
@@ -66867,20 +67832,22 @@ function openExchange(){
  $('exWindow').textContent=profile.merit+' 战功 · '+date;
  $('revertPlan').hidden=!profile.previousPlan;
  $('revertPlan').onclick=()=>{undoImport();closeModal();toast('已恢复上次导入前的设计')};
- let verified=null,revision=0,timer,prompt;
+ let verified=null,revision=0,timer,prompt,packed;
  $('exTarget').onchange=()=>{
   chooseObjective($('exTarget').value);
-  prompt=null;clear();$('exManual').hidden=true;
+  chunks.open=false;packed=prompt=null;clear();$('exManual').hidden=true;
   if(field.value.trim())check()
  };
  const fullPrompt=()=>prompt??(prompt=makePrompt(cfg,ensureOdds()));
+ const packedPrompt=()=>packed??(packed=missionBrief(fullPrompt()));
+ const chunks=missionChunkBar($('copyToAI'),packedPrompt,copy);
  function download(text,name,mime){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));
   a.download='冥火逆轨-'+date+'-'+name;
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3500);
  }
- $('savePrompt').onclick=()=>download(fullPrompt(),'AI提示词.txt','text/plain');
+ $('savePrompt').onclick=()=>download(fullPrompt(),'AI提示词-原文.txt','text/plain');
  $('saveMission').onclick=()=>download(JSON.stringify(exportMission(cfg,ensureOdds()),null,2),'星位.json','application/json');
  const keyboard=()=>window.matchMedia('(pointer:fine)').matches;
  async function copy(text,message){
@@ -66895,14 +67862,14 @@ function openExchange(){
    box.focus();box.select();box.setSelectionRange(0,text.length);
    let ok=false;
    try{ok=document.execCommand('copy')}catch{}
-   if(!ok){manual.scrollIntoView({block:'nearest'});return}
+   if(!ok){manual.scrollIntoView({block:'nearest'});return false}
    manual.hidden=true;
   }
   if(!alive())return;
   toast(message);
   if(keyboard()&&!input.hidden){field.focus({preventScroll:true});field.select()}
  }
- $('copyToAI').onclick=()=>copy(fullPrompt(),'提示词和当前数据已复制，粘贴到 AI 对话即可');
+ $('copyToAI').onclick=()=>copy(packedPrompt(),'已复制完整表格与任务要求');
  function report(error,advice){
   $('exFeedback').textContent='';
   $('planError').textContent=error;
@@ -66952,7 +67919,7 @@ function openExchange(){
   const result=sim;
   paintOdds($('exOdds'),ensureOdds());
   $('exTiming').textContent=(armedNode(plan)?'自动发射　':'手动发射　')+niceStamp(windows[plan.window].utc)+' UTC';
-  prompt=null;
+  chunks.open=false;packed=prompt=null;
   $('copyTrial').onclick=()=>copy('请用《冥火逆轨》的本地试算反馈改进上个虚构游戏方案。查看 reliability.results 中失败的天象和时段，保留已成功的分支，比较已解锁装备、程序和预约时间，按玩家选定的目标和 weight 最大化成功率，争取 16/16。只返回完整可导入的 JSON。\n'+JSON.stringify(exportMission(cfg,ensureOdds()).preview),'试算结果已复制，粘贴到原 AI 对话即可');
   verified=plan;
   $('exRestored').hidden=obj.format!=='ProjectPluto.mission.v1';
@@ -67013,7 +67980,7 @@ function openExchange(){
   $('exManual').hidden=true;
   field.focus();field.select()
  }
- $('exBack').onclick=()=>{if(verified){undoImport();prompt=null}edit()};
+ $('exBack').onclick=()=>{if(verified){undoImport();chunks.open=false;packed=prompt=null}edit()};
  $('acceptPlan').onclick=()=>{if(verified&&alive()&&!launched){closeModal();$('design').click();$('editor').scrollTop=0;window.scrollTo(0,0)}};
  panel.onpaste=e=>{
   if(e.target===field||!e.clipboardData)return;
@@ -67060,7 +68027,7 @@ function drawExchangeTrial(c,plan,result){
   g.shadowColor=p.tint;g.shadowBlur=p.id?6:14;
   dot(row[p.id],r,p.tint+(p.id?'9d':'ff'));g.shadowBlur=0;
  }
- const closest=frames[Math.min(frames.length-1,Math.round(result.targetT*20))];
+ const closest=visualSample(result,result.targetT);
  if(!result.won)path([closest,earth],'#92c9ff95',1,[3,4]);
  const tint=result.won?'#65ecd0':'#ffab69';
  g.lineJoin='round';g.lineCap='round';
@@ -67433,6 +68400,8 @@ function openBook(){
    note('<strong>模板示例</strong>　「破晓」用于初始星位附近的短程拦截，「弯弓」演示木星助推，「深鲸应变」会根据天象调节功率。')
   ],
   ['飞行程序','程序','blocks',
+   entry('clock','绕飞与离轨','改装页选择顺时针或逆时针绕飞，或加入「绕飞离轨」条件。它会随蓝图保存。滑行消耗航时，蓝图照常执行，载台隔离推力和天象扰动，离轨时沿切线弹射。绿色箭头指向离轨方向。')+
+   entry('layers','蓝图编辑','双击画布空白处搜索节点。拖线到空白处，会筛选能接入的节点。双击节点改参数，按 Delete 删除，按 Ctrl + Z 撤销。保存蓝图可存到本机，换浏览器前请从蓝图库导出文件。')+
    entry('blocks','把条件接到动作','拖线连接输出和输入，或依次点两个端口。绿色圆口传递真假，蓝色方口传递数值。点连线中部断开。试播时可以查看信号和动作的执行状态。')+
    '<div class="hbWire" aria-label="连线示例"><span>天象开始</span><i aria-hidden="true"></i><span>引擎功率</span></div>'+
    entry('speed','数值与触发距离','数值连线会覆盖动作的默认值。接近、离开和近地点条件从天体中心量起。判断有没有擦过卫星或小行星，可将净距传感器接到比较器。')+
@@ -67634,7 +68603,7 @@ function buildProjector(){
   }
   const t=quiet?0:now*.001;
   const open=f.open&&!f.dropped;
-  const throttle=f.fuel>0?Math.max(0,Math.min(100,f.throttle)):0;
+  const throttle=!f.parked&&f.fuel>0?Math.max(0,Math.min(100,f.throttle)):0;
   const targetHeight=open?[6.55,5.28,3.54][c.module]:2.98;
   // Expand the field before the sail reaches its full span; retain it
   // briefly on the way back so the retracting tips stay on screen.
@@ -68100,7 +69069,7 @@ const sfx=(()=>{
   for(const src of e.nodes)src.stop(stop)
  }
  function thrust(f,scene){
-  const ignition=scene==='intro',power=ignition?1:f.fuel>0?Math.max(0,Math.min(1,f.throttle/100)):0;
+  const ignition=scene==='intro',power=ignition?1:!f.parked&&f.fuel>0?Math.max(0,Math.min(1,f.throttle/100)):0;
   if(!power){stopEngine();return}
   const e=engine??=createEngine();
   if(ac.currentTime<e.next)return;
@@ -68462,19 +69431,20 @@ function showEncounter(el,f){
 }
 function refreshFlight(){
  const f=frame(),pc=(elapsed/sim.last.t)*100;
- $('time').textContent=f.t.toFixed(1);
- $('speed').textContent=f.speed.toFixed(1);
+ const display=visualSample(sim,elapsed);
+ $('time').textContent=display.t.toFixed(1);
+ $('speed').textContent=display.speed.toFixed(1);
  $('fuel').textContent=f.fuel.toFixed(1);
  $('tankFill').style.width=f.fuel+'%';
  $('tankFill').style.background=f.fuel<=20?'#ff7d4a':'var(--teal)';
- $('distance').textContent=f.targetDist.toFixed(1);
+ $('distance').textContent=(display.t===f.t?f.targetDist:visualTargetGap(display,cfg)).toFixed(1);
  showEarnings(f);
  $('timeSlider').style.setProperty('--pc',pc+'%');
  $('timeSlider').value=pc;
- $('notice').textContent=niceStamp(utcAt(windows[cfg.window],f.t))+' UTC  ·  '+(f.t>0?'航行时间':armedNode(cfg)?'预约发射':'发射时间')+'  ▾';
+ $('notice').textContent=niceStamp(utcAt(windows[cfg.window],display.t))+' UTC  ·  '+(display.t>0?'航行时间':armedNode(cfg)?'预约发射':'发射时间')+'  ▾';
  const isEnd=elapsed>=sim.last.t;
  $('status').textContent=launched?(isEnd?'飞行结束':playing?'飞行中':'已暂停'):playing?'轨迹试播':elapsed?'轨迹回看':'待发射';
- $('result').textContent=isEnd?flightVerdict(sim.first,sim.last.t):launched?(f.boost>.01?catalog[f.assist].name+'助推  +'+f.boost.toFixed(2)+' u/s':f.throttle&&f.fuel?'引擎功率 '+f.throttle+'%':'惯性飞行'):
+ $('result').textContent=isEnd?flightVerdict(sim.first,sim.last.t):launched?(f.parked?'绕飞冥王星 '+Math.floor(f.arc)+'°':f.boost>.01?catalog[f.assist].name+'助推  +'+f.boost.toFixed(2)+' u/s':f.throttle&&f.fuel?'引擎功率 '+f.throttle+'%':'惯性飞行'):
   '常规 · '+verdictText(cfg,sim);
  $('result').className=sim.won&&(!launched||isEnd)?'good':'';
  showEncounter($('eventToast'),f);
