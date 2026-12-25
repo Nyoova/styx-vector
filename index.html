@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040c1c">
+<title>冥火逆轨 · STYX VECTOR｜在线游玩</title>
+<meta name="description" content="从冥王星发射，借行星引力穿过太阳系，突破地球防线。亲手连线编程，或带自己的 AI 参加代打挑战赛。浏览器即开即玩。">
+<meta property="og:title" content="冥火逆轨 · STYX VECTOR">
+<meta property="og:description" content="从冥王星出发，击穿地球防线。带上你的 AI，比一比谁先命中地球。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="pluto.webp">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="./pluto.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script src="home.js" defer></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18.5" cy="5" r="3"/><circle cx="18.5" cy="19" r="3"/><path d="m8 10.5 7.5-4M8 13.5l7.5 4"/></symbol>
+ <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8c3 0 4.3 2 5 5.5l1 6c.5 3-2.3 4-4.2 2.4L15 16H9l-2.8 2.9c-1.9 1.6-4.7.6-4.2-2.4l1-6C3.7 7 5 5 8 5Z"/><path d="M5.6 10.8h4m-2-2v4M15 11.6h.1m2.7-2.2h.1" stroke-width="2.1"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header>
+ <div class="bar">
+  <a class="brand" href="#home" aria-label="冥火逆轨首页"><img src="mark.svg" width="50" height="40" alt=""><strong>STYX <b>VECTOR</b></strong></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="#home" aria-current="location">首页</a>
+    <a href="#cup">AI 代打赛</a>
+    <a href="#game">游戏玩法</a>
+    <a href="#help">常见问题</a>
+  </nav>
+  <div class="actions">
+    <button id="shareBtn" title="分享游戏" aria-label="分享游戏"><svg class="ico"><use href="#share"/></svg></button>
+    <a class="download" href="./styx-vector.zip" download><svg class="ico"><use href="#download"/></svg>离线下载</a>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><span></span><span></span></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="hero" id="home" aria-labelledby="name">
+  <div class="sky" aria-hidden="true"><div class="stars"></div></div>
+  <div class="wrap">
+   <div class="heading">
+    <h1 id="name"><img src="title.svg" width="496" height="122" alt="冥火逆轨"><span lang="en">STYX VECTOR</span></h1>
+    <p>从冥王星出发，击穿地球防线。</p>
+    <div class="buttons">
+     <a class="btn solid" href="play.html"><svg class="ico"><use href="#pad"/></svg>开始游戏</a>
+     <button class="btn ghost" id="trailer"><svg class="ico triangle" viewBox="0 0 18 20"><path fill="currentColor" stroke="none" d="M2 1.8Q2 .4 3.3 1.2L17 9Q18.5 10 17 11L3.3 18.8Q2 19.6 2 18.2Z"/></svg>观看预告</button>
+    </div>
+   </div>
+  </div>
+  <a class="scroll" aria-label="了解 AI 代打赛" href="#cup"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="2"><path opacity=".55" d="m2 7 9 7 9-7"/><path d="m2 15 9 7 9-7"/></svg></a>
+ </section>
+ <section id="cup" class="zone">
+  <div class="wrap row">
+   <div class="copy">
+    <div class="kicker" lang="en">AI CHALLENGE</div>
+    <h2>AI 代打赛</h2>
+    <p>把赛题发给你的 AI，贴回它生成的 JSON，挑战四位选手。比拼 16 种天象下的命中次数，打平再比速度。</p>
+    <a class="btn solid" href="challenge.html">带我的 AI 参赛</a>
+    <small>四位选手由同一模型分饰，成绩仅用于游戏挑战。</small>
+   </div>
+   <div class="cast" aria-label="四位虚拟参赛选手">
+    <div><span></span><b>DeepSeek</b></div>
+    <div><span></span><b>GPT</b></div>
+    <div><span></span><b>Claude</b></div>
+    <div><span></span><b>Gemini</b></div>
+   </div>
+  </div>
+ </section>
+ <section id="game" class="zone">
+  <div class="wrap">
+   <div class="kicker" lang="en">GAMEPLAY</div>
+   <h2>游戏玩法</h2>
+   <div class="showcase">
+    <div class="screen">
+     <img id="feature" src="./model.webp" width="1360" height="765" loading="lazy" alt="展开侧翼的橙白色飞行器">
+     <i></i><i></i><i></i><i></i>
+    </div>
+    <div class="features">
+     <div><button aria-expanded="true" data-shot="model" data-alt="展开侧翼的橙白色飞行器" aria-controls="design">组装机体</button>
+     <p id="design">在冥王星的发射架旁打开设计台。选择模板，调整引擎、配重和燃料，每次发射都要算好预算。</p></div>
+     <div><button aria-expanded="false" data-shot="graph" data-alt="传感器连接到配重与燃料控制节点" aria-controls="graph">连线编程</button>
+     <p id="graph" hidden>把传感器、判断条件和动作连起来。接近木星时展开组件，燃料不足时切换分配策略，让程序接管飞行。</p></div>
+     <div><button aria-expanded="false" data-shot="space" data-alt="以第三人称视角飞过行星之间的轨道" aria-controls="orbit">借力变轨</button>
+     <p id="orbit" hidden>选好点火时机，跟着镜头穿过太阳系。掠过行星时，引力会改变航向，也可能把你甩出原定轨道。</p></div>
+     <div><button aria-expanded="false" data-shot="atlas" data-alt="航图中太阳、行星和环绕地球的防御网" aria-controls="target">自选目标</button>
+     <p id="target" hidden>截击卫星和军舰，或直闯地球防线。用探索与击毁奖励补充军备，积累战功，解锁新的部件和发射站。</p></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="zone" id="help">
+  <div class="wrap row">
+   <div class="copy">
+    <div class="kicker" lang="en">FLIGHT MANUAL</div><h2>常见问题</h2>
+    <a class="btn ghost" href="./styx-vector.zip" download><svg class="ico"><use href="#download"/></svg>下载离线版</a>
+   </div>
+   <div class="faq">
+    <details><summary>第一次玩，怎么发射？</summary><p>点击「开始游戏」，在基地选择「进入设计台」，或走到发射架旁按 E。跟随引导试飞，再选择目标正式发射。建议用电脑上的 Chrome 或 Edge 游玩。</p></details>
+    <details><summary>游戏会自动连接我的 AI 吗？</summary><p>不会。你需要手动把提示词发给自己选择的 AI，再把回复的 JSON 粘回游戏。也可以完全自己设计，不使用 AI。</p></details>
+    <details><summary>进度会保存在哪里？</summary><p>资金、库存和发射记录保存在当前浏览器。换设备、换浏览器或清除网站数据后，原存档可能无法读取。代打赛单独计分，不消耗主游戏的军备。</p></details>
+    <details><summary>离线版怎么用？</summary><p>下载并解压 ZIP，双击「冥火逆轨.html」即可游玩主游戏。包内附有手册和示例方案。网页版和离线版的存档相互独立。</p></details>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <a href="#home" class="brand"><img src="mark.svg" alt="" width="38" height="30"><strong>STYX <b>VECTOR</b></strong></a>
+ <small>《冥火逆轨》　角色灵感来自 AI 拟人同人社区</small>
+</div></footer>
+<dialog id="player" aria-label="冥火逆轨 AI 代打赛预告片">
+ <button aria-label="关闭预告片" id="closeBtn" autofocus><svg class="ico"><use href="#close"/></svg></button>
+ <video controls playsinline preload="none" aria-label="AI 代打赛宣传片"></video>
+</dialog>
+<div id="note" role="status"></div>
+</body></html>
